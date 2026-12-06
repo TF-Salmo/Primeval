@@ -1,0 +1,70 @@
+-- =====================================================================
+-- PrimevalBands.lua  -  Wandering Bands at the Prehistoric start
+-- Adapted from the idea of the Prehistoric Era mod's Nomadic Start.
+--
+-- Every civ starts with a Wandering Band instead of a Settler.
+-- A band can roam freely. It settles (becomes a Settler on the same tile)
+-- when, from turn PRIMEVAL_WANDER_MIN onwards, it starts a turn on the
+-- same tile it started the previous turn on (it "rested"). Every band
+-- still wandering on turn PRIMEVAL_WANDER_MAX settles anyway, so no civ is
+-- ever stuck without a city (a civ with no city earns no science).
+--
+-- Gameplay context, MP-safe: only synced events and unit properties.
+-- =====================================================================
+
+local PRIMEVAL_WANDER_MIN = 5;
+local PRIMEVAL_WANDER_MAX = 15;
+
+local BAND    = GameInfo.Units["UNIT_PRIMEVAL_BAND"];
+local SETTLER = GameInfo.Units["UNIT_SETTLER"];
+
+local function Log(m) print("PRIMEVAL_BANDS: " .. tostring(m)); end
+
+if BAND == nil or SETTLER == nil then
+	Log("band or settler unit missing - inactive");
+	return;
+end
+
+local function Notify(playerID, x, y)
+	local pPlayer = Players[playerID];
+	if pPlayer == nil or not pPlayer:IsHuman() then return; end
+	local n = GameInfo.Notifications["NOTIFICATION_USER_DEFINED_1"];
+	if n then
+		NotificationManager.SendNotification(playerID, n.Hash,
+			Locale.Lookup("LOC_PRIMEVAL_BAND_SETTLES_TITLE"),
+			Locale.Lookup("LOC_PRIMEVAL_BAND_SETTLES_BODY"), x, y);
+	end
+end
+
+local function SettleBand(playerID, pPlayer, pUnit)
+	local x, y = pUnit:GetX(), pUnit:GetY();
+	local damage = pUnit:GetDamage();
+	pcall(function() UnitManager.Kill(pUnit); end);
+	local pSettler = pPlayer:GetUnits():Create(SETTLER.Index, x, y);
+	if pSettler then pSettler:SetDamage(damage); end
+	Notify(playerID, x, y);
+	Log("p" .. playerID .. " band settled at " .. x .. "," .. y);
+end
+
+local function OnPlayerTurnStarted(playerID)
+	local pPlayer = Players[playerID];
+	if pPlayer == nil or not pPlayer:IsMajor() then return; end
+	local turn = Game.GetCurrentGameTurn() - GameConfiguration.GetStartTurn() + 1;
+
+	-- collect first: never change the unit list while looping over it
+	local toSettle = {};
+	for _, pUnit in pPlayer:GetUnits():Members() do
+		if pUnit:GetType() == BAND.Index then
+			local here = Map.GetPlot(pUnit:GetX(), pUnit:GetY()):GetIndex();
+			local last = pUnit:GetProperty("PRIMEVAL_LastPlot");
+			pUnit:SetProperty("PRIMEVAL_LastPlot", here);
+			if turn >= PRIMEVAL_WANDER_MAX or (turn >= PRIMEVAL_WANDER_MIN and last == here) then
+				table.insert(toSettle, pUnit);
+			end
+		end
+	end
+	for _, pUnit in ipairs(toSettle) do SettleBand(playerID, pPlayer, pUnit); end
+end
+
+GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
+Log("loaded (settle from turn " .. PRIMEVAL_WANDER_MIN .. ", forced at turn " .. PRIMEVAL_WANDER_MAX .. ")");

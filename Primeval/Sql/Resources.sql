@@ -14,33 +14,33 @@
 -- ------------------------------------------------------------
 -- Print("*** Fruits & nuts")
 -- RESOURCE_BANANAS
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_BANANAS";
+UPDATE Resources SET PrereqTech = "TECH_WAYOFTHEEARTH" WHERE ResourceType = "RESOURCE_BANANAS"; -- hidden until TECH_WAYOFTHEEARTH
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_BANANAS";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_BANANAS";
 UPDATE Resources SET Frequency = "8" WHERE ResourceType = "RESOURCE_BANANAS"; -- legacy value = 4
 
 -- RESOURCE_CITRUS
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_CITRUS";
+UPDATE Resources SET PrereqTech = "TECH_WAYOFTHEEARTH" WHERE ResourceType = "RESOURCE_CITRUS"; -- hidden until TECH_WAYOFTHEEARTH
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_CITRUS";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_CITRUS";
 UPDATE Resources SET Frequency = "4" WHERE ResourceType = "RESOURCE_CITRUS"; -- legacy value = 2
 UPDATE Resources SET Happiness = "0" WHERE ResourceType = "RESOURCE_CITRUS"; -- legacy value = 4
 
 -- RESOURCE_COCOA
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_COCOA";
+UPDATE Resources SET PrereqTech = "TECH_COOKING" WHERE ResourceType = "RESOURCE_COCOA"; -- hidden until TECH_COOKING
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_COCOA";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_COCOA";
 UPDATE Resources SET Frequency = "3" WHERE ResourceType = "RESOURCE_COCOA"; -- legacy value = 2
 UPDATE Resources SET Happiness = "0" WHERE ResourceType = "RESOURCE_COCOA"; -- legacy value = 4
 
 -- RESOURCE_COFFEE
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_COFFEE";
+UPDATE Resources SET PrereqTech = "TECH_COOKING" WHERE ResourceType = "RESOURCE_COFFEE"; -- hidden until TECH_COOKING
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_COFFEE";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_COFFEE";
 UPDATE Resources SET Frequency = "4" WHERE ResourceType = "RESOURCE_COFFEE"; -- legacy value = 2
 
 -- RESOURCE_TRUFFLES
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_TRUFFLES";
+UPDATE Resources SET PrereqTech = "TECH_HUNTING" WHERE ResourceType = "RESOURCE_TRUFFLES"; -- hidden until TECH_HUNTING
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_TRUFFLES";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_LUXURY" WHERE ResourceType = "RESOURCE_TRUFFLES";
 UPDATE Resources SET Frequency = "4" WHERE ResourceType = "RESOURCE_TRUFFLES"; -- legacy value = 2
@@ -112,7 +112,7 @@ UPDATE Resources SET Frequency = "12" WHERE ResourceType = "RESOURCE_WHALES"; --
 UPDATE Resources SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_HORSES";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_HORSES";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_HORSES";
-UPDATE Resources SET Frequency = "10" WHERE ResourceType = "RESOURCE_WHALES"; -- legacy value = 10
+UPDATE Resources SET Frequency = "10" WHERE ResourceType = "RESOURCE_HORSES"; -- legacy value = 10 (fixed: was targeting WHALES)
 
 -- ------------------------------------------------------------
 -- Cereals & textiles
@@ -134,8 +134,8 @@ UPDATE Resource_Harvests SET YieldType = "YIELD_FOOD" WHERE ResourceType = "RESO
 UPDATE Resource_Harvests SET PrereqTech = "TECH_POTTERY" WHERE ResourceType = "RESOURCE_WHEAT";
 
 -- RESOURCE_COTTON
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_COTTON";
-UPDATE Resources SET PrereqCivic = "CIVIC_CRAFTSMANSHIP" WHERE ResourceType = "RESOURCE_COTTON";
+UPDATE Resources SET PrereqTech = "TECH_AGRICULTURE" WHERE ResourceType = "RESOURCE_COTTON"; -- hidden until TECH_AGRICULTURE
+UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_COTTON";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_COTTON";
 
 -- ============================================================
@@ -146,7 +146,7 @@ UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE Resourc
 -- ============================================================
 -- Print("*** Metals & stones resources")
 -- RESOURCE_STONE
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_STONE";
+UPDATE Resources SET PrereqTech = "TECH_STONE_TOOLS" WHERE ResourceType = "RESOURCE_STONE"; -- hidden until TECH_STONE_TOOLS
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_STONE";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_STONE";
 UPDATE Resources SET Frequency = "10" WHERE ResourceType = "RESOURCE_STONE"; -- legacy value = 10
@@ -180,8 +180,8 @@ UPDATE Resources SET PrereqTech = "TECH_RADIO" WHERE ResourceType = "RESOURCE_AL
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_ALUMINUM";
 
 -- RESOURCE_COAL
-UPDATE Resources SET PrereqTech = "TECH_INDUSTRIALIZATION" WHERE ResourceType = "RESOURCE_SILVER";
-UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_SILVER";
+UPDATE Resources SET PrereqTech = "TECH_INDUSTRIALIZATION" WHERE ResourceType = "RESOURCE_COAL"; -- fixed: was targeting SILVER
+UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_COAL";
 
 -- RESOURCE_IRON
 UPDATE Resources SET PrereqTech = "TECH_BRONZE_WORKING" WHERE ResourceType = "RESOURCE_IRON";
@@ -196,8 +196,8 @@ UPDATE Resources SET PrereqTech = "TECH_STEEL" WHERE ResourceType = "RESOURCE_OI
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_OIL";
 
 -- RESOURCE_URANIUM
-UPDATE Resources SET PrereqTech = "TECH_COMBINED_ARMS" WHERE ResourceType = "RESOURCE_OIL";
-UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_OIL";
+UPDATE Resources SET PrereqTech = "TECH_COMBINED_ARMS" WHERE ResourceType = "RESOURCE_URANIUM"; -- fixed: was targeting OIL
+UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_URANIUM";
 
 
 
@@ -231,11 +231,11 @@ UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_SILK";
 UPDATE Resources SET PrereqCivic = "CIVIC_CRAFTSMANSHIP" WHERE ResourceType = "RESOURCE_SILK";
 
 -- RESOURCE_SPICES
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_SPICES";
+UPDATE Resources SET PrereqTech = "TECH_AGRICULTURE" WHERE ResourceType = "RESOURCE_SPICES"; -- hidden until TECH_AGRICULTURE
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_SPICES";
 
 -- RESOURCE_SUGAR
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_SUGAR";
+UPDATE Resources SET PrereqTech = "TECH_AGRICULTURE" WHERE ResourceType = "RESOURCE_SUGAR"; -- hidden until TECH_AGRICULTURE
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_SUGAR";
 
 -- RESOURCE_TEA
@@ -247,7 +247,7 @@ UPDATE Resources SET PrereqTech = "TECH_FIRE" WHERE ResourceType = "RESOURCE_TOB
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_TOBACCO";
 
 -- RESOURCE_WINE
-UPDATE Resources SET PrereqTech = NULL WHERE ResourceType = "RESOURCE_WINE";
+UPDATE Resources SET PrereqTech = "TECH_POTTERY" WHERE ResourceType = "RESOURCE_WINE"; -- hidden until TECH_POTTERY
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_WINE";
 
 -- RESOURCE_JEANS

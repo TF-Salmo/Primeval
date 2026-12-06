@@ -17,7 +17,7 @@
     <SupportsHotSeat>true</SupportsHotSeat>
     <AssemblyName>Primeval</AssemblyName>
     <RootNamespace>Primeval</RootNamespace>
-    <InGameActionData><![CDATA[<InGameActions><UpdateDatabase id="DatabaseAction"><File>Sql/Resources.sql</File><File>Sql/GoodyHutWeights.sql</File><File>Xml/Buildings/PalisadeWalls_Gameplay.xml</File><File>Xml/Governments/Governments.xml</File><File>Xml/Trees/Tech_Tree.xml</File><File>Xml/Trees/Civic_Tree.xml</File><File>Xml/Eras/Eras.xml</File><File>Sql/Units.sql</File><File>Sql/Buildings.sql</File><File>Xml/Policies/The_Hunt_Gameplay.xml</File><File>Xml/Policies/Stockades_Gameplay.xml</File><File>Xml/Policies/Burial_Rights_Gameplay.xml</File><File>Xml/Policies/LegacyPolicies.xml</File><File>Xml/Units/LegacyUnits_Gameplay.xml</File><File>Xml/Units/Barbarian_Gameplay.xml</File></UpdateDatabase><UpdateText id="TextAction"><File>Xml/Policies/Burial_Rights_Text.xml</File><File>Xml/Buildings/PalisadeWalls_Text.xml</File><File>Xml/Governments/Governments_Text.xml</File><File>Xml/Policies/The_Hunt_Text.xml</File><File>Xml/Policies/LegacyPolicies_Text.xml</File><File>Xml/Policies/Stockades_Text.xml</File><File>Xml/Units/LegacyUnits_Text.xml</File></UpdateText><AddGameplayScripts id="Starting Units"><File>LUA/StartingUnits.lua</File><File>LUA/CityFounded.lua</File></AddGameplayScripts><UpdateArt id="UpdateIcons"><File>Xml/Policies/The_Hunt_Icons.xml</File><File>Xml/Policies/Burial_Rights_Icons.xml</File><File>Xml/Policies/Stockades_Icons.xml</File></UpdateArt></InGameActions>]]></InGameActionData>
+    <InGameActionData><![CDATA[<InGameActions><UpdateDatabase id="DatabaseAction"><File>Sql/Resources.sql</File><File>Sql/GoodyHutWeights.sql</File><File>Xml/Buildings/PalisadeWalls_Gameplay.xml</File><File>Xml/Governments/Governments.xml</File><File>Xml/Trees/Tech_Tree.xml</File><File>Xml/Trees/Civic_Tree.xml</File><File>Xml/Eras/Eras.xml</File><File>Sql/Units.sql</File><File>Sql/Buildings.sql</File><File>Xml/Policies/The_Hunt_Gameplay.xml</File><File>Xml/Policies/Stockades_Gameplay.xml</File><File>Xml/Policies/Burial_Rights_Gameplay.xml</File><File>Xml/Policies/LegacyPolicies.xml</File><File>Xml/Units/LegacyUnits_Gameplay.xml</File><File>Xml/Units/Barbarian_Gameplay.xml</File></UpdateDatabase><UpdateText id="TextAction"><File>Xml/Policies/Burial_Rights_Text.xml</File><File>Xml/Buildings/PalisadeWalls_Text.xml</File><File>Xml/Governments/Governments_Text.xml</File><File>Xml/Policies/The_Hunt_Text.xml</File><File>Xml/Policies/LegacyPolicies_Text.xml</File><File>Xml/Policies/Stockades_Text.xml</File><File>Xml/Units/LegacyUnits_Text.xml</File><File>Xml/Units/Band_Text.xml</File></UpdateText><AddGameplayScripts id="Starting Units"><File>LUA/PrimevalBands.lua</File><File>LUA/CityFounded.lua</File></AddGameplayScripts><UpdateArt id="UpdateIcons"><File>Xml/Policies/The_Hunt_Icons.xml</File><File>Xml/Policies/Burial_Rights_Icons.xml</File><File>Xml/Policies/Stockades_Icons.xml</File></UpdateArt><UpdateIcons id="BandIcons"><File>Xml/Units/Band_Icons.xml</File></UpdateIcons></InGameActions>]]></InGameActionData>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Default' ">
     <OutputPath>.</OutputPath>
@@ -25,6 +25,7 @@
   <ItemGroup>
     <Folder Include="LUA" />
     <Folder Include="Art" />
+    <Folder Include="Art\ArtDefs" />
     <Folder Include="Xml" />
     <Folder Include="Sql" />
     <Folder Include="Xml\Buildings" />
@@ -78,6 +79,18 @@
       <SubType>Content</SubType>
     </Content>
     <Content Include="LUA\LuaScript1.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="LUA\PrimevalBands.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ArtDefs\Units.artdef">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\Band_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\Band_Icons.xml">
       <SubType>Content</SubType>
     </Content>
     <Content Include="LUA\StartingUnits.lua">

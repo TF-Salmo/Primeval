@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wandering Band uses the Settler icons -->
+<GameInfo>
+	<IconDefinitions>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND" Atlas="ICON_ATLAS_UNITS" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND_FOW" Atlas="ICON_ATLAS_UNITS_FOW" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND_PORTRAIT" Atlas="ICON_ATLAS_UNIT_PORTRAITS" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND_WHITE" Atlas="ICON_ATLAS_UNIT_FLAG_SYMBOLS_WHITE" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND_BLACK" Atlas="ICON_ATLAS_UNIT_FLAG_SYMBOLS_BLACK" Index="0"/>
+	</IconDefinitions>
+</GameInfo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<LocalizedText>
+		<Row Tag="LOC_UNIT_PRIMEVAL_BAND_NAME" Language="en_US">
+			<Text>Wandering Band</Text>
+		</Row>
+		<Row Tag="LOC_UNIT_PRIMEVAL_BAND_DESCRIPTION" Language="en_US">
+			<Text>Your people before the first city: a band of hunter-gatherers roaming the land. From turn 5, rest the band for a turn (do not move it) and it settles, becoming a Settler. Any band still wandering on turn 15 settles where it stands.</Text>
+		</Row>
+		<Row Tag="LOC_PRIMEVAL_BAND_SETTLES_TITLE" Language="en_US">
+			<Text>The band settles</Text>
+		</Row>
+		<Row Tag="LOC_PRIMEVAL_BAND_SETTLES_BODY" Language="en_US">
+			<Text>Your wandering band has chosen to stay. It is now a Settler, ready to found your first city.</Text>
+		</Row>
+	</LocalizedText>
+</GameData>
