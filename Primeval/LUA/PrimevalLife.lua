@@ -193,21 +193,193 @@ end
 -- ---------------------------------------------------------------------
 -- Campfire Lore
 -- ---------------------------------------------------------------------
+-- Errors are logged (once per message) instead of swallowed.
+local m_logged = {};
+local function Try(what, fn)
+	local ok, err = pcall(fn);
+	if not ok then
+		local msg = what .. ": " .. tostring(err);
+		if not m_logged[msg] then m_logged[msg] = true; Log("ERROR " .. msg); end
+	end
+	return ok;
+end
+
+-- The tech/civic the player is working on. A human's choice is sent by
+-- UI/PrimevalUI.lua (the gameplay side does not always see it before the
+-- first city); the AI's comes from the game.
+local function TargetTech(pPlayer)
+	local t = pPlayer:GetTechs();
+	local id = pPlayer:IsHuman() and pPlayer:GetProperty("PL_TargetTech") or nil;
+	if id == nil or id < 0 then id = t:GetResearchingTech(); end
+	local row = (id ~= nil and id >= 0) and GameInfo.Technologies[id] or nil;
+	if row == nil or t:HasTech(row.Index) then return nil; end
+	return row.Index;
+end
+local function TargetCivic(pPlayer)
+	local c = pPlayer:GetCulture();
+	local id = pPlayer:IsHuman() and pPlayer:GetProperty("PL_TargetCivic") or nil;
+	if id == nil or id < 0 then id = c:GetProgressingCivic(); end
+	local row = (id ~= nil and id >= 0) and GameInfo.Civics[id] or nil;
+	if row == nil or c:HasCivic(row.Index) then return nil; end
+	return row.Index;
+end
+
+-- Add science to the current tech; finish it when it is paid for.
+local function AddScience(pPlayer, n)
+	if n <= 0 then return; end
+	Try("AddScience", function()
+		local t = pPlayer:GetTechs();
+		local tech = TargetTech(pPlayer);
+		if tech == nil then return; end
+		local prog = (t:GetResearchProgress(tech) or 0) + n;
+		local cost = t:GetResearchCost(tech) or 0;
+		if cost > 0 and prog >= cost then
+			t:SetResearchProgress(tech, cost);
+			t:SetTech(tech, true);
+		else
+			t:SetResearchProgress(tech, prog);
+		end
+	end);
+end
+
+-- Add culture to the current civic; finish it when it is paid for.
+local function AddCulture(pPlayer, n)
+	if n <= 0 then return; end
+	Try("AddCulture", function()
+		local c = pPlayer:GetCulture();
+		local civic = TargetCivic(pPlayer);
+		if civic == nil then return; end
+		if c:GetProgressingCivic() ~= civic then c:SetProgressingCivic(civic); end
+		c:ChangeCurrentCulturalProgress(n);
+		local cost = c:GetCultureCost(civic) or 0;
+		if cost > 0 and (c:GetCulturalProgress(civic) or 0) >= cost then c:SetCivic(civic, true); end
+	end);
+end
+
 local function CampfireLore(pPlayer, pUnit)
 	local here = Map.GetPlot(pUnit:GetX(), pUnit:GetY()):GetIndex();
 	local rested = (pUnit:GetProperty("PL_LastPlot") == here);
 	pUnit:SetProperty("PL_LastPlot", here);
-
-	pcall(function()
-		local t = pPlayer:GetTechs();
-		local tech = t:GetResearchingTech();
-		if tech ~= nil and tech >= 0 then
-			t:SetResearchProgress(tech, (t:GetResearchProgress(tech) or 0) + LORE_SCIENCE);
-		end
-	end);
-	local culture = LORE_CULTURE + (rested and LORE_REST_BONUS or 0);
-	pcall(function() pPlayer:GetCulture():ChangeCurrentCulturalProgress(culture); end);
+	local bonus = (pUnit:GetProperty("PL_Size") or 1) - 1;   -- bigger bands know more
+	AddScience(pPlayer, LORE_SCIENCE + bonus);
+	AddCulture(pPlayer, LORE_CULTURE + bonus + (rested and LORE_REST_BONUS or 0));
 end
+
+-- ---------------------------------------------------------------------
+-- Band Growth: a band eats what it lands on and grows until it can
+-- found a city.
+--   Eating a visible resource (each tile once per FORAGE_COOLDOWN turns):
+--     Food  -> the band's Food (unit property PL_Food) + RESOURCE_MEAL
+--     Food + Production -> Science, Gold -> Gold, Faith -> Faith,
+--     luxuries -> Culture.
+--   Any other tile with 2+ Food: +1 Food (gathering on the move).
+--   Size (unit property PL_Size) from Food:
+--     1 Family  ->  2 Clan (15)  ->  3 Tribe (35)  ->  4 Great Tribe (60)
+--   Each size above 1 adds +1 Science and +1 Culture to Campfire Lore.
+--   PrimevalBands.lua settles a Tribe (or a Clan that knows Shelter).
+--   First city population = band size: Family/Clan 1, Tribe 2, Great Tribe 3.
+-- ---------------------------------------------------------------------
+local FORAGE_COOLDOWN = 8;
+local RESOURCE_MEAL   = 4;
+local LUXURY_CULTURE  = 2;
+local SIZE_FOOD       = { 0, 15, 35, 60 };   -- food needed for size 1..4
+local SIZE_KEYS       = { "FAMILY", "CLAN", "TRIBE", "GREAT_TRIBE" };
+
+local function Yield(plot, yieldType)
+	local y = GameInfo.Yields[yieldType];
+	local v = 0;
+	if y then Try("GetYield", function() v = plot:GetYield(y.Index) or 0; end); end
+	return v;
+end
+
+local function ResourceVisible(pPlayer, res)
+	return res.PrereqTech == nil or HasTech(pPlayer, res.PrereqTech);
+end
+
+local function SizeForFood(food)
+	local size = 1;
+	for s = 1, #SIZE_FOOD do if food >= SIZE_FOOD[s] then size = s; end end
+	return size;
+end
+
+local function BandSize(pUnit) return pUnit:GetProperty("PL_Size") or 1; end
+
+local function Feed(playerID, pPlayer, pUnit, amount)
+	if amount <= 0 then return; end
+	local food = (pUnit:GetProperty("PL_Food") or 0) + amount;
+	pUnit:SetProperty("PL_Food", food);
+	local old, new = BandSize(pUnit), SizeForFood(food);
+	if new > old then
+		pUnit:SetProperty("PL_Size", new);
+		Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_SIZE_" .. SIZE_KEYS[new] .. "_TITLE"),
+			Locale.Lookup("LOC_PRIMEVAL_SIZE_" .. SIZE_KEYS[new] .. "_BODY"), pUnit:GetX(), pUnit:GetY());
+		Log("p" .. playerID .. " band grew to size " .. new);
+	end
+end
+
+local function Forage(playerID, pPlayer, pUnit)
+	local plot = Map.GetPlot(pUnit:GetX(), pUnit:GetY());
+	if plot == nil then return; end
+	local food = Yield(plot, "YIELD_FOOD");
+
+	local r = plot:GetResourceType();
+	local res = (r ~= nil and r >= 0) and GameInfo.Resources[r] or nil;
+	local key = "PL_Forage_" .. playerID;
+	local last = plot:GetProperty(key);
+	local canEat = res ~= nil and ResourceVisible(pPlayer, res)
+		and (last == nil or ElapsedTurns() - last >= FORAGE_COOLDOWN);
+	if not canEat then
+		if food >= 2 then Feed(playerID, pPlayer, pUnit, 1); end
+		return;
+	end
+	plot:SetProperty(key, ElapsedTurns());
+
+	local meal = food + RESOURCE_MEAL;
+	local sci  = food + Yield(plot, "YIELD_PRODUCTION") + Yield(plot, "YIELD_SCIENCE");
+	local cul  = Yield(plot, "YIELD_CULTURE") + (res.ResourceClassType == "RESOURCECLASS_LUXURY" and LUXURY_CULTURE or 0);
+	local gold = Yield(plot, "YIELD_GOLD");
+	local fai  = Yield(plot, "YIELD_FAITH");
+	AddScience(pPlayer, sci);
+	AddCulture(pPlayer, cul);
+	if gold > 0 then Try("Gold", function() pPlayer:GetTreasury():ChangeGoldBalance(gold); end); end
+	if fai > 0 then AddFaith(pPlayer, fai); end
+	Feed(playerID, pPlayer, pUnit, meal);
+	local total = pUnit:GetProperty("PL_Food") or 0;
+	local size = BandSize(pUnit);
+	local nextFood = SIZE_FOOD[size + 1];
+	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_FORAGE_TITLE", Locale.Lookup(res.Name)),
+		Locale.Lookup("LOC_PRIMEVAL_FORAGE_BODY", meal, sci, cul, gold, fai,
+			Locale.Lookup("LOC_PRIMEVAL_SIZE_" .. SIZE_KEYS[size] .. "_NAME"), total,
+			nextFood and Locale.Lookup("LOC_PRIMEVAL_FORAGE_NEXT", nextFood - total) or ""),
+		plot:GetX(), plot:GetY());
+end
+
+-- The first city starts with the band's people: Tribe +1, Great Tribe +2.
+-- PrimevalBands.lua stores the size in player property PL_SettleSize.
+local function OnCityBuilt(playerID, cityID, x, y)
+	local pPlayer = Players[playerID];
+	if pPlayer == nil or not pPlayer:IsMajor() then return; end
+	if pPlayer:GetCities():GetCount() ~= 1 then return; end
+	local size = pPlayer:GetProperty("PL_SettleSize") or 1;
+	pPlayer:SetProperty("PL_SettleSize", 0);
+	local pop = math.max(0, size - 2);
+	if pop <= 0 then return; end
+	Try("SettlePop", function()
+		local city = CityManager.GetCity(playerID, cityID);
+		if city then city:ChangePopulation(pop); end
+	end);
+	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_STORES_TITLE"), Locale.Lookup("LOC_PRIMEVAL_STORES_BODY", Locale.Lookup("LOC_PRIMEVAL_SIZE_" .. SIZE_KEYS[math.min(size, #SIZE_KEYS)] .. "_NAME"), pop + 1), x, y);
+end
+GameEvents.CityBuilt.Add(OnCityBuilt);
+
+-- A human's research/civic choice, sent from UI/PrimevalUI.lua.
+local function OnTargets(playerID, params)
+	local pPlayer = Players[playerID];
+	if pPlayer == nil or params == nil then return; end
+	if params.Tech  ~= nil then pPlayer:SetProperty("PL_TargetTech",  tonumber(params.Tech)  or -1); end
+	if params.Civic ~= nil then pPlayer:SetProperty("PL_TargetCivic", tonumber(params.Civic) or -1); end
+end
+GameEvents.PrimevalTargets.Add(OnTargets);
 
 -- ---------------------------------------------------------------------
 -- Seasons (world, once per turn)
@@ -270,6 +442,7 @@ local function OnPlayerTurnStarted(playerID)
 			if pUnit:GetType() == BAND_INDEX then
 				SetRoaming(pUnit, season == 0 or season == 1);
 				if noCity then CampfireLore(pPlayer, pUnit); end
+				Forage(playerID, pPlayer, pUnit);
 			end
 		end
 	end

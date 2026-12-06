@@ -5,16 +5,23 @@
 -- Every civ starts with a Wandering Band instead of a Settler.
 -- A band roams freely and earns Campfire Lore (PrimevalLife.lua), so the
 -- prehistoric techs progress before any city exists.
--- It settles (becomes a Settler on the same tile) when:
---   * its civ knows SHELTER and the band starts a turn on the same tile it
---     started the previous turn on (it rested), or
---   * the game reaches turn PRIMEVAL_WANDER_MAX (safety net).
+-- A band grows by eating what it lands on (Band Growth, PrimevalLife.lua):
+-- Family -> Clan -> Tribe -> Great Tribe (unit property PL_Size).
+-- It settles (becomes a Settler on the same tile) when it is ready:
+--   * a Tribe (size 3+), or a Clan (size 2) whose civ knows SHELTER, and
+--   * a human's band rests a turn (starts a turn where it started the last);
+--     AI bands settle as soon as they are ready.
+-- Safety net: any band still wandering at turn PRIMEVAL_WANDER_MAX settles.
+-- City-states settle at once. The band's size is kept in player property
+-- PL_SettleSize: the first city starts with Tribe 2 / Great Tribe 3 pop.
 --
 -- Gameplay context, MP-safe: only synced events and unit properties.
 -- =====================================================================
 
 local PRIMEVAL_SETTLE_TECH = "TECH_SHELTER";
-local PRIMEVAL_WANDER_MAX  = 25;
+local PRIMEVAL_WANDER_MAX  = 30;
+local SIZE_TRIBE = 3;
+local SIZE_CLAN  = 2;
 
 local BAND    = GameInfo.Units["UNIT_PRIMEVAL_BAND"];
 local SETTLER = GameInfo.Units["UNIT_SETTLER"];
@@ -41,6 +48,8 @@ end
 local function SettleBand(playerID, pPlayer, pUnit)
 	local x, y = pUnit:GetX(), pUnit:GetY();
 	local damage = pUnit:GetDamage();
+	local size = pUnit:GetProperty("PL_Size") or 1;
+	if size > (pPlayer:GetProperty("PL_SettleSize") or 0) then pPlayer:SetProperty("PL_SettleSize", size); end
 	pcall(function() UnitManager.Kill(pUnit); end);
 	local pSettler = pPlayer:GetUnits():Create(SETTLER.Index, x, y);
 	if pSettler then pSettler:SetDamage(damage); end
@@ -73,8 +82,9 @@ local function OnPlayerTurnStarted(playerID)
 			local last = pUnit:GetProperty("PRIMEVAL_LastPlot");
 			pUnit:SetProperty("PRIMEVAL_LastPlot", here);
 			local rested = (last == here);
-			-- AI bands never wander off, so they settle as soon as Shelter is known
-			if isMinor or turn >= PRIMEVAL_WANDER_MAX or (knowsShelter and (rested or not pPlayer:IsHuman())) then
+			local size = pUnit:GetProperty("PL_Size") or 1;
+			local ready = size >= SIZE_TRIBE or (knowsShelter and size >= SIZE_CLAN);
+			if isMinor or turn >= PRIMEVAL_WANDER_MAX or (ready and (rested or not pPlayer:IsHuman())) then
 				table.insert(toSettle, pUnit);
 			end
 		end
@@ -83,4 +93,4 @@ local function OnPlayerTurnStarted(playerID)
 end
 
 GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
-Log("loaded (settle with " .. PRIMEVAL_SETTLE_TECH .. ", forced at turn " .. PRIMEVAL_WANDER_MAX .. ")");
+Log("loaded (settle as a Tribe, or a Clan with " .. PRIMEVAL_SETTLE_TECH .. "; forced at turn " .. PRIMEVAL_WANDER_MAX .. ")");

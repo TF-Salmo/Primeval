@@ -5,7 +5,7 @@
 			<Text>Wandering Band</Text>
 		</Row>
 		<Row Tag="LOC_UNIT_PRIMEVAL_BAND_DESCRIPTION" Language="en_US">
-			<Text>Your people before the first city: a band of hunter-gatherers roaming the land. Each turn it adds Campfire Lore ([ICON_Science] Science and [ICON_Culture] Culture). Once you know Shelter, rest the band for a turn (do not move it) and it settles, becoming a Settler. Any band still wandering on turn 25 settles where it stands.</Text>
+			<Text>Your people before the first city: hunter-gatherers roaming the land. It eats the resources it lands on ([ICON_Science] Science, [ICON_Culture] Culture, [ICON_Gold] Gold or [ICON_Faith] Faith) and grows: Family, Clan, Tribe, Great Tribe. A Tribe (or a Clan once you know Shelter) settles when you rest it a turn. Its size sets the first city's [ICON_Citizen] Population: Clan 1, Tribe 2, Great Tribe 3. Any band still wandering on turn 30 settles where it stands.</Text>
 		</Row>
 		<Row Tag="LOC_PRIMEVAL_BAND_SETTLES_TITLE" Language="en_US">
 			<Text>The band settles</Text>

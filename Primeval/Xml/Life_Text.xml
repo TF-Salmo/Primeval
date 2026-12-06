@@ -43,5 +43,22 @@
 		<Row Tag="LOC_PRIMEVAL_SEASON_WINTER_BODY" Language="en_US"><Text>The cold bites. Land units on Tundra or Snow outside your borders lose 10 HP each turn until you know Fire. With Shelter, units in Forest or Jungle heal.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_NEOLITHIC_TITLE" Language="en_US"><Text>The Neolithic Revolution</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_NEOLITHIC_BODY" Language="en_US"><Text>Farming and shared work change everything. All your cities get +1 [ICON_Housing] Housing, and a free Builder joins your capital.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_FORAGE_TITLE" Language="en_US"><Text>The band eats: {1_Res}</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_FORAGE_BODY" Language="en_US"><Text>+{1_Meal} Food, +{2_Sci} [ICON_Science] Science, +{3_Cul} [ICON_Culture] Culture, +{4_Gold} [ICON_Gold] Gold, +{5_Faith} [ICON_Faith] Faith.[NEWLINE]Band: {6_Size}, {7_Food} Food. {8_Next}</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_FORAGE_NEXT" Language="en_US"><Text>{1_Num} more Food to grow.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_FAMILY_NAME" Language="en_US"><Text>Family</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_CLAN_NAME" Language="en_US"><Text>Clan</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_TRIBE_NAME" Language="en_US"><Text>Tribe</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_GREAT_TRIBE_NAME" Language="en_US"><Text>Great Tribe</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_FAMILY_TITLE" Language="en_US"><Text>A family band</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_FAMILY_BODY" Language="en_US"><Text>Your band is a single family.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_CLAN_TITLE" Language="en_US"><Text>The band becomes a Clan</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_CLAN_BODY" Language="en_US"><Text>Well fed, your band has grown into a Clan. Campfire Lore gives +1 [ICON_Science] Science and +1 [ICON_Culture] Culture more. Once you know Shelter, a Clan can rest a turn to settle (first city: 1 [ICON_Citizen] Population).</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_TRIBE_TITLE" Language="en_US"><Text>The band becomes a Tribe</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_TRIBE_BODY" Language="en_US"><Text>Your band is now a Tribe, strong enough to found a city. Rest it a turn to settle (first city: 2 [ICON_Citizen] Population), or keep foraging to become a Great Tribe.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_GREAT_TRIBE_TITLE" Language="en_US"><Text>A Great Tribe</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_SIZE_GREAT_TRIBE_BODY" Language="en_US"><Text>Your band is a Great Tribe. Rest it a turn to settle: its first city starts with 3 [ICON_Citizen] Population.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_STORES_TITLE" Language="en_US"><Text>The band's people settle</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_STORES_BODY" Language="en_US"><Text>The {1_Size} founds your first city with {2_Pop} [ICON_Citizen] Population.</Text></Row>
 	</LocalizedText>
 </GameData>

@@ -119,6 +119,7 @@
     <UpdateIcons id="BandIcons">
       <Properties><LoadOrder>500</LoadOrder></Properties>
       <File>Xml/Units/Band_Icons.xml</File>
+      <File>Xml/Buildings/PalisadeWalls_Icons.xml</File>
     </UpdateIcons>
     <UpdateDatabase id="EraFixXP1" criteria="PrimevalXP1">
       <Properties><LoadOrder>518</LoadOrder></Properties>
@@ -131,6 +132,36 @@
     <UpdateArt id="PrimevalArt">
       <File>Art/Primeval.dep</File>
     </UpdateArt>
+    <ImportFiles id="PrimevalTextures">
+      <Properties><LoadOrder>500</LoadOrder></Properties>
+      <File>Icons/PrimevalBand22.dds</File>
+      <File>Icons/PrimevalBand256.dds</File>
+      <File>Icons/PrimevalBand32.dds</File>
+      <File>Icons/PrimevalBand38.dds</File>
+      <File>Icons/PrimevalBand50.dds</File>
+      <File>Icons/PrimevalBand80.dds</File>
+      <File>Icons/PrimevalBandFlagBlack22.dds</File>
+      <File>Icons/PrimevalBandFlagBlack32.dds</File>
+      <File>Icons/PrimevalBandFlagBlack80.dds</File>
+      <File>Icons/PrimevalBandFlagWhite22.dds</File>
+      <File>Icons/PrimevalBandFlagWhite32.dds</File>
+      <File>Icons/PrimevalBandFlagWhite80.dds</File>
+      <File>Art/ToT_BuildingAtlas_A_128.dds</File>
+      <File>Art/ToT_BuildingAtlas_A_256.dds</File>
+      <File>Art/ToT_BuildingAtlas_A_256_FOW.dds</File>
+      <File>Art/ToT_BuildingAtlas_A_32.dds</File>
+      <File>Art/ToT_BuildingAtlas_A_38.dds</File>
+      <File>Art/ToT_BuildingAtlas_A_50.dds</File>
+      <File>Art/ToT_BuildingAtlas_A_80.dds</File>
+    </ImportFiles>
+    <ImportFiles id="PrimevalUIFiles">
+      <File>UI/PrimevalUI.xml</File>
+      <File>UI/PrimevalUI.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="PrimevalUI">
+      <Properties><Context>InGame</Context></Properties>
+      <File>UI/PrimevalUI.xml</File>
+    </AddUserInterfaces>
   </InGameActions>
   <Files>
     <File>Sql/PrimevalPre.sql</File>
@@ -173,5 +204,27 @@
     <File>Config/PrimevalConfig.sql</File>
     <File>Config/PrimevalConfigText.xml</File>
     <File>Art/ArtDefs/Units.artdef</File>
+    <File>Xml/Buildings/PalisadeWalls_Icons.xml</File>
+    <File>Icons/PrimevalBand22.dds</File>
+    <File>Icons/PrimevalBand256.dds</File>
+    <File>Icons/PrimevalBand32.dds</File>
+    <File>Icons/PrimevalBand38.dds</File>
+    <File>Icons/PrimevalBand50.dds</File>
+    <File>Icons/PrimevalBand80.dds</File>
+    <File>Icons/PrimevalBandFlagBlack22.dds</File>
+    <File>Icons/PrimevalBandFlagBlack32.dds</File>
+    <File>Icons/PrimevalBandFlagBlack80.dds</File>
+    <File>Icons/PrimevalBandFlagWhite22.dds</File>
+    <File>Icons/PrimevalBandFlagWhite32.dds</File>
+    <File>Icons/PrimevalBandFlagWhite80.dds</File>
+    <File>Art/ToT_BuildingAtlas_A_128.dds</File>
+    <File>Art/ToT_BuildingAtlas_A_256.dds</File>
+    <File>Art/ToT_BuildingAtlas_A_256_FOW.dds</File>
+    <File>Art/ToT_BuildingAtlas_A_32.dds</File>
+    <File>Art/ToT_BuildingAtlas_A_38.dds</File>
+    <File>Art/ToT_BuildingAtlas_A_50.dds</File>
+    <File>Art/ToT_BuildingAtlas_A_80.dds</File>
+    <File>UI/PrimevalUI.xml</File>
+    <File>UI/PrimevalUI.lua</File>
   </Files>
 </Mod>

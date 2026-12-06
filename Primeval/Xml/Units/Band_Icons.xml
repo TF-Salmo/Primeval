@@ -1,11 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Wandering Band uses the Settler icons -->
+<!-- Wandering Band: footprint icon (from the Prehistoric Era mod's Pathfinder art),
+     one icon per file in Icons/PrimevalBand*.dds. Portrait stays the Settler's. -->
 <GameInfo>
+	<IconTextureAtlases>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND" IconSize="256" IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBand256.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND" IconSize="80"  IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBand80.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND" IconSize="50"  IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBand50.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND" IconSize="38"  IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBand38.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND" IconSize="32"  IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBand32.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND" IconSize="22"  IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBand22.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND_FLAG_WHITE" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBandFlagWhite80.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND_FLAG_WHITE" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBandFlagWhite32.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND_FLAG_WHITE" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBandFlagWhite22.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND_FLAG_BLACK" IconSize="80" IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBandFlagBlack80.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND_FLAG_BLACK" IconSize="32" IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBandFlagBlack32.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_BAND_FLAG_BLACK" IconSize="22" IconsPerRow="1" IconsPerColumn="1" Filename="PrimevalBandFlagBlack22.dds"/>
+	</IconTextureAtlases>
 	<IconDefinitions>
-		<Row Name="ICON_UNIT_PRIMEVAL_BAND" Atlas="ICON_ATLAS_UNITS" Index="0"/>
-		<Row Name="ICON_UNIT_PRIMEVAL_BAND_FOW" Atlas="ICON_ATLAS_UNITS_FOW" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND" Atlas="ICON_ATLAS_PRIMEVAL_BAND" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND_FOW" Atlas="ICON_ATLAS_PRIMEVAL_BAND" Index="0"/>
 		<Row Name="ICON_UNIT_PRIMEVAL_BAND_PORTRAIT" Atlas="ICON_ATLAS_UNIT_PORTRAITS" Index="0"/>
-		<Row Name="ICON_UNIT_PRIMEVAL_BAND_WHITE" Atlas="ICON_ATLAS_UNIT_FLAG_SYMBOLS_WHITE" Index="0"/>
-		<Row Name="ICON_UNIT_PRIMEVAL_BAND_BLACK" Atlas="ICON_ATLAS_UNIT_FLAG_SYMBOLS_BLACK" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND_WHITE" Atlas="ICON_ATLAS_PRIMEVAL_BAND_FLAG_WHITE" Index="0"/>
+		<Row Name="ICON_UNIT_PRIMEVAL_BAND_BLACK" Atlas="ICON_ATLAS_PRIMEVAL_BAND_FLAG_BLACK" Index="0"/>
 	</IconDefinitions>
 </GameInfo>
