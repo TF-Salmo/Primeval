@@ -207,12 +207,60 @@ end
 -- The tech/civic the player is working on. A human's choice is sent by
 -- UI/PrimevalUI.lua (the gameplay side does not always see it before the
 -- first city); the AI's comes from the game.
+-- Before the first city the game may leave research/civic blank (-1).
+-- Then the cheapest tech/civic whose prerequisites are known is chosen and
+-- set as current, so progress always has somewhere to go.
+local function PrereqsMet(prereqTable, keyCol, prereqCol, rowType, hasFn)
+	for p in prereqTable() do
+		if p[keyCol] == rowType and not hasFn(p[prereqCol]) then return false; end
+	end
+	return true;
+end
+local function AutoTech(pPlayer)
+	local t = pPlayer:GetTechs();
+	local best = nil;
+	for row in GameInfo.Technologies() do
+		if not t:HasTech(row.Index) and (best == nil or row.Cost < best.Cost)
+		   and PrereqsMet(GameInfo.TechnologyPrereqs, "Technology", "PrereqTech", row.TechnologyType,
+		                  function(pt) return HasTech(pPlayer, pt); end) then
+			best = row;
+		end
+	end
+	if best then
+		Try("SetResearchingTech", function() t:SetResearchingTech(best.Hash); end);
+		if pPlayer:GetProperty("PL_AutoTech") ~= best.Index then
+			pPlayer:SetProperty("PL_AutoTech", best.Index);
+			Log("auto research " .. best.TechnologyType);
+		end
+	end
+	return best and best.Index or nil;
+end
+local function AutoCivic(pPlayer)
+	local c = pPlayer:GetCulture();
+	local best = nil;
+	for row in GameInfo.Civics() do
+		if not c:HasCivic(row.Index) and (best == nil or row.Cost < best.Cost)
+		   and PrereqsMet(GameInfo.CivicPrereqs, "Civic", "PrereqCivic", row.CivicType,
+		                  function(pc) return HasCivic(pPlayer, pc); end) then
+			best = row;
+		end
+	end
+	if best then
+		Try("SetProgressingCivic", function() c:SetProgressingCivic(best.Index); end);
+		if pPlayer:GetProperty("PL_AutoCivic") ~= best.Index then
+			pPlayer:SetProperty("PL_AutoCivic", best.Index);
+			Log("auto civic " .. best.CivicType);
+		end
+	end
+	return best and best.Index or nil;
+end
+
 local function TargetTech(pPlayer)
 	local t = pPlayer:GetTechs();
 	local id = pPlayer:IsHuman() and pPlayer:GetProperty("PL_TargetTech") or nil;
 	if id == nil or id < 0 then id = t:GetResearchingTech(); end
 	local row = (id ~= nil and id >= 0) and GameInfo.Technologies[id] or nil;
-	if row == nil or t:HasTech(row.Index) then return nil; end
+	if row == nil or t:HasTech(row.Index) then return AutoTech(pPlayer); end
 	return row.Index;
 end
 local function TargetCivic(pPlayer)
@@ -220,7 +268,7 @@ local function TargetCivic(pPlayer)
 	local id = pPlayer:IsHuman() and pPlayer:GetProperty("PL_TargetCivic") or nil;
 	if id == nil or id < 0 then id = c:GetProgressingCivic(); end
 	local row = (id ~= nil and id >= 0) and GameInfo.Civics[id] or nil;
-	if row == nil or c:HasCivic(row.Index) then return nil; end
+	if row == nil or c:HasCivic(row.Index) then return AutoCivic(pPlayer); end
 	return row.Index;
 end
 
@@ -447,6 +495,20 @@ local function OnPlayerTurnStarted(playerID)
 		end
 	end
 
+	if pPlayer:IsHuman() then
+		Try("ProgressLog", function()
+			local t, c = pPlayer:GetTechs(), pPlayer:GetCulture();
+			local tech, civic = t:GetResearchingTech(), c:GetProgressingCivic();
+			local tn = (tech and tech >= 0) and GameInfo.Technologies[tech].TechnologyType or "none";
+			local cn = (civic and civic >= 0) and GameInfo.Civics[civic].CivicType or "none";
+			Log(string.format("p%d turn %d: cities %d, tech %s %s/%s (UI %s), civic %s %s/%s (UI %s)",
+				playerID, ElapsedTurns(), pPlayer:GetCities():GetCount(),
+				tn, tostring(tech and tech >= 0 and t:GetResearchProgress(tech) or "-"), tostring(tech and tech >= 0 and t:GetResearchCost(tech) or "-"),
+				tostring(pPlayer:GetProperty("PL_TargetTech")),
+				cn, tostring(civic and civic >= 0 and c:GetCulturalProgress(civic) or "-"), tostring(civic and civic >= 0 and c:GetCultureCost(civic) or "-"),
+				tostring(pPlayer:GetProperty("PL_TargetCivic"))));
+		end);
+	end
 	if units >= LABOUR_UNITS then CivicBoost(pPlayer, "CIVIC_DIVISION_OF_LABOUR"); end
 	if ElapsedTurns() > 4 * SEASON_TURNS then TechBoost(pPlayer, "TECH_ZODIAC"); end
 	CheckNeolithic(playerID, pPlayer);
