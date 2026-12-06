@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 6/20/2017 2:19:18 PM -->
+<GameData>
+	<!-- To be consistent, we're going to define our policy's icon as the standard military slot policy icon.-->
+	<IconDefinitions>
+		<Row Name="ICON_POLICY_THE_HUNT"  Atlas="ICON_ATLAS_POLICIES" Index="1"/>
+	</IconDefinitions>
+</GameData>

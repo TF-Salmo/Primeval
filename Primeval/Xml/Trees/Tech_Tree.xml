@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 5/13/2017 12:31:05 AM -->
+
+<!-- Technology Tree Rows are a -3 to 4 index with -3 at the top of the screen, 0 in the middle, and 4 at the bottom -->
+<!-- The Rows are modified in the <Technologies> section -->
+<!-- Technology Tree Columns are not set specifically in this XML unlike Rows -->
+<!-- Technology Tree Columns are <Cost> weighted, relative to each other, within their specific <EraType>, both of which are set in the <Technologies> section -->
+<!-- Lines are automatically generated between techs via the <TechnologyPrereqs> section -->
+<!-- All you need to do is set what technologies are the <PrereqTech> for a particular tech.  The engine does the rest -->
+<!-- -->
+
+<GameInfo>
+	<Types>
+		<!-- The 4 Elements -->
+		<Row Type="TECH_WAYOFTHEHEAVENS" Kind="KIND_TECH" />
+		<Row Type="TECH_WAYOFTHEEARTH" Kind="KIND_TECH" />
+		<Row Type="TECH_WAYOFTHEFIRE" Kind="KIND_TECH" />
+
+		<!-- First level tech's -->
+		<Row Type="TECH_HUNTING" Kind="KIND_TECH" />
+		<Row Type="TECH_STONE_TOOLS" Kind="KIND_TECH" />
+		<Row Type="TECH_FIRE" Kind="KIND_TECH" />
+		<Row Type="TECH_SHELTER" Kind="KIND_TECH" />
+
+		<!-- Second level tech's -->
+		<Row Type="TECH_ZODIAC" Kind="KIND_TECH" />
+		<Row Type="TECH_COOKING" Kind="KIND_TECH" />
+		<Row Type="TECH_AGRICULTURE" Kind="KIND_TECH" />
+		<Row Type="TECH_METALERGY" Kind="KIND_TECH" />
+
+	</Types>
+
+	<Technologies>
+		<!-- Ancient Era-->
+		<!-- WAY OF ..... -->
+		<Row
+			TechnologyType="TECH_WAYOFTHEHEAVENS"
+			Name="The Way of the Heavens"
+			Cost="10"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="The earth shrinks to insignificance in comparison to the heavens. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Shelter"
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="-3"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Row
+			TechnologyType="TECH_WAYOFTHEEARTH"
+			Name="The way of the Earth"
+			Cost="10"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="The earth is a flower. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Hunting [NEWLINE]  *  Technology: Gathering [NEWLINE]  *  Technology: Stone Tools"
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="0"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Row
+			TechnologyType="TECH_WAYOFTHEFIRE"
+			Name="The Way of Fire"
+			Cost="10"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="The most powerful weapon on earth is the human soul on fire. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Fire"
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="3"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<!-- Early Techs -->
+		<Row
+			TechnologyType="TECH_ZODIAC"
+			Name="The Zodiac"
+			Cost="20"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="Discover the apparent path of the Sun across the celestial sphere over the course of the year."
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="-2"
+			AdvisorType="ADVISOR_RELIGIOUS"
+		/>
+
+		<Row
+			TechnologyType="TECH_FIRE"
+			Name="Fire"
+			Cost="15"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="The fire is the main comfort of the camp, whether in summer or winter. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Cooking"
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="3"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+
+		<Row
+			TechnologyType="TECH_HUNTING"
+			Name="Hunting"
+			Cost="15"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="Catching wild animals for food. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  * Various animal resources"
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="0"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Row
+			TechnologyType="TECH_COOKING"
+			Name="Cooking"
+			Cost="17"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="The skill of preparing food by combining, mixing, and heating ingredients. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  * Various cooking resources"
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="3"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Row
+			TechnologyType="TECH_AGRICULTURE"
+			Name="Agriculture"
+			Cost="17"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="The cultivation of crops."
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="0"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Row
+			TechnologyType="TECH_SHELTER"
+			Name="Shelter"
+			Cost="17"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="A place giving temporary protection from bad weather or danger. [NEWLINE][NEWLINE] Unlocks: [NEWLINE] Bonus: +1 [ICON_HOUSING] housing in your capital city."
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="-3"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Row
+			TechnologyType="TECH_STONE_TOOLS"
+			Name="Stone Tools"
+			Cost="18"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="Allows something to be determined."
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="-1"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Row
+			TechnologyType="TECH_METALERGY"
+			Name="Metalergy"
+			Cost="19"
+			Repeatable="0"
+			EmbarkUnitType=""
+			EmbarkAll="0"
+			Description="Allows something to be determined."
+			EraType="ERA_ANCIENT"
+			Critical="0"
+			BarbarianFree="0"
+			UITreeRow="3"
+			AdvisorType="ADVISOR_GENERIC"
+		/>
+
+		<Update>
+			<Where TechnologyType="TECH_MINING"/>
+			<Set UITreeRow="2"/>
+		</Update>
+
+	</Technologies>
+
+	<TechnologyPrereqs>
+		<!-- Ancient Era-->
+		<!-- Remove existing legacy dependencies -->
+		<Delete Technology="TECH_IRRIGATION" PrereqTech="TECH_POTTERY" />
+		<Delete Technology="TECH_MINING" PrereqTech="TECH_MASONARY" />
+		<Delete Technology="TECH_MINING" PrereqTech="TECH_BRONZE_WORKING" />
+		<Delete Technology="TECH_MINING" PrereqTech="TECH_THE_WHEEL" />
+
+		<!-- Ancient Era-->
+		<!-- The 3 elements -->
+		<!-- Way of Earth -->
+		<Row Technology="TECH_STONE_TOOLS" PrereqTech="TECH_WAYOFTHEEARTH" />
+		<Row Technology="TECH_HUNTING" PrereqTech="TECH_WAYOFTHEEARTH" />
+		<Row Technology="TECH_AGRICULTURE" PrereqTech="TECH_HUNTING" />
+
+		<!-- Way of Heavens -->
+		<Row Technology="TECH_ZODIAC" PrereqTech="TECH_WAYOFTHEHEAVENS" />
+		<Row Technology="TECH_SHELTER" PrereqTech="TECH_WAYOFTHEHEAVENS" />
+		<Row Technology="TECH_ASTROLOGY" PrereqTech="TECH_ZODIAC" />
+
+		<!-- Way of the Fire -->
+		<Row Technology="TECH_FIRE" PrereqTech="TECH_WAYOFTHEFIRE" />
+		<Row Technology="TECH_COOKING" PrereqTech="TECH_FIRE" />
+		<Row Technology="TECH_POTTERY" PrereqTech="TECH_FIRE" />
+		<Row Technology="TECH_METALERGY" PrereqTech="TECH_COOKING" />
+		<Row Technology="TECH_METALERGY" PrereqTech="TECH_MINING" />
+		<Row Technology="TECH_MINING" PrereqTech="TECH_FIRE" />
+
+		<!-- Hooks to Early legacy techs -->
+		<Row Technology="TECH_SAILING" PrereqTech="TECH_SHELTER" />
+		<Row Technology="TECH_ANIMAL_HUSBANDRY" PrereqTech="TECH_HUNTING" />
+		<Row Technology="TECH_MINING" PrereqTech="TECH_STONE_TOOLS" />
+		<Row Technology="TECH_IRRIGATION" PrereqTech="TECH_AGRICULTURE" />
+		<Row Technology="TECH_POTTERY" PrereqTech="TECH_AGRICULTURE" />
+
+
+	</TechnologyPrereqs>
+
+</GameInfo>

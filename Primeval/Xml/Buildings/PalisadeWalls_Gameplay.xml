@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<GameData>
+	<Types>
+		<Row Type="BUILDING_PALISADE_WALL" Kind="KIND_BUILDING" />
+	</Types>
+	<Buildings>
+		<Row
+			  BuildingType="BUILDING_PALISADE_WALL"
+			  Name="LOC_BUILDING_PALISADE_WALL_NAME"
+			  PrereqTech="TECH_SHELTER"
+			  PrereqDistrict="DISTRICT_CITY_CENTER"
+			  Description="LOC_BUILDING_PALISADE_WALL_DESCRIPTION"
+			  Housing="0"
+			  Entertainment="0"
+			  PurchaseYield="YIELD_GOLD"
+			  Maintenance="1"
+			  Cost="60"
+			  AdvisorType="ADVISOR_GENERIC"
+			  OuterDefenseHitPoints="10"
+			  OuterDefenseStrength="1"
+			  ObsoleteEra="NO_ERA"
+	  />
+		<!--
+    <Row BuildingType="BUILDING_PALISADE_WALL" 
+		 Name="LOC_BUILDING_PALISADE_WALL_NAME" 
+		 PrereqDistrict="DISTRICT_CITY_CENTER" 
+		 PurchaseYield="YIELD_GOLD" 
+		 Cost="60" 
+		 AdvisorType="ADVISOR_GENERIC"/>
+		 -->
+	</Buildings>
+
+	<Building_YieldChanges>
+		<!--
+    <Row BuildingType="BUILDING_PALISADE_WALL" 
+		 YieldType="YIELD_CULTURE" 
+		 YieldChange="3"/>
+		 -->
+	</Building_YieldChanges>
+
+	<Building_GreatPersonPoints>
+		<!--
+    <Row BuildingType="BUILDING_PALISADE_WALL" GreatPersonClassType="GREAT_PERSON_CLASS_ARTIST" PointsPerTurn="1"/>
+    <Row BuildingType="BUILDING_PALISADE_WALL" GreatPersonClassType="GREAT_PERSON_CLASS_ENGINEER" PointsPerTurn="1"/>
+    <Row BuildingType="BUILDING_PALISADE_WALL" GreatPersonClassType="GREAT_PERSON_CLASS_MUSICIAN" PointsPerTurn="1"/>
+    <Row BuildingType="BUILDING_PALISADE_WALL" GreatPersonClassType="GREAT_PERSON_CLASS_WRITER" PointsPerTurn="1"/>
+	-->
+	</Building_GreatPersonPoints>
+</GameData>

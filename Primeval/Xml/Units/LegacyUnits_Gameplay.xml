@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 6/20/2017 6:08:39 PM -->
+<GameData>
+	<!--  -->
+	<Units>
+		<!-- LEGACY SCOUT UNITS (NOMADS)-->
+		<Update>
+			<Set BaseSightRange ="1"/>
+			<Where UnitType="UNIT_SCOUT"/>
+		</Update>
+		<Update>
+			<Set BaseMoves ="1"/>
+			<Where UnitType="UNIT_SCOUT"/>
+		</Update>
+		<Update>
+			<Set ObsoleteTech ="TECH_SHELTER"/>
+			<Where UnitType="UNIT_SCOUT"/>
+		</Update>
+		
+		
+	</Units>
+</GameData>

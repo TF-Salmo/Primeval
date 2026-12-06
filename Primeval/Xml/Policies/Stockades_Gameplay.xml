@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<!-- Almost all gameplay types should first be added to the types table. -->
+	<!-- This serves as a central way to reference any type -->
+	<Types>
+		<Row Type="POLICY_STOCKADES" Kind="KIND_POLICY" />
+	</Types>
+
+	<!-- Define the new policy! -->
+	<!-- This policy requires the defensive tactics civic and is a military slot policy.-->
+	<!-- The icon of the policy is inferred by the PolicyType.  ICON_POLICY_STOCKADES -->
+	<!-- The historical context of the policy is inferred by the type as well. LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_STOCKADES_CHAPTER_HISTORY_PARA_<1-N>-->
+	<Policies>
+		<Row PolicyType="POLICY_STOCKADES"
+			 Name="LOC_POLICY_STOCKADES_NAME"
+			 Description="LOC_POLICY_STOCKADES_DESCRIPTION"
+			 PrereqCivic="CIVIC_DIVISION_OF_LABOUR"
+			 GovernmentSlotType="SLOT_MILITARY" />
+	</Policies>
+
+	<!-- Let's make the policy become obsolete when another policy is made available. -->
+	<!-- In this case, when Propaganda is unlocked, our policy can no longer be used. -->
+	<ObsoletePolicies>
+		<Row PolicyType="POLICY_STOCKADES"
+			 ObsoletePolicy="POLICY_BASTIONS" />
+	</ObsoletePolicies>
+
+	<!-- The actual gameplay of the policy. -->
+	<!-- Many gameplay concepts utilize the modifier system to implact the game. -->
+	<!-- This gives designers some crazy flexibility with their mods. -->
+	<!-- This example mod will keep things simple, we'll give every player city +2 production  -->
+	<PolicyModifiers>
+		<Row PolicyType="POLICY_STOCKADES"
+			 ModifierId="POLICY_STOCKADES_MODIFIER"/>
+	</PolicyModifiers>
+
+	<!-- Define our new modifier and base it on the existing dynamic modifier type. -->
+	<Modifiers>
+		<Row ModifierId="POLICY_STOCKADES_MODIFIER" ModifierType="MODIFIER_PLAYER_CITIES_ADJUST_OUTER_DEFENSE" />
+	</Modifiers>
+
+	<!-- Provide the required arguments to the modifier. -->
+	<ModifierArguments>
+		<Row ModifierId="POLICY_STOCKADES_MODIFIER" Name="Amount" Type ="ARGTYPE_IDENTITY" Value="3" Extra ="" SecondExtra = "" />
+	</ModifierArguments>
+	
+</GameData>
+
+
+
+
+

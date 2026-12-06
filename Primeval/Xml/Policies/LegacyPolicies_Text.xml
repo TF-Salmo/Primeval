@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 6/20/2017 4:15:34 PM -->
+<GameData>
+	<!-- LEGACY POLICIY CHANGES -->
+	<LocalizedText>
+		<!-- SURVEY POLICY-->
+		<Update>
+			<Set Text="Double experience for nomad units."/>
+			<Where Tag="LOC_POLICY_SURVEY_DESCRIPTION"/>
+		</Update>
+
+
+	</LocalizedText>
+</GameData>

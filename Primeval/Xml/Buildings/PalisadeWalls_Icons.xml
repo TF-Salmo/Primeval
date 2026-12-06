@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 5/3/2017 3:43:18 PM -->
+
+
+<GameInfo>
+	<IconTextureAtlases>
+		<Row Name="ICON_SA_ATLAS" IconSize="32" IconsPerRow="8" IconsPerColumn="8" Filename="ToT_BuildingAtlas_A_32.dds"/>
+		<Row Name="ICON_SA_ATLAS" IconSize="38" IconsPerRow="8" IconsPerColumn="8" Filename="ToT_BuildingAtlas_A_38.dds"/>
+		<Row Name="ICON_SA_ATLAS" IconSize="50" IconsPerRow="8" IconsPerColumn="8" Filename="ToT_BuildingAtlas_A_50.dds"/>
+		<Row Name="ICON_SA_ATLAS" IconSize="80" IconsPerRow="8" IconsPerColumn="8" Filename="ToT_BuildingAtlas_A_80.dds"/>
+		<Row Name="ICON_SA_ATLAS" IconSize="128" IconsPerRow="8" IconsPerColumn="8" Filename="ToT_BuildingAtlas_A_128.dds"/>
+		<Row Name="ICON_SA_ATLAS" IconSize="256" IconsPerRow="8" IconsPerColumn="8" Filename="ToT_BuildingAtlas_A_256.dds"/>
+		<Row Name="ICON_SA_ATLAS_FOW" IconSize="256" IconsPerRow="8" IconsPerColumn="8" Filename="ToT_BuildingAtlas_A_256_FOW.dds"/>
+	</IconTextureAtlases>
+	<IconDefinitions>
+		<Row Name="ICON_BUILDING_PALISADE_WALL"
+			 Atlas="ICON_SA_ATLAS"
+			 Index="0"/>
+		<!--
+		<Row Name="ICON_DISTRICT_SOUQ"
+			 Atlas="ICON_SA_ATLAS" 
+			 Index="1"/>
+		<Row Name="ICON_DISTRICT_SHOPPING_COMPLEX_FOW"
+			 Atlas="ICON_SA_ATLAS_DISTRICTS_FOW" 
+			 Index="0"/>
+		<Row Name="ICON_DISTRICT_SOUQ_FOW"
+			 Atlas="ICON_SA_ATLAS_DISTRICTS_FOW" 
+			 Index="1"/>
+			 -->
+	</IconDefinitions>
+</GameInfo>

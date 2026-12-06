@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 5/27/2017 11:50:57 AM -->
+<GameData>
+	<LocalizedText>
+		<!-- The name of the building. -->
+		<Row Tag="LOC_GOVERNMENT_KRATEROCRACY_NAME" Language="en_US">
+			<Text>Kraterocracy</Text>
+		</Row>
+		
+		<!-- The description of the building, used in various places. 
+		     Kratocracy inherent bonus-->
+		<Row Tag="LOC_GOVT_INHERENT_BONUS_KRATEROCRACY" Language="en_US">
+			<Text>No bonus.</Text>
+		</Row>
+		<!-- Kratocracy accumulated bonus brief -->
+		<Row Tag="LOC_GOVT_LEGACY_BONUS_BRIEF_KRATEROCRACY" Language="en_US">
+			<Text>Kratocracy accumulated bonus brief</Text>
+		</Row>
+		<!-- Kratocracy legacy bonus  -->
+		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_KRATEROCRACY" Language="en_US">
+			<Text>No bonus.</Text>
+		</Row>
+
+		<!-- Pedia text (historical context) about the new building. 
+		LOC_PEDIA_BUILDINGS_PAGE_GOVT_KRATEROCRACY_CHAPTER_HISTORY_PARA_1 -->
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_GOVT_KRATEROCRACY_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Kratocracy is the rule by the strong; a system of governance where those who are strong enough seize power through physical force, social maneuvering or political cunning. The process can mimic Darwinian selection.</Text>
+		</Row>
+	</LocalizedText>
+</GameData>

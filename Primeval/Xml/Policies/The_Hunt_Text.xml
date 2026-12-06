@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 6/20/2017 2:20:34 PM -->
+<GameData>
+	<LocalizedText>
+		<!-- The name of the policy. -->
+		<Row Tag="LOC_POLICY_THE_HUNT_NAME" Language="en_US">
+			<Text>The Hunt</Text>
+		</Row>
+
+		<!-- The description of the policy. -->
+		<!-- +1 City [ICON_Ranged] Ranged Strength -->
+		<Row Tag="LOC_POLICY_THE_HUNT_DESCRIPTION" Language="en_US">
+			<Text>+1 [ICON_MOVEMENT] movement for nomads.</Text>
+		</Row>
+
+		<!-- Civilopedia information about the policy. -->
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_THE_HUNT_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>By Late Paleolithic or Old Stone Age times, human groups survived by combining hunting and fishing with the gathering of fruits, berries, grains,	and root crops that grew in the wild. They had created a considerable number of tools to assist them in these critical endeavors. Tools of wood and bone have perished; thus surviving stone tools are our main evidence of the	technology of this epoch.</Text>
+		</Row>
+		<!--
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_STOCKADES_CHAPTER_HISTORY_PARA_2" Language="en_US">
+			<Text>Moar text because I love text. Blah blah text.</Text>
+		</Row>
+		-->
+
+	</LocalizedText>
+</GameData>

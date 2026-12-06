@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<GameData>
+	<LocalizedText>
+		<!-- The name of the building. -->
+		<Row Tag="LOC_BUILDING_PALISADE_WALL_NAME" Language="en_US">
+			<Text>Palisade Wall</Text>
+		</Row>
+
+		<!-- The description of the building, used in various places. -->
+		<Row Tag="LOC_BUILDING_PALISADE_WALL_DESCRIPTION" Language="en_US">
+			<Text>A wooden stake wall around the city centre that provides minimal city defense. Walls allow [ICON_Ranged] ranged strikes at enemies and must be defeated before a city can be assaulted.</Text>
+		</Row>
+
+		<!-- Pedia text (historical context) about the new building. -->
+		<Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_PALISADE_WALL_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>A palisade—sometimes called a stakewall or a paling—is typically a fence or wall made from wooden stakes or tree trunks and used as a defensive structure or enclosure. Typical construction consisted of small or mid-sized tree trunks aligned vertically, with no free space in between. The trunks were sharpened or pointed at the top, and were driven into the ground and sometimes reinforced with additional construction. The height of a palisade ranged from around a metre to as high as 3-4 m. As a defensive structure.</Text>
+		</Row>
+	</LocalizedText>
+</GameData>

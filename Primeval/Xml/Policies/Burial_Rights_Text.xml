@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+		<LocalizedText>
+			<!-- The name of the policy. -->
+			<Row Tag="LOC_POLICY_BURIAL_RIGHTS_NAME" Language="en_US">
+				<Text>Burial Rights</Text>
+			</Row>
+
+			<!-- The description of the policy. -->
+			<!-- +1 City [ICON_Ranged] Ranged Strength -->
+			<Row Tag="LOC_POLICY_BURIAL_RIGHTS_DESCRIPTION" Language="en_US">
+				<Text>+1 [ICON_FAITH] faith for each quarry.</Text>
+			</Row>
+
+			<!-- Civilopedia information about the policy. -->
+			<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_BURIAL_RIGHTS_CHAPTER_HISTORY_PARA_1" Language="en_US">
+				<Text>Burial or interment is the ritual act of placing a dead person or animal, sometimes with objects, into the ground. This is accomplished by excavating a pit or trench, placing the deceased and objects in it, and covering it over. Humans have been burying their dead for at least 100,000 years. Burial is often seen as indicating respect for the dead. It has been used to prevent the odor of decay, to give family members closure and prevent them from witnessing the decomposition of their loved ones, and in many cultures it has been seen as a necessary step for the deceased to enter the afterlife or to give back to the cycle of life.</Text>
+			</Row>
+			<!--
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_STOCKADES_CHAPTER_HISTORY_PARA_2" Language="en_US">
+			<Text>Moar text because I love text. Blah blah text.</Text>
+		</Row>
+		-->
+			
+	</LocalizedText>
+</GameData>

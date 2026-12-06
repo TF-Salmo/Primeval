@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Default</Configuration>
+    <Name>Primeval</Name>
+    <Guid>33b55793-6561-485c-afba-a2daf808cca7</Guid>
+    <ProjectGuid>b565628d-ba63-484d-a966-382b46a5833a</ProjectGuid>
+    <ModVersion>1</ModVersion>
+    <Teaser>Early human development</Teaser>
+    <Description>Early human development</Description>
+    <Authors>Salmo.</Authors>
+    <SpecialThanks>
+    </SpecialThanks>
+    <AffectsSavedGames>true</AffectsSavedGames>
+    <SupportsSinglePlayer>true</SupportsSinglePlayer>
+    <SupportsMultiplayer>true</SupportsMultiplayer>
+    <SupportsHotSeat>true</SupportsHotSeat>
+    <AssemblyName>Primeval</AssemblyName>
+    <RootNamespace>Primeval</RootNamespace>
+    <InGameActionData><![CDATA[<InGameActions><UpdateDatabase id="DatabaseAction"><File>Sql/Resources.sql</File><File>Sql/GoodyHutWeights.sql</File><File>Xml/Buildings/PalisadeWalls_Gameplay.xml</File><File>Xml/Governments/Governments.xml</File><File>Xml/Trees/Tech_Tree.xml</File><File>Xml/Trees/Civic_Tree.xml</File><File>Xml/Eras/Eras.xml</File><File>Sql/Units.sql</File><File>Sql/Buildings.sql</File><File>Xml/Policies/The_Hunt_Gameplay.xml</File><File>Xml/Policies/Stockades_Gameplay.xml</File><File>Xml/Policies/Burial_Rights_Gameplay.xml</File><File>Xml/Policies/LegacyPolicies.xml</File><File>Xml/Units/LegacyUnits_Gameplay.xml</File><File>Xml/Units/Barbarian_Gameplay.xml</File></UpdateDatabase><UpdateText id="TextAction"><File>Xml/Policies/Burial_Rights_Text.xml</File><File>Xml/Buildings/PalisadeWalls_Text.xml</File><File>Xml/Governments/Governments_Text.xml</File><File>Xml/Policies/The_Hunt_Text.xml</File><File>Xml/Policies/LegacyPolicies_Text.xml</File><File>Xml/Policies/Stockades_Text.xml</File><File>Xml/Units/LegacyUnits_Text.xml</File></UpdateText><AddGameplayScripts id="Starting Units"><File>LUA/StartingUnits.lua</File><File>LUA/CityFounded.lua</File></AddGameplayScripts><UpdateArt id="UpdateIcons"><File>Xml/Policies/The_Hunt_Icons.xml</File><File>Xml/Policies/Burial_Rights_Icons.xml</File><File>Xml/Policies/Stockades_Icons.xml</File></UpdateArt></InGameActions>]]></InGameActionData>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Default' ">
+    <OutputPath>.</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="LUA" />
+    <Folder Include="Art" />
+    <Folder Include="Xml" />
+    <Folder Include="Sql" />
+    <Folder Include="Xml\Buildings" />
+    <Folder Include="Xml\Eras" />
+    <Folder Include="Xml\Governments" />
+    <Folder Include="Xml\Units" />
+    <Folder Include="Xml\Trees" />
+    <Folder Include="Xml\Policies" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Art\Mod.Art.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_128.dds">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_256.dds">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_256_FOW.dds">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_32.dds">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_32.psd">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_38.dds">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_38.psd">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_50.dds">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_50.psd">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_80.dds">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\ToT_BuildingAtlas_A_80.psd">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Art\Untitled-1.psd">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="LUA\CityFounded.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="LUA\LuaScript1.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="LUA\StartingUnits.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="LUA\StartingUnits2.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="LUA\StartingUnits_Reference.lua">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Primeval.jpg">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Sql\Buildings.sql">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Sql\GoodyHutWeights.sql">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Sql\Resources.sql">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Sql\Units.sql">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Buildings\PalisadeWalls_Gameplay.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Buildings\PalisadeWalls_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Buildings\PalisadeWalls_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Eras\Eras.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Governments\Governments.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Governments\Governments_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\Burial_Rights_Gameplay.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\Burial_Rights_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\Burial_Rights_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\LegacyPolicies.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\LegacyPolicies_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\Stockades_Gameplay.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\Stockades_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\Stockades_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\The_Hunt_Gameplay.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\The_Hunt_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Policies\The_Hunt_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Trees\Civic_Tree.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Trees\Tech_Tree.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\Barbarian_Gameplay.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\Hunter_Gameplay.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\Hunter_Icons.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\Hunter_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\LegacyUnits_Gameplay.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\LegacyUnits_Text.xml">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Xml\Units\StartingUnits.xml">
+      <SubType>Content</SubType>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildLocalExtensionPath)Civ6.targets" />
+</Project>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <!-- For simplicity sake, we're going to reuse existing icons. -->
+  <IconDefinitions>
+    <!-- This is the unit icon for the unit. -->
+    <Row Name="ICON_UNIT_HUNTER" Atlas="ICON_ATLAS_UNITS" Index="1"/>
+
+    <!-- This is the portrait of the unit. -->
+    <Row Name="ICON_UNIT_HUNTER_PORTRAIT" Atlas="ICON_ATLAS_UNIT_PORTRAITS" Index="1"/>
+
+    <!-- Ethnic specific portrait of the unit.  This changes based on the leader. -->
+    <Row Name="ICON_ETHNICITY_ASIAN_UNIT_HUNTER_PORTRAIT" Atlas="ICON_ATLAS_ASIAN_UNIT_PORTRAITS" Index="1"/>
+    <Row Name="ICON_ETHNICITY_MEDIT_UNIT_HUNTER_PORTRAIT" Atlas="ICON_ATLAS_MEDITERRANEAN_UNIT_PORTRAITS" Index="1"/>
+    <Row Name="ICON_ETHNICITY_SOUTHAM_UNIT_HUNTER_PORTRAIT" Atlas="ICON_ATLAS_SOUTH_AMERICAN_UNIT_PORTRAITS" Index="1"/>
+    <Row Name="ICON_ETHNICITY_AFRICAN_UNIT_HUNTER_PORTRAIT" Atlas="ICON_ATLAS_AFRICAN_UNIT_PORTRAITS" Index="1"/>
+  </IconDefinitions>
+</GameData>

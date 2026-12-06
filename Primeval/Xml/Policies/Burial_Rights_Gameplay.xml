@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<!-- POLICY_BURIAL_RIGHTS -->
+	<Types>
+		<Row Type="POLICY_BURIAL_RIGHTS" Kind="KIND_POLICY" />
+	</Types>
+
+	<Policies>
+		<Row PolicyType="POLICY_BURIAL_RIGHTS"
+			 Name="LOC_POLICY_BURIAL_RIGHTS_NAME"
+			 Description="LOC_POLICY_BURIAL_RIGHTS_DESCRIPTION"
+			 PrereqCivic="CIVIC_CEREMONIAL_BURIAL"
+			 GovernmentSlotType="SLOT_ECONOMIC" />
+	</Policies>
+
+	<ObsoletePolicies>
+		<Row PolicyType="POLICY_BURIAL_RIGHTS"
+			 ObsoletePolicy="POLICY_BASTIONS" />
+	</ObsoletePolicies>
+
+	<PolicyModifiers>
+		<Row PolicyType="POLICY_BURIAL_RIGHTS"
+			 ModifierId="POLICY_BURIAL_RIGHTS_QUARRY_FAITH_MODIFIER"/>
+	</PolicyModifiers>
+
+	<Modifiers>
+		<Row ModifierId="POLICY_BURIAL_RIGHTS_QUARRY_FAITH_MODIFIER" ModifierType="MODIFIER_CITY_PLOT_YIELDS_ADJUST_PLOT_YIELD" />
+	</Modifiers>
+
+	<ModifierArguments>
+		<Row ModifierId="POLICY_BURIAL_RIGHTS_QUARRY_FAITH_MODIFIER" Name="YieldType" Type ="ARGTYPE_IDENTITY" Value="YIELD_FAITH" Extra ="" SecondExtra = "" />
+		<Row ModifierId="POLICY_BURIAL_RIGHTS_QUARRY_FAITH_MODIFIER" Name="Amount" Type ="ARGTYPE_IDENTITY" Value="1" Extra ="" SecondExtra = "" />
+	</ModifierArguments>
+
+</GameData>
+
+
+
+
+

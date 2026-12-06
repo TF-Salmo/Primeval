@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<LocalizedText>
+		<!-- The name of the policy. -->
+		<Row Tag="LOC_POLICY_STOCKADES_NAME" Language="en_US">
+			<Text>Stockades</Text>
+		</Row>
+
+		<!-- The description of the policy. -->
+		<!-- +1 City [ICON_Ranged] Ranged Strength -->
+		<Row Tag="LOC_POLICY_STOCKADES_DESCRIPTION" Language="en_US">
+			<Text>+3 City [ICON_Strength] Defensive Strength.</Text>
+		</Row>
+
+		<!-- Civilopedia information about the policy. -->
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_STOCKADES_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>A stockade is an enclosure of palisades and tall walls made of logs placed side by side vertically with the tops sharpened to provide security.</Text>
+		</Row>
+		<!--
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_STOCKADES_CHAPTER_HISTORY_PARA_2" Language="en_US">
+			<Text>Moar text because I love text. Blah blah text.</Text>
+		</Row>
+		-->
+	</LocalizedText>
+</GameData>

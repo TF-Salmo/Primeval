@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 5/25/2017 9:10:08 PM -->
+
+
+<GameData>
+
+	<Types>
+		<Row Type="ERA_PREHISTORIC" Kind="KIND_ERA" />
+	</Types>
+
+	<!-- Reorder the era chronology -->
+	<Eras>
+		<Update>
+			<Where EraType="ERA_INFORMATION"/>
+			<Set ChronologyIndex="9"/>
+		</Update>
+
+		<Update>
+			<Where EraType="ERA_ATOMIC"/>
+			<Set ChronologyIndex="8"/>
+		</Update>
+
+		<Update>
+			<Where EraType="ERA_MODERN"/>
+			<Set ChronologyIndex="7"/>
+		</Update>
+
+		<Update>
+			<Where EraType="ERA_INDUSTRIAL"/>
+			<Set ChronologyIndex="6"/>
+		</Update>
+
+		<Update>
+			<Where EraType="ERA_RENAISSANCE"/>
+			<Set ChronologyIndex="5"/>
+		</Update>
+
+		<Update>
+			<Where EraType="ERA_MEDIEVAL"/>
+			<Set ChronologyIndex="4"/>
+		</Update>
+
+		<Update>
+			<Where EraType="ERA_CLASSICAL"/>
+			<Set ChronologyIndex="3"/>
+		</Update>
+
+		<Update>
+			<Where EraType="ERA_ANCIENT"/>
+			<Set ChronologyIndex="2"/>
+		</Update>
+
+		<!-- Add Prehistoric Era -->
+		<Row
+			EraType="ERA_PREHISTORIC"
+			Name="Pre Historic"
+			Description="Human prehistory is the period from the time that behaviorally and anatomically modern humans first appear until the appearance of recorded history following the invention of writing systems."
+			ChronologyIndex="1"
+			WarmongerPoints="0"
+			GreatPersonBaseCost="0"
+			EraTechBackgroundTexture="TechTree_BGAncient"
+			EraCivicBackgroundTexture="TechTree_BGAncient"
+			WarmongerLevelDescription="LOC_WARMONGER_LEVEL_NONE"
+			EmbarkedUnitStrength="10"
+		/>
+	</Eras>
+
+	<StartEras>
+		<Row
+			EraType="ERA_PREHISTORIC"
+			Gold="0"
+			Faith="0"
+			FirstTurnCivicChange="0"
+			StartingPopulationCapital="1"
+			StartingPopulationOtherCities="1"
+			GrowthRate="0"
+			ProductionRate="0"
+			DistrictProductionRate="0"
+			StartingMeleeStrengthMajor="10"
+			StartingMeleeStrengthMinor="10"
+			ObsoleteReligion="0"
+			Tiles="0"
+			Year="-8000"
+			IgnoreGoodyHutTurn="0"
+			StartingRangedStrengthMajor="0"
+			StartingRangedStrengthMinor="0"
+			StartingAmenitiesCapital="0"
+			StartingHousingCapital="0"
+			StartingAmenitiesOtherCities="0"
+			StartingHousingOtherCities="0"
+		/>
+	</StartEras>
+
+</GameData>
+

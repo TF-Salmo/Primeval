@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 6/19/2017 3:15:02 PM -->
+<GameData>
+
+	<!--
+	<MajorStartingUnits>
+		<Row Era="ERA_PREHISTORIC" Unit="UNIT_SETTLER" Quantity="2"/>
+		<Row Era="ERA_PREHISTORIC" Unit="UNIT_WARRIOR" NotStartTile="true"/>
+		<Row Era="ERA_PREHISTORIC" Unit="UNIT_BUILDER" Quantity="2" OnDistrictCreated="true"/>
+		<Row Era="ERA_PREHISTORIC" Unit="UNIT_SCOUT" NotStartTile="true" Quantity="1"/>
+	</MajorStartingUnits>
+
+
+
+
+	<MajorStartingUnits>
+		<Row Unit="UNIT_TRADER" Era="ERA_PREHISTORIC" Quantity="1" NotStartTile="1" OnDistrictCreated="0" AiOnly="0" MinDifficulty="" DifficultyDelta="0" />
+		<Row Unit="UNIT_SCOUT" Era="ERA_PREHISTORIC" Quantity="1" NotStartTile="1" OnDistrictCreated="0" AiOnly="0" MinDifficulty="" DifficultyDelta="0" />
+
+	</MajorStartingUnits>
+
+	
+
+	="" Add new starting units
+	INSERT INTO MajorStartingUnits (Unit, Era, District, Quantity, NotStartTile, OnDistrictCreated, AiOnly, MinDifficulty, DifficultyDelta )
+	VALUES ("UNIT_SCOUT", "ERA_PREHISTORIC", "DISTRICT_CITY_CENTER", "1", "1", "0", "0", NULL, "0");
+
+	INSERT INTO MajorStartingUnits (Unit, Era, District, Quantity, NotStartTile, OnDistrictCreated, AiOnly, MinDifficulty, DifficultyDelta )
+	VALUES ("UNIT_WARRIOR", "ERA_PREHISTORIC", "DISTRICT_CITY_CENTER", "2", "1", "0", "0", NULL, "0");
+
+-->
+
+
+</GameData>

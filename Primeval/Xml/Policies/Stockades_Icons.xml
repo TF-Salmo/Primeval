@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<!-- To be consistent, we're going to define our policy's icon as the standard military slot policy icon.-->
+	<IconDefinitions>
+		<Row Name="ICON_POLICY_STOCKADES"  Atlas="ICON_ATLAS_POLICIES" Index="1"/>
+	</IconDefinitions>
+</GameData>

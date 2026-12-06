@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <!-- Almost all gameplay types should first be added to the types table. -->
+  <!-- This serves as a central way to reference any type -->
+  <Types>
+    <Row Type="UNIT_HUNTER" Kind="KIND_UNIT" />
+  </Types>
+
+  <!-- Define the actual unit. -->
+  <Units>
+    <Row>
+      <UnitType>UNIT_HUNTER</UnitType>
+      <Name>LOC_UNIT_HUNTER_NAME</Name>
+      <Description>LOC_UNIT_HUNTER_DESCRIPTION</Description>
+      <BaseSightRange>2</BaseSightRange>
+      <BaseMoves>1</BaseMoves>
+		<Combat>0</Combat>
+		<RangedCombat>0</RangedCombat>
+		<Range>0</Range>
+		<Bombard>0</Bombard>
+      <Domain>DOMAIN_LAND</Domain>
+      <FormationClass>FORMATION_CLASS_CIVILIAN</FormationClass>
+      <Cost>20</Cost>
+		<PopulationCost></PopulationCost>
+		<FoundCity>0</FoundCity>
+		<FoundReligion>0</FoundReligion>
+		<MakeTradeRoute>0</MakeTradeRoute>
+		<EvangelizeBelief>0</EvangelizeBelief>
+		<LaunchInquisition>0</LaunchInquisition>
+		<RequiresInquisition>0</RequiresInquisition>
+		<BuildCharges>1</BuildCharges>
+		<ReligiousStrength>0</ReligiousStrength>
+		<ReligionEvictPercent>0</ReligionEvictPercent>
+		<SpreadCharges>0</SpreadCharges>
+		<ExtractsArtifacts>0</ExtractsArtifacts>
+		<Flavor></Flavor>
+		<CanCapture>0</CanCapture>
+		<CanRetreatWhenCaptured>0</CanRetreatWhenCaptured>
+		<TraitType>TRAIT_HUNTER</TraitType>
+		<AllowBarbarians>0</AllowBarbarians>
+		<CostProgressionModel>NO_COST_PROGRESSION</CostProgressionModel>
+		<CostProgressionParam1>0</CostProgressionParam1>
+		<PromotionClass></PromotionClass>
+		<InitialLevel>1</InitialLevel>
+		<NumRandomChoices>0</NumRandomChoices>
+		<PrereqTech></PrereqTech>
+		<PrereqCivic></PrereqCivic>
+		<PrereqDistrict></PrereqDistrict>
+		<PrereqPopulation></PrereqPopulation>
+		<LeaderType></LeaderType>
+		<CanTrain></CanTrain>
+		<StrategicResource></StrategicResource>
+		<PurchaseYield></PurchaseYield>
+		<MustPurchase></MustPurchase>
+		<Maintenance></Maintenance>
+		<Stackable></Stackable>
+		<AirSlots></AirSlots>
+		<CanTargetAir></CanTargetAir>
+		<PseudoYieldType></PseudoYieldType>
+		<ZoneOfControl></ZoneOfControl>
+		<AntiAirCombat></AntiAirCombat>
+		<Spy></Spy>
+		<WMDCapable></WMDCapable>
+		<ParkCharges></ParkCharges>
+		<IgnoreMoves></IgnoreMoves>
+		<TeamVisibility></TeamVisibility>
+		<ObsoleteTech></ObsoleteTech>
+		<ObsoleteCivic></ObsoleteCivic>
+		<MandatoryObsoleteTech></MandatoryObsoleteTech>
+		<MandatoryObsoleteCivic></MandatoryObsoleteCivic>
+		<AdvisorType></AdvisorType>
+    </Row>
+  </Units>
+</GameData>

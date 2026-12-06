@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData4 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 5/14/2017 5:36:24 PM -->
+<GameData>
+	
+	<!-- New early civ Govt -->
+	<Types>
+		<Row Type="GOVERNMENT_GENIOCRACY" Kind="KIND_GOVERNMENT" />
+		<Row Type="GOVERNMENT_KRATEROCRACY" Kind="KIND_GOVERNMENT" />
+	</Types>
+	
+	<Governments>
+
+		<!-- TODO: Change name  Rule by the intelligent; a system of governance where creativity, 
+		     innovation, intelligence and wisdom are required for those who wish to govern. -->
+		<Row GovernmentType="GOVERNMENT_GENIOCRACY"
+			 Name="Geniocracy"
+			 PrereqCivic=""
+			 InherentBonusDesc="LOC_GOVT_INHERENT_BONUS_GENIOCRACY"
+			 AccumulatedBonusShortDesc="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_GENIOCRACY"
+			 AccumulatedBonusDesc="LOC_GOVT_ACCUMULATED_BONUS_GENIOCRACY"
+			 OtherGovernmentIntolerance="0"
+			 InfluencePointsPerTurn="0"
+			 InfluencePointsThreshold="50"
+			 InfluenceTokensPerThreshold="0"
+			 BonusType="NO_GOVERNMENTBONUS"
+		/>
+
+		<!-- TODO: Change name to "LOC_GOVERNMENT_KRATEROCRACY_NAME" Rule by the strong; a system of governance where 
+		     those who are strong enough seize power through physical force, social maneuvering or political cunning. -->
+		<Row GovernmentType="GOVERNMENT_KRATEROCRACY" 
+			 Name="LOC_GOVERNMENT_KRATEROCRACY_NAME" 
+			 PrereqCivic="CIVIC_CODE_OF_HAMMURABI" 
+			 InherentBonusDesc="LOC_GOVT_INHERENT_BONUS_KRATEROCRACY"
+			 AccumulatedBonusShortDesc="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_KRATEROCRACY" 
+			 AccumulatedBonusDesc="LOC_GOVT_ACCUMULATED_BONUS_KRATEROCRACY"
+			 OtherGovernmentIntolerance="0"
+			 InfluencePointsPerTurn="0"
+			 InfluencePointsThreshold="50"
+			 InfluenceTokensPerThreshold="0"
+			 BonusType="NO_GOVERNMENTBONUS"
+		/>
+
+		<!-- Chiefdom not available until foreign trade is researched -->
+		<Update>
+			<Set PrereqCivic="CIVIC_FOREIGN_TRADE"/>
+			<Where GovernmentType="GOVERNMENT_CHIEFDOM"/>
+		</Update>
+		
+	</Governments>
+	<!-- Has just 1 slot only (can be ecomonic or diplomatic slot) -->
+	<Government_SlotCounts>
+		<Row GovernmentType="GOVERNMENT_GENIOCRACY" GovernmentSlotType="SLOT_WILDCARD" NumSlots="0" />
+		<Row GovernmentType="GOVERNMENT_KRATEROCRACY" GovernmentSlotType="SLOT_WILDCARD" NumSlots="1" />
+	</Government_SlotCounts>
+	<!-- Start with the Kraterocracy Govt type -->
+	<StartingGovernments>
+		<Update>
+			<Set Government="GOVERNMENT_GENIOCRACY"/> <Where Era="ERA_ANCIENT"/>
+		</Update>
+	</StartingGovernments>
+
+	<StartingGovernments>
+		<Row
+			Government="GOVERNMENT_GENIOCRACY"
+			Era="ERA_PREHISTORIC"
+			Change="0"
+		/>
+	</StartingGovernments>
+	
+</GameData>

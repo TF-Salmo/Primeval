@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameData1 -->
+<!-- Author: Owner -->
+<!-- DateCreated: 6/20/2017 3:31:53 PM -->
+<GameData>
+	<!-- LEGACY POLICIY CHANGES -->
+	<Policies>
+		<!-- SURVEY POLICY-->
+		<Update>
+			<Set PrereqCivic="CIVIC_CEREMONIAL_BURIAL"/>
+			<Where PolicyType="POLICY_SURVEY"/>
+		</Update>
+		
+		<!-- DISCIPLINE POLICY -->
+		<Update>
+			<Set PrereqCivic="CIVIC_CODE_OF_HAMMURABI"/>
+			<Where PolicyType="POLICY_DISCIPLINE"/>
+		</Update>
+
+		<!-- URBAN PLANNING POLICY-->
+		<Update>
+			<Set PrereqCivic="CIVIC_CODE_OF_HAMMURABI"/>
+			<Where PolicyType="POLICY_URBAN_PLANNING"/>
+		</Update>
+		<!-- GOD KING POLICY-->
+		<Update>
+			<Set PrereqCivic="CIVIC_CEREMONIAL_BURIAL"/>
+			<Where PolicyType="POLICY_GOD_KING"/>
+		</Update>
+	</Policies>
+	
+</GameData>
