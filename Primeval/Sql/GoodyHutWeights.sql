@@ -3,6 +3,7 @@
 -- DateCreated: 5/25/2017 5:22:51 PM
 --------------------------------------------------------------
 
--- Set each goodyhut sub-type weight randomly between 0 & 99
-SELECT * FROM GoodyHutSubTypes ORDER BY RANDOM() % 16;
-UPDATE GoodyHutSubTypes SET Weight = RANDOM() % 16;
+-- Give each goody hut sub-type a random weight from 1 to 16.
+-- (RANDOM() is signed: plain RANDOM() % 16 gives negative weights,
+--  which crashed map generation at "Adding Goodies".)
+UPDATE GoodyHutSubTypes SET Weight = ABS(RANDOM() % 16) + 1 WHERE Weight > 0;
