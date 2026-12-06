@@ -48,10 +48,21 @@ local function SettleBand(playerID, pPlayer, pUnit)
 	Log("p" .. playerID .. " band settled at " .. x .. "," .. y);
 end
 
+local function PrimevalStartTurn()
+	local st = Game:GetProperty("PRIMEVAL_StartTurn");
+	if st == nil then
+		local ok, v = pcall(function() return GameConfiguration.GetStartTurn(); end);
+		st = (ok and type(v) == "number") and v or Game.GetCurrentGameTurn();
+		Game:SetProperty("PRIMEVAL_StartTurn", st);
+	end
+	return st;
+end
+
 local function OnPlayerTurnStarted(playerID)
 	local pPlayer = Players[playerID];
-	if pPlayer == nil or not pPlayer:IsMajor() then return; end
-	local turn = Game.GetCurrentGameTurn() - GameConfiguration.GetStartTurn() + 1;
+	if pPlayer == nil or pPlayer:IsBarbarian() then return; end
+	local turn = Game.GetCurrentGameTurn() - PrimevalStartTurn() + 1;
+	local isMinor = not pPlayer:IsMajor();   -- city-states settle at once
 	local knowsShelter = (TECH == nil) or pPlayer:GetTechs():HasTech(TECH.Index);
 
 	-- collect first: never change the unit list while looping over it
@@ -63,7 +74,7 @@ local function OnPlayerTurnStarted(playerID)
 			pUnit:SetProperty("PRIMEVAL_LastPlot", here);
 			local rested = (last == here);
 			-- AI bands never wander off, so they settle as soon as Shelter is known
-			if turn >= PRIMEVAL_WANDER_MAX or (knowsShelter and (rested or not pPlayer:IsHuman())) then
+			if isMinor or turn >= PRIMEVAL_WANDER_MAX or (knowsShelter and (rested or not pPlayer:IsHuman())) then
 				table.insert(toSettle, pUnit);
 			end
 		end

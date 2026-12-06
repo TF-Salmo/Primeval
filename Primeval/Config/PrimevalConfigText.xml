@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<LocalizedText>
+		<Row Tag="LOC_ERA_PREHISTORIC_NAME" Language="en_US"><Text>Prehistoric Era</Text></Row>
+		<Row Tag="LOC_ERA_PREHISTORIC_DESCRIPTION" Language="en_US"><Text>Begin as a wandering band before the first city (Primeval).</Text></Row>
+	</LocalizedText>
+</GameData>

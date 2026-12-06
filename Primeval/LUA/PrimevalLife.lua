@@ -34,7 +34,16 @@ local function TypeOf(tbl, idx) local r = tbl[idx]; return r and (r.TerrainType 
 local function TerrainOf(plot) return TypeOf(GameInfo.Terrains, plot:GetTerrainType()); end
 local function FeatureOf(plot) local f = plot:GetFeatureType(); if f < 0 then return nil; end return TypeOf(GameInfo.Features, f); end
 
-local function ElapsedTurns() return Game.GetCurrentGameTurn() - GameConfiguration.GetStartTurn() + 1; end
+local function PrimevalStartTurn()
+	local st = Game:GetProperty("PRIMEVAL_StartTurn");
+	if st == nil then
+		local ok, v = pcall(function() return GameConfiguration.GetStartTurn(); end);
+		st = (ok and type(v) == "number") and v or Game.GetCurrentGameTurn();
+		Game:SetProperty("PRIMEVAL_StartTurn", st);
+	end
+	return st;
+end
+local function ElapsedTurns() return Game.GetCurrentGameTurn() - PrimevalStartTurn() + 1; end
 local function Season() return math.floor((ElapsedTurns() - 1) / SEASON_TURNS) % 4; end   -- 0 Spring 1 Summer 2 Autumn 3 Winter
 local SEASON_KEYS = { [0] = "SPRING", [1] = "SUMMER", [2] = "AUTUMN", [3] = "WINTER" };
 

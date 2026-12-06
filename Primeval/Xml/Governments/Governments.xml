@@ -16,7 +16,6 @@
 		     innovation, intelligence and wisdom are required for those who wish to govern. -->
 		<Row GovernmentType="GOVERNMENT_GENIOCRACY"
 			 Name="Geniocracy"
-			 PrereqCivic=""
 			 InherentBonusDesc="LOC_GOVT_INHERENT_BONUS_GENIOCRACY"
 			 AccumulatedBonusShortDesc="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_GENIOCRACY"
 			 AccumulatedBonusDesc="LOC_GOVT_ACCUMULATED_BONUS_GENIOCRACY"
