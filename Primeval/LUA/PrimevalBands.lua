@@ -3,20 +3,22 @@
 -- Adapted from the idea of the Prehistoric Era mod's Nomadic Start.
 --
 -- Every civ starts with a Wandering Band instead of a Settler.
--- A band can roam freely. It settles (becomes a Settler on the same tile)
--- when, from turn PRIMEVAL_WANDER_MIN onwards, it starts a turn on the
--- same tile it started the previous turn on (it "rested"). Every band
--- still wandering on turn PRIMEVAL_WANDER_MAX settles anyway, so no civ is
--- ever stuck without a city (a civ with no city earns no science).
+-- A band roams freely and earns Campfire Lore (PrimevalLife.lua), so the
+-- prehistoric techs progress before any city exists.
+-- It settles (becomes a Settler on the same tile) when:
+--   * its civ knows SHELTER and the band starts a turn on the same tile it
+--     started the previous turn on (it rested), or
+--   * the game reaches turn PRIMEVAL_WANDER_MAX (safety net).
 --
 -- Gameplay context, MP-safe: only synced events and unit properties.
 -- =====================================================================
 
-local PRIMEVAL_WANDER_MIN = 5;
-local PRIMEVAL_WANDER_MAX = 15;
+local PRIMEVAL_SETTLE_TECH = "TECH_SHELTER";
+local PRIMEVAL_WANDER_MAX  = 25;
 
 local BAND    = GameInfo.Units["UNIT_PRIMEVAL_BAND"];
 local SETTLER = GameInfo.Units["UNIT_SETTLER"];
+local TECH    = GameInfo.Technologies[PRIMEVAL_SETTLE_TECH];
 
 local function Log(m) print("PRIMEVAL_BANDS: " .. tostring(m)); end
 
@@ -50,6 +52,7 @@ local function OnPlayerTurnStarted(playerID)
 	local pPlayer = Players[playerID];
 	if pPlayer == nil or not pPlayer:IsMajor() then return; end
 	local turn = Game.GetCurrentGameTurn() - GameConfiguration.GetStartTurn() + 1;
+	local knowsShelter = (TECH == nil) or pPlayer:GetTechs():HasTech(TECH.Index);
 
 	-- collect first: never change the unit list while looping over it
 	local toSettle = {};
@@ -58,7 +61,9 @@ local function OnPlayerTurnStarted(playerID)
 			local here = Map.GetPlot(pUnit:GetX(), pUnit:GetY()):GetIndex();
 			local last = pUnit:GetProperty("PRIMEVAL_LastPlot");
 			pUnit:SetProperty("PRIMEVAL_LastPlot", here);
-			if turn >= PRIMEVAL_WANDER_MAX or (turn >= PRIMEVAL_WANDER_MIN and last == here) then
+			local rested = (last == here);
+			-- AI bands never wander off, so they settle as soon as Shelter is known
+			if turn >= PRIMEVAL_WANDER_MAX or (knowsShelter and (rested or not pPlayer:IsHuman())) then
 				table.insert(toSettle, pUnit);
 			end
 		end
@@ -67,4 +72,4 @@ local function OnPlayerTurnStarted(playerID)
 end
 
 GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
-Log("loaded (settle from turn " .. PRIMEVAL_WANDER_MIN .. ", forced at turn " .. PRIMEVAL_WANDER_MAX .. ")");
+Log("loaded (settle with " .. PRIMEVAL_SETTLE_TECH .. ", forced at turn " .. PRIMEVAL_WANDER_MAX .. ")");
