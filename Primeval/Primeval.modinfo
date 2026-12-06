@@ -22,6 +22,8 @@
   </FrontEndActions>
   <InGameActions>
     <UpdateDatabase id="DatabaseAction">
+      <Properties><LoadOrder>500</LoadOrder></Properties>
+      <File>Sql/PrimevalPre.sql</File>
       <File>Sql/Resources.sql</File>
       <File>Sql/GoodyHutWeights.sql</File>
       <File>Xml/Buildings/PalisadeWalls_Gameplay.xml</File>
@@ -41,6 +43,7 @@
       <File>Sql/PrimevalLife.sql</File>
     </UpdateDatabase>
     <UpdateText id="TextAction">
+      <Properties><LoadOrder>500</LoadOrder></Properties>
       <File>Xml/Policies/Burial_Rights_Text.xml</File>
       <File>Xml/Buildings/PalisadeWalls_Text.xml</File>
       <File>Xml/Governments/Governments_Text.xml</File>
@@ -57,19 +60,21 @@
       <File>LUA/CityFounded.lua</File>
     </AddGameplayScripts>
     <UpdateIcons id="PolicyIcons">
+      <Properties><LoadOrder>500</LoadOrder></Properties>
       <File>Xml/Policies/The_Hunt_Icons.xml</File>
       <File>Xml/Policies/Burial_Rights_Icons.xml</File>
       <File>Xml/Policies/Stockades_Icons.xml</File>
     </UpdateIcons>
     <UpdateIcons id="BandIcons">
+      <Properties><LoadOrder>500</LoadOrder></Properties>
       <File>Xml/Units/Band_Icons.xml</File>
     </UpdateIcons>
     <UpdateDatabase id="EraFixXP1" criteria="PrimevalXP1">
-      <Properties><LoadOrder>100</LoadOrder></Properties>
+      <Properties><LoadOrder>510</LoadOrder></Properties>
       <File>Sql/PrimevalEraFix_XP1.sql</File>
     </UpdateDatabase>
     <UpdateDatabase id="EraFixXP2" criteria="PrimevalXP2">
-      <Properties><LoadOrder>100</LoadOrder></Properties>
+      <Properties><LoadOrder>510</LoadOrder></Properties>
       <File>Sql/PrimevalEraFix_XP2.sql</File>
     </UpdateDatabase>
     <UpdateArt id="PrimevalArt">
@@ -77,6 +82,7 @@
     </UpdateArt>
   </InGameActions>
   <Files>
+    <File>Sql/PrimevalPre.sql</File>
     <File>Sql/Resources.sql</File>
     <File>Sql/GoodyHutWeights.sql</File>
     <File>Xml/Buildings/PalisadeWalls_Gameplay.xml</File>
