@@ -2,16 +2,19 @@
 <GameData>
 	<LocalizedText>
 		<Row Tag="LOC_UNIT_PRIMEVAL_BAND_NAME" Language="en_US">
-			<Text>Wandering Band</Text>
+			<Text>Nomads</Text>
 		</Row>
 		<Row Tag="LOC_UNIT_PRIMEVAL_BAND_DESCRIPTION" Language="en_US">
-			<Text>Your people before the first city: hunter-gatherers roaming the land. It eats the resources it lands on ([ICON_Science] Science, [ICON_Culture] Culture, [ICON_Gold] Gold or [ICON_Faith] Faith) and grows: Family, Clan, Tribe, Great Tribe. A Tribe (or a Clan once you know Shelter) settles when you rest it a turn. Its size sets the first city's [ICON_Citizen] Population: Clan 1, Tribe 2, Great Tribe 3. Any band still wandering on turn 30 settles where it stands.</Text>
+			<Text>Your people before the first city: hunter-gatherers roaming the land. Nomads gather food from resources on or next to their tile and eat 1 Food a turn. With 15 Food stored they multiply: a new Nomads group splits off (up to 6). A group with no food for 8 turns dies (never your last). Gathering also gives [ICON_Science] Science, [ICON_Culture] Culture, [ICON_Gold] Gold or [ICON_Faith] Faith. When you learn Shelter, all Nomads become Settlers. If you still have no city on turn 30, one group settles anyway.</Text>
 		</Row>
 		<Row Tag="LOC_PRIMEVAL_BAND_SETTLES_TITLE" Language="en_US">
-			<Text>The band settles</Text>
+			<Text>Nomads settle</Text>
 		</Row>
 		<Row Tag="LOC_PRIMEVAL_BAND_SETTLES_BODY" Language="en_US">
-			<Text>Your wandering band has chosen to stay. It is now a Settler, ready to found your first city.</Text>
+			<Text>Your people have learned to build shelters. The Nomads are now Settlers, ready to found cities.</Text>
+		</Row>
+		<Row Tag="LOC_PRIMEVAL_BAND_FORCED_BODY" Language="en_US">
+			<Text>The wandering years are over. One Nomads group has settled and is now a Settler. The rest settle when you learn Shelter.</Text>
 		</Row>
 	</LocalizedText>
 </GameData>

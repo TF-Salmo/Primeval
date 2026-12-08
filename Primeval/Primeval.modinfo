@@ -93,6 +93,10 @@
       <Properties><LoadOrder>517</LoadOrder></Properties>
       <File>Sql/PrimevalLife.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="Primeval_18_ModResources">
+      <Properties><LoadOrder>900000</LoadOrder></Properties>
+      <File>Sql/ModResources.sql</File>
+    </UpdateDatabase>
     <UpdateText id="TextAction">
       <Properties><LoadOrder>500</LoadOrder></Properties>
       <File>Xml/Policies/Burial_Rights_Text.xml</File>
@@ -182,6 +186,7 @@
     <File>Xml/Units/LegacyUnits_Gameplay.xml</File>
     <File>Xml/Units/Barbarian_Gameplay.xml</File>
     <File>Sql/PrimevalLife.sql</File>
+    <File>Sql/ModResources.sql</File>
     <File>Xml/Policies/Burial_Rights_Text.xml</File>
     <File>Xml/Buildings/PalisadeWalls_Text.xml</File>
     <File>Xml/Governments/Governments_Text.xml</File>

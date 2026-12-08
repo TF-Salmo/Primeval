@@ -36,17 +36,14 @@ UPDATE Units SET PrereqTech = "TECH_POTTERY" WHERE UnitType = "UNIT_AZTEC_EAGLE_
 -- Remove any previous Pre-History Era Units
 --DELETE * FROM MajorStartingUnits WHERE Era = "ERA_PREHISTORIC";
 
--- Add new starting units (adapted from the Prehistoric Era mod's Nomadic Start):
--- no Settler at the start - you begin as a Wandering Band that roams before it settles.
--- The band becomes a Settler once it rests for a turn from turn 5 (see LUA/PrimevalBands.lua).
+-- Start with one Nomads unit and nothing else.
+-- The game can only place a city-founding unit on the start tile, so the start
+-- unit is a Settler; LUA/PrimevalBands.lua swaps it for Nomads on turn 1.
+-- (A Nomads row here never spawned - that is why it was missing.)
 DELETE FROM MajorStartingUnits WHERE Era = "ERA_PREHISTORIC";
 
 INSERT INTO MajorStartingUnits (Unit, Era, Quantity, NotStartTile, OnDistrictCreated, AiOnly, DifficultyDelta)
-	VALUES ("UNIT_PRIMEVAL_BAND", "ERA_PREHISTORIC", "1", "0", "0", "0", "0");
-INSERT INTO MajorStartingUnits (Unit, Era, Quantity, NotStartTile, OnDistrictCreated, AiOnly, DifficultyDelta)
-	VALUES ("UNIT_SCOUT", "ERA_PREHISTORIC", "1", "1", "0", "0", "0");
-INSERT INTO MajorStartingUnits (Unit, Era, Quantity, NotStartTile, OnDistrictCreated, AiOnly, DifficultyDelta)
-	VALUES ("UNIT_WARRIOR", "ERA_PREHISTORIC", "1", "1", "0", "0", "0");
+	VALUES ("UNIT_SETTLER", "ERA_PREHISTORIC", "1", "0", "0", "0", "0");
 
 -- ===============================================================================
 --                        WANDERING BAND UNIT				--

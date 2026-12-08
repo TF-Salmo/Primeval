@@ -4,20 +4,6 @@
 <!-- DateCreated: 6/20/2017 3:24:37 PM -->
 <GameData>
 	<LocalizedText>
-		<!-- CHANGES TO LEGACY SCOUTS -->
-		<Update>
-			<Set Text ="Nomad"/>
-			<Where Tag="LOC_UNIT_SCOUT_NAME"/>
-		</Update>
-		<Update>
-			<Set Text ="Hunter-Gatherer"/>
-			<Where Tag="LOC_PROMOTION_CLASS_RECON_NAME"/>
-		</Update>
-		<Update>
-			<Set Text ="A pre-historic hunting and gathering unit. No longer trained once you learn Shelter. Upgrades to the Slinger (Stone Tools)."/>
-			<Where Tag="LOC_UNIT_SCOUT_DESCRIPTION"/>
-		</Update>
-
 		<!-- CHANGES TO LEGACY WARRIORS -->
 		<Update>
 			<Set Text ="A weak fighting unit."/>

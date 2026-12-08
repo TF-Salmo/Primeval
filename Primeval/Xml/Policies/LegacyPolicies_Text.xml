@@ -7,7 +7,7 @@
 	<LocalizedText>
 		<!-- SURVEY POLICY-->
 		<Update>
-			<Set Text="Double experience for nomad units."/>
+			<Set Text="Double experience for Scouts."/>
 			<Where Tag="LOC_POLICY_SURVEY_DESCRIPTION"/>
 		</Update>
 

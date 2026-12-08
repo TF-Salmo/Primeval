@@ -7,17 +7,22 @@ Core idea: **the land teaches you.** In prehistory you don't "research" fire, yo
 
 ---
 
-## 1. Wandering Band (start)
-- Start with a **Wandering Band** (Settler model), a Scout and a Warrior. No Settler.
-- The band can't found a city. It **settles** (becomes a Settler) when:
-  - you know **Shelter** and the band rests (doesn't move) for a turn, or
-  - it's turn 25 — a safety net so nobody is stuck.
-- Tech hook: **Shelter** = permanent dwellings = the end of wandering.
+## 1. Nomads (start)
+- Start with **one Nomads unit** and nothing else. (The game spawns a Settler on the start
+  tile; `LUA/PrimevalBands.lua` swaps it for Nomads on turn 1 - a non-founding unit on the
+  start tile never spawns.)
+- **Survive:** each Nomads group eats 1 Food a turn. It gathers the best visible resource on or
+  next to its tile (each tile once per 8 turns) and +1 Food on any 2+ Food tile. No food for
+  8 turns and the group dies (never your last one).
+- **Multiply:** with 15 Food stored, a new Nomads group splits off (up to 6).
+- **Settle:** when you know **Shelter**, every Nomads group becomes a Settler.
+  Safety net: no city by turn 30 and one group settles anyway.
+- The Scout is the base-game Scout again.
 
 ## 2. Campfire Lore (knowledge without cities)
 - A civ with no city normally earns 0 science and culture. Bands fix that.
-- Each band adds **+2 science** to your current tech and **+1 culture** to your current civic each turn.
-- A band that **rests** that turn tells stories by the fire: **+1 culture** more.
+- Each Nomads group adds **+2 science** to your current tech and **+1 culture** to your current civic each turn.
+- A group that **rests** that turn tells stories by the fire: **+1 culture** more.
 - So the prehistoric techs and civics move forward while you wander.
 
 ## 3. Discovery — eurekas and inspirations from the land
@@ -46,7 +51,7 @@ So hidden resources (Section 6 of the original mod) become a trail of clues that
 
 ## 4. Seasons (Ice Age year)
 - The year has 4 seasons of 3 turns each: Spring, Summer, Autumn, Winter.
-- **Spring/Summer:** Wandering Bands get **+1 movement** (Summer Roaming).
+- **Spring/Summer:** Nomads get **+1 movement** (Summer Roaming).
 - **Winter:** land units on Tundra or Snow outside your borders take **10 damage** each turn.
   - Tech hook: **Fire** keeps your people warm — no winter damage.
   - Tech hook: **Shelter** — units in Forest or Jungle heal 10 in Winter.
