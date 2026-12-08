@@ -21,4 +21,16 @@
 		
 		
 	</Units>
+
+	<!-- NOMAD UPGRADE PATH
+	     Nomads (hunter-gatherers) stop being trained once your people learn Shelter.
+	     Existing Nomads take up the sling and become Slingers (Stone Tools), which then
+	     follow the normal line: Slinger > Archer > Crossbowman > Field Cannon.
+	     Replaces the base Scout > Ranger upgrade. -->
+	<UnitUpgrades>
+		<Update>
+			<Set UpgradeUnit="UNIT_SLINGER"/>
+			<Where Unit="UNIT_SCOUT"/>
+		</Update>
+	</UnitUpgrades>
 </GameData>

@@ -14,7 +14,7 @@
 			<Where Tag="LOC_PROMOTION_CLASS_RECON_NAME"/>
 		</Update>
 		<Update>
-			<Set Text ="A pre-historic hunting and gathering unit."/>
+			<Set Text ="A pre-historic hunting and gathering unit. No longer trained once you learn Shelter. Upgrades to the Slinger (Stone Tools)."/>
 			<Where Tag="LOC_UNIT_SCOUT_DESCRIPTION"/>
 		</Update>
 

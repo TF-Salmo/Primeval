@@ -14,9 +14,9 @@
 		<Row Tag="LOC_GOVT_INHERENT_BONUS_KRATEROCRACY" Language="en_US">
 			<Text>No bonus.</Text>
 		</Row>
-		<!-- Kratocracy accumulated bonus brief -->
-		<Row Tag="LOC_GOVT_LEGACY_BONUS_BRIEF_KRATEROCRACY" Language="en_US">
-			<Text>Kratocracy accumulated bonus brief</Text>
+		<!-- Kraterocracy accumulated bonus brief (tag must match Governments.xml AccumulatedBonusShortDesc) -->
+		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_KRATEROCRACY" Language="en_US">
+			<Text>No bonus.</Text>
 		</Row>
 		<!-- Kratocracy legacy bonus  -->
 		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_KRATEROCRACY" Language="en_US">
@@ -25,8 +25,19 @@
 
 		<!-- Pedia text (historical context) about the new building. 
 		LOC_PEDIA_BUILDINGS_PAGE_GOVT_KRATEROCRACY_CHAPTER_HISTORY_PARA_1 -->
-		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_GOVT_KRATEROCRACY_CHAPTER_HISTORY_PARA_1" Language="en_US">
-			<Text>Kratocracy is the rule by the strong; a system of governance where those who are strong enough seize power through physical force, social maneuvering or political cunning. The process can mimic Darwinian selection.</Text>
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_GOVERNMENT_KRATEROCRACY_CHAPTER_HISTORY_PARA_1" Language="en_US">
+			<Text>Kraterocracy is the rule by the strong; a system of governance where those who are strong enough seize power through physical force, social maneuvering or political cunning. The process can mimic Darwinian selection.</Text>
+		</Row>
+
+		<!-- Geniocracy (Prehistoric starting government): these tags are used by Governments.xml -->
+		<Row Tag="LOC_GOVT_INHERENT_BONUS_GENIOCRACY" Language="en_US">
+			<Text>No bonus.</Text>
+		</Row>
+		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_GENIOCRACY" Language="en_US">
+			<Text>No bonus.</Text>
+		</Row>
+		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_GENIOCRACY" Language="en_US">
+			<Text>No bonus.</Text>
 		</Row>
 	</LocalizedText>
 </GameData>

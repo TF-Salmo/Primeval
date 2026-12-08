@@ -52,6 +52,10 @@
 	<Government_SlotCounts>
 		<Row GovernmentType="GOVERNMENT_GENIOCRACY" GovernmentSlotType="SLOT_WILDCARD" NumSlots="0" />
 		<Row GovernmentType="GOVERNMENT_KRATEROCRACY" GovernmentSlotType="SLOT_WILDCARD" NumSlots="1" />
+		<!-- Chiefdom: exactly 1 Military + 1 Economic slot (clears any other mod's changes) -->
+		<Delete GovernmentType="GOVERNMENT_CHIEFDOM" />
+		<Row GovernmentType="GOVERNMENT_CHIEFDOM" GovernmentSlotType="SLOT_MILITARY" NumSlots="1" />
+		<Row GovernmentType="GOVERNMENT_CHIEFDOM" GovernmentSlotType="SLOT_ECONOMIC" NumSlots="1" />
 	</Government_SlotCounts>
 	<!-- Start with the Kraterocracy Govt type -->
 	<StartingGovernments>
