@@ -105,11 +105,36 @@ local function BoostPct(col, typeName)
 	return 50;
 end
 
+-- Eureka pacing: an idea only comes once it is within reach (all its
+-- prerequisites known), never on the first turn, and at most one tech
+-- eureka and one civic inspiration per turn. A blocked eureka is not used
+-- up: it fires the next time its condition is met.
+local TECH_PREREQS, CIVIC_PREREQS = {}, {};
+for row in GameInfo.TechnologyPrereqs() do
+	TECH_PREREQS[row.Technology] = TECH_PREREQS[row.Technology] or {};
+	table.insert(TECH_PREREQS[row.Technology], row.PrereqTech);
+end
+for row in GameInfo.CivicPrereqs() do
+	CIVIC_PREREQS[row.Civic] = CIVIC_PREREQS[row.Civic] or {};
+	table.insert(CIVIC_PREREQS[row.Civic], row.PrereqCivic);
+end
+local function BoostAllowed(pPlayer, turnKey, prereqs, has)
+	if ElapsedTurns() <= 1 then return false; end
+	if pPlayer:GetProperty(turnKey) == ElapsedTurns() then return false; end
+	for _, p in ipairs(prereqs or {}) do
+		if not has(p) then return false; end
+	end
+	return true;
+end
+
 local function TechBoost(pPlayer, techType)
 	local t = GameInfo.Technologies[techType];
 	if t == nil or pPlayer:GetTechs():HasTech(t.Index) then return; end
 	local key = "PL_TB_" .. techType;
 	if pPlayer:GetProperty(key) == 1 then return; end
+	if not BoostAllowed(pPlayer, "PL_TB_Turn", TECH_PREREQS[techType], function(p)
+		local r = GameInfo.Technologies[p]; return r ~= nil and pPlayer:GetTechs():HasTech(r.Index); end) then return; end
+	pPlayer:SetProperty("PL_TB_Turn", ElapsedTurns());
 	pPlayer:SetProperty(key, 1);
 	pcall(function() pPlayer:GetTechs():TriggerBoost(t.Index, 0); end);
 	-- credit the eureka to Primeval's own count too
@@ -122,6 +147,9 @@ local function CivicBoost(pPlayer, civicType)
 	if c == nil or pPlayer:GetCulture():HasCivic(c.Index) then return; end
 	local key = "PL_CB_" .. civicType;
 	if pPlayer:GetProperty(key) == 1 then return; end
+	if not BoostAllowed(pPlayer, "PL_CB_Turn", CIVIC_PREREQS[civicType], function(p)
+		local r = GameInfo.Civics[p]; return r ~= nil and pPlayer:GetCulture():HasCivic(r.Index); end) then return; end
+	pPlayer:SetProperty("PL_CB_Turn", ElapsedTurns());
 	pPlayer:SetProperty(key, 1);
 	pcall(function() pPlayer:GetCulture():TriggerBoost(c.Index, 0); end);
 	local pk = "PL_CP_" .. c.Index;
@@ -215,6 +243,7 @@ local function CheckUnit(playerID, pPlayer, pUnit, season)
 	local nearFire     = (feature and FIRE_FEATURES[feature]) or ForAdjacent(plot, function(adj) local f = FeatureOf(adj); return f ~= nil and FIRE_FEATURES[f] == true; end);
 
 	if nearMountain or nearWonder then TechBoost(pPlayer, "TECH_WAYOFTHEHEAVENS"); end
+	if nearWonder then TechBoost(pPlayer, "TECH_ASTROLOGY"); end   -- needs Zodiac
 	if nearFire then
 		TechBoost(pPlayer, "TECH_WAYOFTHEFIRE");
 		if HasTech(pPlayer, "TECH_WAYOFTHEFIRE") then TechBoost(pPlayer, "TECH_FIRE"); end
@@ -361,6 +390,26 @@ local function TargetCivic(pPlayer)
 	return row.Index;
 end
 
+-- Newly revealed resources: make the map redraw them now. A tech finished
+-- by script otherwise shows its resources a turn or two late.
+local function RefreshResources(playerID, techIndex)
+	local tech = GameInfo.Technologies[techIndex];
+	local vis = PlayersVisibility[playerID];
+	if tech == nil or vis == nil then return; end
+	local types, any = {}, false;
+	for r in GameInfo.Resources() do
+		if r.PrereqTech == tech.TechnologyType then types[r.Index] = true; any = true; end
+	end
+	if not any then return; end
+	for i = 0, Map.GetPlotCount() - 1 do
+		local p = Map.GetPlotByIndex(i);
+		if p and types[p:GetResourceType()] and vis:IsRevealed(i) then
+			vis:ChangeVisibilityCount(i, 1);
+			vis:ChangeVisibilityCount(i, -1);
+		end
+	end
+end
+
 -- Add science to the current tech; finish it when it is paid for.
 -- Progress = the larger of Primeval's own count and the engine's (if readable).
 local function AddScience(pPlayer, n)
@@ -378,6 +427,7 @@ local function AddScience(pPlayer, n)
 			pcall(function() t:SetResearchProgress(tech, cost); end);
 			t:SetTech(tech, true);
 			Log("tech done " .. GameInfo.Technologies[tech].TechnologyType);
+			Try("RefreshResources", function() RefreshResources(pPlayer:GetID(), tech); end);
 		else
 			pcall(function() t:SetResearchProgress(tech, prog); end);
 		end
@@ -572,17 +622,22 @@ local function Relocate(plot, res)
 	end);
 end
 
+-- Can this player's Nomads eat the resource on this tile now?
+local function CanEat(playerID, pPlayer, p)
+	local r = p:GetResourceType();
+	local res = (r ~= nil and r >= 0) and GameInfo.Resources[r] or nil;
+	if res == nil or not EDIBLE[res.ResourceType] or not ResourceVisible(pPlayer, res) then return false; end
+	if p:IsCity() or p:IsOwned() or p:GetImprovementType() >= 0 then return false; end   -- never eat a city's land
+	local last = p:GetProperty("PL_Forage_" .. playerID);
+	if last ~= nil and ElapsedTurns() - last < FORAGE_COOLDOWN then return false; end
+	return true;
+end
+
 -- The best resource this group can gather now (its tile first, then neighbours).
 local function FindMeal(playerID, pPlayer, plot)
-	local key = "PL_Forage_" .. playerID;
 	local best, bestFood = nil, -1;
 	local function Consider(p)
-		local r = p:GetResourceType();
-		local res = (r ~= nil and r >= 0) and GameInfo.Resources[r] or nil;
-		if res == nil or not EDIBLE[res.ResourceType] or not ResourceVisible(pPlayer, res) then return false; end
-		if p:IsCity() or p:IsOwned() or p:GetImprovementType() >= 0 then return false; end   -- never eat a city's land
-		local last = p:GetProperty(key);
-		if last ~= nil and ElapsedTurns() - last < FORAGE_COOLDOWN then return false; end
+		if not CanEat(playerID, pPlayer, p) then return false; end
 		local f = Yield(p, "YIELD_FOOD");
 		if f > bestFood then best, bestFood = p, f; end
 		return false;
@@ -590,6 +645,37 @@ local function FindMeal(playerID, pPlayer, plot)
 	Consider(plot);
 	if best == nil then ForAdjacent(plot, Consider); end
 	return best;
+end
+
+-- One meal from a resource tile: food, yields, eureka hooks, then the
+-- resource leaves the tile. Returns the new food store.
+local function EatMeal(playerID, pPlayer, plot, store)
+	local res = GameInfo.Resources[plot:GetResourceType()];
+	plot:SetProperty("PL_Forage_" .. playerID, ElapsedTurns());
+	local food = Yield(plot, "YIELD_FOOD");
+	local fai  = Yield(plot, "YIELD_FAITH");
+	local meal = food + RESOURCE_MEAL;
+	if ANIMALS[res.ResourceType] then
+		if HasTech(pPlayer, "TECH_DOMESTICATION") then meal = meal + 2; end
+		if HasTech(pPlayer, "TECH_FIRE") then TechBoost(pPlayer, "TECH_COOKING"); end   -- meat over the fire
+		if HasPolicy(pPlayer, "POLICY_PRIMEVAL_SPIRIT_ANIMALS") then fai = fai + 2; end
+	end
+	local meals = (pPlayer:GetProperty("PL_Meals") or 0) + 1;
+	pPlayer:SetProperty("PL_Meals", meals);
+	if meals >= 5 then TechBoost(pPlayer, "TECH_DOMESTICATION"); end   -- wolves follow the scraps
+	local sci  = food + Yield(plot, "YIELD_PRODUCTION") + Yield(plot, "YIELD_SCIENCE");
+	local cul  = Yield(plot, "YIELD_CULTURE") + (res.ResourceClassType == "RESOURCECLASS_LUXURY" and LUXURY_CULTURE or 0);
+	local gold = Yield(plot, "YIELD_GOLD");
+	AddScience(pPlayer, sci);
+	AddCulture(pPlayer, cul);
+	if gold > 0 then Try("Gold", function() pPlayer:GetTreasury():ChangeGoldBalance(gold); end); end
+	if fai > 0 then AddFaith(pPlayer, fai); end
+	store = store + meal;
+	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_FORAGE_TITLE", Locale.Lookup(res.Name)),
+		Locale.Lookup("LOC_PRIMEVAL_FORAGE_BODY", meal, sci, cul, gold, fai, math.max(store - HUNGER, 0), MultiplyNeed(pPlayer)),
+		plot:GetX(), plot:GetY());
+	Relocate(plot, res);
+	return store;
 end
 
 -- Returns true when the group has starved to death this turn (caller kills it).
@@ -604,33 +690,13 @@ local function Forage(playerID, pPlayer, pUnit)
 	if NextToFreshWater(here) and HasTech(pPlayer, "TECH_FISHING") then store = store + 1; end
 	if InGovernment(pPlayer, "GOVERNMENT_BAND_SOCIETY") then store = store + 1; end
 
-	local plot = FindMeal(playerID, pPlayer, here);
-	if plot ~= nil then
-		local res = GameInfo.Resources[plot:GetResourceType()];
-		plot:SetProperty("PL_Forage_" .. playerID, ElapsedTurns());
-		local food = Yield(plot, "YIELD_FOOD");
-		local fai  = Yield(plot, "YIELD_FAITH");
-		local meal = food + RESOURCE_MEAL;
-		if ANIMALS[res.ResourceType] then
-			if HasTech(pPlayer, "TECH_DOMESTICATION") then meal = meal + 2; end
-			if HasTech(pPlayer, "TECH_FIRE") then TechBoost(pPlayer, "TECH_COOKING"); end   -- meat over the fire
-			if HasPolicy(pPlayer, "POLICY_PRIMEVAL_SPIRIT_ANIMALS") then fai = fai + 2; end
+	-- one meal a turn: skipped if the group already ate on arrival
+	if (pUnit:GetProperty("PL_MealTurn") or -1) < ElapsedTurns() then
+		local plot = FindMeal(playerID, pPlayer, here);
+		if plot ~= nil then
+			pUnit:SetProperty("PL_MealTurn", ElapsedTurns());
+			store = EatMeal(playerID, pPlayer, plot, store);
 		end
-		local meals = (pPlayer:GetProperty("PL_Meals") or 0) + 1;
-		pPlayer:SetProperty("PL_Meals", meals);
-		if meals >= 5 then TechBoost(pPlayer, "TECH_DOMESTICATION"); end   -- wolves follow the scraps
-		local sci  = food + Yield(plot, "YIELD_PRODUCTION") + Yield(plot, "YIELD_SCIENCE");
-		local cul  = Yield(plot, "YIELD_CULTURE") + (res.ResourceClassType == "RESOURCECLASS_LUXURY" and LUXURY_CULTURE or 0);
-		local gold = Yield(plot, "YIELD_GOLD");
-		AddScience(pPlayer, sci);
-		AddCulture(pPlayer, cul);
-		if gold > 0 then Try("Gold", function() pPlayer:GetTreasury():ChangeGoldBalance(gold); end); end
-		if fai > 0 then AddFaith(pPlayer, fai); end
-		store = store + meal;
-		Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_FORAGE_TITLE", Locale.Lookup(res.Name)),
-			Locale.Lookup("LOC_PRIMEVAL_FORAGE_BODY", meal, sci, cul, gold, fai, math.max(store - HUNGER, 0), MultiplyNeed(pPlayer)),
-			plot:GetX(), plot:GetY());
-		Relocate(plot, res);
 	end
 
 	-- eat
@@ -772,6 +838,16 @@ local function OnPlayerTurnStarted(playerID)
 	if groups >= 2 then CivicBoost(pPlayer, "CIVIC_KINSHIP"); end
 	if groups >= 3 then CivicBoost(pPlayer, "CIVIC_COUNCIL_OF_ELDERS"); end
 	if ElapsedTurns() > 4 * SEASON_TURNS then TechBoost(pPlayer, "TECH_ZODIAC"); end
+	-- Writing: tallies kept between two villages
+	if pPlayer:GetCities():GetCount() >= 2 then TechBoost(pPlayer, "TECH_WRITING"); end
+	-- Foreign Trade: meet another people
+	local met = false;
+	pcall(function()
+		for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+			if id ~= playerID and pPlayer:GetDiplomacy():HasMet(id) then met = true; end
+		end
+	end);
+	if met then CivicBoost(pPlayer, "CIVIC_FOREIGN_TRADE"); end
 	CheckNeolithic(playerID, pPlayer);
 end
 GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
@@ -789,5 +865,27 @@ local function OnUnitKilled(killedPlayerID, killedUnitID, killerPlayerID, killer
 	end
 end
 pcall(function() Events.UnitKilledInCombat.Add(OnUnitKilled); end);
+
+-- Nomads eat a resource the moment they stop on it (this counts as next
+-- turn's meal, so a group still eats once a turn).
+local function OnUnitMoveComplete(playerID, unitID, x, y)
+	local pPlayer = Players[playerID];
+	if pPlayer == nil or not pPlayer:IsMajor() then return; end
+	local pUnit = pPlayer:GetUnits():FindID(unitID);
+	if pUnit == nil or pUnit:GetType() ~= BAND_INDEX then return; end
+	local due = ElapsedTurns() + 1;
+	if (pUnit:GetProperty("PL_MealTurn") or -1) >= due then return; end
+	local plot = Map.GetPlot(x, y);
+	if plot == nil or not CanEat(playerID, pPlayer, plot) then return; end
+	pUnit:SetProperty("PL_MealTurn", due);
+	pUnit:SetProperty("PL_Food", EatMeal(playerID, pPlayer, plot, pUnit:GetProperty("PL_Food") or 0));
+end
+pcall(function() Events.UnitMoveComplete.Add(function(a, b, c, d) Try("MoveMeal", function() OnUnitMoveComplete(a, b, c, d); end); end); end);
+
+-- Techs the engine finishes: refresh their resources too.
+pcall(function() Events.ResearchCompleted.Add(function(playerID, techIndex)
+	local p = Players[playerID];
+	if p and p:IsHuman() then Try("RefreshResources", function() RefreshResources(playerID, techIndex); end); end
+end); end);
 
 Log("loaded");

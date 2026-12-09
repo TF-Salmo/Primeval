@@ -135,6 +135,11 @@
 			<Where TechnologyType="TECH_MINING"/>
 			<Set UITreeRow="2"/>
 		</Update>
+		<!-- Writing came long after farming: clay tallies in irrigated towns -->
+		<Update>
+			<Where TechnologyType="TECH_WRITING"/>
+			<Set Cost="80"/>
+		</Update>
 	</Technologies>
 
 	<TechnologyPrereqs>
@@ -178,5 +183,6 @@
 		<Row Technology="TECH_POTTERY" PrereqTech="TECH_AGRICULTURE" />
 		<Row Technology="TECH_POTTERY" PrereqTech="TECH_FIRE" />
 		<Row Technology="TECH_IRRIGATION" PrereqTech="TECH_AGRICULTURE" />
+		<Row Technology="TECH_WRITING" PrereqTech="TECH_IRRIGATION" />
 	</TechnologyPrereqs>
 </GameInfo>

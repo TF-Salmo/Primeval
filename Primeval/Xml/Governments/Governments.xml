@@ -42,8 +42,10 @@
 			 BonusType="NO_GOVERNMENTBONUS"
 		/>
 
-		<!-- Band Society: the first government, from Kinship. Egalitarian hunter-gatherer
-		     bands: everyone shares the catch. 1 Wildcard slot; Nomads gather +1 Food (script). -->
+		<!-- Gerontocracy (type id GOVERNMENT_BAND_SOCIETY kept for saves): rule by the kin
+		     elders, from Kinship. 1 Wildcard slot; Nomads gather +1 Food (script).
+		     The government screen puts governments in columns by slot count, so the
+		     ladder is 0 Geniocracy, 1 Gerontocracy, 2 Kraterocracy, 3 Chiefdom, 4 Classical. -->
 		<Row GovernmentType="GOVERNMENT_BAND_SOCIETY"
 			 Name="LOC_GOVERNMENT_BAND_SOCIETY_NAME"
 			 PrereqCivic="CIVIC_KINSHIP"
@@ -67,12 +69,14 @@
 	<!-- Has just 1 slot only (can be ecomonic or diplomatic slot) -->
 	<Government_SlotCounts>
 		<Row GovernmentType="GOVERNMENT_GENIOCRACY" GovernmentSlotType="SLOT_WILDCARD" NumSlots="0" />
+		<Row GovernmentType="GOVERNMENT_KRATEROCRACY" GovernmentSlotType="SLOT_MILITARY" NumSlots="1" />
 		<Row GovernmentType="GOVERNMENT_KRATEROCRACY" GovernmentSlotType="SLOT_WILDCARD" NumSlots="1" />
 		<Row GovernmentType="GOVERNMENT_BAND_SOCIETY" GovernmentSlotType="SLOT_WILDCARD" NumSlots="1" />
-		<!-- Chiefdom: exactly 1 Military + 1 Economic slot (clears any other mod's changes) -->
+		<!-- Chiefdom: 1 Military + 1 Economic + 1 Wildcard (clears any other mod's changes) -->
 		<Delete GovernmentType="GOVERNMENT_CHIEFDOM" />
 		<Row GovernmentType="GOVERNMENT_CHIEFDOM" GovernmentSlotType="SLOT_MILITARY" NumSlots="1" />
 		<Row GovernmentType="GOVERNMENT_CHIEFDOM" GovernmentSlotType="SLOT_ECONOMIC" NumSlots="1" />
+		<Row GovernmentType="GOVERNMENT_CHIEFDOM" GovernmentSlotType="SLOT_WILDCARD" NumSlots="1" />
 	</Government_SlotCounts>
 	<!-- Start with the Kraterocracy Govt type -->
 	<StartingGovernments>

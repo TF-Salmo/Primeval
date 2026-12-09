@@ -51,6 +51,12 @@
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_BEACHCOMBING" Language="en_US"><Text>The tide goes out and leaves a feast. End a unit's turn on the coast.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_CANOES" Language="en_US"><Text>End a unit's turn on a river beside a Forest.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_CANOES" Language="en_US"><Text>A great fallen trunk floats by. End a unit's turn on a river beside a Forest.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_WRITING" Language="en_US"><Text>Have 2 cities.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_WRITING" Language="en_US"><Text>Two villages must keep count of what they owe each other. Have 2 cities.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_ASTROLOGY" Language="en_US"><Text>Know Zodiac, then stand next to a natural wonder.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_ASTROLOGY" Language="en_US"><Text>The sky turns above a sacred place. Know Zodiac, then stand on or next to a natural wonder.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_CIVIC_FOREIGN_TRADE" Language="en_US"><Text>Meet another civilization.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_FOREIGN_TRADE" Language="en_US"><Text>Strangers with shells and obsidian to swap. Meet another civilization.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HOUSING_WINDBREAK" Language="en_US"><Text>Windbreak</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HOUSING_HEARTH_HUT" Language="en_US"><Text>Hearth Hut</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HOUSING_MAMMOTH_HOUSE" Language="en_US"><Text>Mammoth-bone House</Text></Row>

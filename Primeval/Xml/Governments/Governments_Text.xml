@@ -39,11 +39,11 @@
 		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_GENIOCRACY" Language="en_US">
 			<Text>No bonus.</Text>
 		</Row>
-		<!-- Band Society (first government, Kinship) -->
-		<Row Tag="LOC_GOVERNMENT_BAND_SOCIETY_NAME" Language="en_US"><Text>Band Society</Text></Row>
-		<Row Tag="LOC_GOVT_INHERENT_BONUS_BAND_SOCIETY" Language="en_US"><Text>Everyone shares the catch: Nomads gather +1 Food each turn.</Text></Row>
+		<!-- Gerontocracy (first government, Kinship; type id GOVERNMENT_BAND_SOCIETY) -->
+		<Row Tag="LOC_GOVERNMENT_BAND_SOCIETY_NAME" Language="en_US"><Text>Gerontocracy</Text></Row>
+		<Row Tag="LOC_GOVT_INHERENT_BONUS_BAND_SOCIETY" Language="en_US"><Text>The elders know where the food is: Nomads gather +1 Food each turn.</Text></Row>
 		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_BAND_SOCIETY" Language="en_US"><Text>No bonus.</Text></Row>
 		<Row Tag="LOC_GOVT_ACCUMULATED_BONUS_BAND_SOCIETY" Language="en_US"><Text>No bonus.</Text></Row>
-		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_GOVERNMENT_BAND_SOCIETY_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>For most of human history people lived in bands of a few dozen kin. There were no chiefs: decisions were talked out, food was shared, and anyone who grabbed too much was mocked until they gave it back.</Text></Row>
+		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_GOVERNMENT_BAND_SOCIETY_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Gerontocracy is rule by the elders. In hunter-gatherer bands there were no chiefs, but the old were heeded: they remembered the waterholes in a drought, the songs that mapped the land and the law of who may marry whom. Among Aboriginal Australians this authority of the elders held societies together for tens of thousands of years. Later, the strong would seize power (Kraterocracy), and later still, chiefs would pass it to their sons (Chiefdom).</Text></Row>
 	</LocalizedText>
 </GameData>

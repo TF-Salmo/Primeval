@@ -118,15 +118,26 @@ on a river: +1 Movement, free river crossing), Ground Stone renamed **Axes and Q
 
 **Nomad food bonuses:** Gathering +1 Food in Forest/Jungle/Marsh in Summer and Autumn;
 Beachcombing +1 Food on the coast; Fishing +1 Food on a river or by a lake;
-Domestication +2 Food from animal resources; Band Society +1 Food.
+Domestication +2 Food from animal resources; Gerontocracy +1 Food.
 Eaten resources leave the tile and regrow on a random empty tile of the same terrain.
 
 **Nomad housing** (how many Nomads groups you can keep): 2 (caves and rock shelters), +1 for each
 shelter your people learn: Windbreak (Way of the Earth), Hearth Hut like Terra Amata (Fire),
 Mammoth-bone House like Mezhyrich (Hunting), Hide Tent (Hide Working). Max 6.
 
-**Government:** Band Society (Kinship): 1 Wildcard slot; Nomads +1 Food. Then Kraterocracy
-(Code of Hammurabi), then Chiefdom (Foreign Trade).
+**Governments** (the government screen puts them in columns by slot count, one per step):
+Geniocracy (start, 0 slots) -> Gerontocracy, rule by the elders (Kinship, 1 Wildcard; Nomads +1 Food)
+-> Kraterocracy, rule by the strong (Code of Hammurabi, Military + Wildcard)
+-> Chiefdom (Foreign Trade, Military + Economic + Wildcard) -> Classical governments (4 slots).
+
+**Eurekas:** a eureka fires only once all its prerequisites are known, never on turn 1, and at
+most one tech eureka and one civic inspiration a turn (a blocked one fires next time).
+Writing: have 2 cities. Astrology: Zodiac + a natural wonder. Foreign Trade: meet another civ.
+
+**Pacing into the Ancient era:** Writing needs Pottery *and* Irrigation (cost 80);
+Foreign Trade needs Ceremonial Burial *and* Code of Hammurabi.
+
+**Meals:** Nomads eat a resource the moment they stop on it (one meal a turn).
 
 **Policy cards**
 | Card | Civic | Slot | Effect |
