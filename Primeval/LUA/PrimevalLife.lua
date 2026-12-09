@@ -117,6 +117,13 @@ local function CivicBoost(pPlayer, civicType)
 end
 
 local function AddFaith(pPlayer, n) pcall(function() pPlayer:GetReligion():ChangeFaithBalance(n); end); end
+-- Animism: every spirit-place gives double faith.
+local function SpiritFaith(pPlayer, n)
+	local c = GameInfo.Civics["CIVIC_ANIMISM"];
+	if c ~= nil and pPlayer:GetCulture():HasCivic(c.Index) then n = n * 2; end
+	AddFaith(pPlayer, n);
+	return n;
+end
 
 local function Notify(playerID, title, body, x, y)
 	local p = Players[playerID];
@@ -144,6 +151,14 @@ end
 local FIRE_FEATURES = { FEATURE_VOLCANO = true, FEATURE_BURNING_FOREST = true, FEATURE_BURNING_JUNGLE = true,
                         FEATURE_BURNT_FOREST = true, FEATURE_BURNT_JUNGLE = true };
 local METALS = { RESOURCE_COPPER = true, RESOURCE_IRON = true };
+local COLD_TERRAINS = { TERRAIN_TUNDRA = true, TERRAIN_TUNDRA_HILLS = true, TERRAIN_SNOW = true, TERRAIN_SNOW_HILLS = true };
+local WILD_FOOD_FEATURES = { FEATURE_FOREST = true, FEATURE_JUNGLE = true, FEATURE_MARSH = true };
+
+-- On a river, or next to a lake or the coast.
+local function NextToWater(plot)
+	if plot:IsRiver() then return true; end
+	return ForAdjacent(plot, function(adj) return adj:IsWater(); end);
+end
 
 local function HiddenResourceClue(pPlayer, plot)
 	local r = plot:GetResourceType();
@@ -194,6 +209,14 @@ local function CheckUnit(playerID, pPlayer, pUnit, season)
 	if season == 3 and (feature == "FEATURE_FOREST" or feature == "FEATURE_JUNGLE") then
 		TechBoost(pPlayer, "TECH_SHELTER");
 	end
+	-- Gathering: berries ripen in the woods in Summer and Autumn
+	if (season == 1 or season == 2) and WILD_FOOD_FEATURES[feature] then TechBoost(pPlayer, "TECH_GATHERING"); end
+	-- Fishing: the spring fish run
+	if season == 0 and NextToWater(plot) then TechBoost(pPlayer, "TECH_FISHING"); end
+	-- Ground Stone: river pebbles below the hills
+	if plot:IsHills() and plot:IsRiver() then TechBoost(pPlayer, "TECH_GROUND_STONE"); end
+	-- Hide Working: the cold teaches you to dress
+	if season == 3 and COLD_TERRAINS[terrain] then TechBoost(pPlayer, "TECH_HIDEWORKING"); end
 	if feature == "FEATURE_FLOODPLAINS" or feature == "FEATURE_FLOODPLAINS_GRASSLAND" or feature == "FEATURE_FLOODPLAINS_PLAINS"
 		or (terrain == "TERRAIN_GRASS" and plot:IsRiver()) then
 		TechBoost(pPlayer, "TECH_AGRICULTURE");
@@ -208,23 +231,24 @@ local function CheckUnit(playerID, pPlayer, pUnit, season)
 		local key = "PL_Sacred_" .. playerID;
 		if wonderPlot and wonderPlot:GetProperty(key) ~= 1 then
 			wonderPlot:SetProperty(key, 1);
-			local faith = WONDER_FAITH + (HasTech(pPlayer, "TECH_ZODIAC") and WONDER_FAITH or 0);
-			AddFaith(pPlayer, faith);
+			local faith = SpiritFaith(pPlayer, WONDER_FAITH + (HasTech(pPlayer, "TECH_ZODIAC") and WONDER_FAITH or 0));
+			CivicBoost(pPlayer, "CIVIC_ANIMISM");
 			Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_SACRED_TITLE"), Locale.Lookup("LOC_PRIMEVAL_SACRED_BODY", faith), wonderPlot:GetX(), wonderPlot:GetY());
 		end
 	elseif nearMountain then
 		local last = pPlayer:GetProperty("PL_MountainTurn") or -99;
 		if ElapsedTurns() - last >= MOUNTAIN_COOLDOWN then
 			pPlayer:SetProperty("PL_MountainTurn", ElapsedTurns());
-			AddFaith(pPlayer, MOUNTAIN_FAITH);
+			SpiritFaith(pPlayer, MOUNTAIN_FAITH);
 		end
 	end
 
 	-- Winter
 	if season == 3 then
-		local cold = (terrain == "TERRAIN_TUNDRA" or terrain == "TERRAIN_TUNDRA_HILLS" or terrain == "TERRAIN_SNOW" or terrain == "TERRAIN_SNOW_HILLS");
-		if cold and plot:GetOwner() ~= playerID and not HasTech(pPlayer, "TECH_FIRE") then
-			pUnit:SetDamage(math.min(90, pUnit:GetDamage() + WINTER_DAMAGE));
+		-- Hide Working (warm clothes) stops the cold; Fire halves it.
+		if COLD_TERRAINS[terrain] and plot:GetOwner() ~= playerID and not HasTech(pPlayer, "TECH_HIDEWORKING") then
+			local dmg = HasTech(pPlayer, "TECH_FIRE") and math.floor(WINTER_DAMAGE / 2) or WINTER_DAMAGE;
+			pUnit:SetDamage(math.min(90, pUnit:GetDamage() + dmg));
 		end
 		if HasTech(pPlayer, "TECH_SHELTER") and (feature == "FEATURE_FOREST" or feature == "FEATURE_JUNGLE") then
 			pUnit:SetDamage(math.max(0, pUnit:GetDamage() - SHELTER_HEAL));
@@ -366,9 +390,11 @@ local function CampfireLore(pPlayer, pUnit)
 	local here = Map.GetPlot(pUnit:GetX(), pUnit:GetY()):GetIndex();
 	local rested = (pUnit:GetProperty("PL_LastPlot") == here);
 	pUnit:SetProperty("PL_LastPlot", here);
-	local bonus = 0;   -- more Nomads groups = more Campfire Lore
-	AddScience(pPlayer, LORE_SCIENCE + bonus);
-	AddCulture(pPlayer, LORE_CULTURE + bonus + (rested and LORE_REST_BONUS or 0));
+	if rested then CivicBoost(pPlayer, "CIVIC_ORAL_TRADITION"); end   -- a night of stories
+	local sci = LORE_SCIENCE + (HasCivic(pPlayer, "CIVIC_ORAL_TRADITION") and 1 or 0);
+	local cul = LORE_CULTURE + (HasCivic(pPlayer, "CIVIC_KINSHIP") and 1 or 0);
+	AddScience(pPlayer, sci);
+	AddCulture(pPlayer, cul + (rested and LORE_REST_BONUS or 0));
 end
 
 -- ---------------------------------------------------------------------
@@ -404,6 +430,13 @@ local function ResourceVisible(pPlayer, res)
 	return res.PrereqTech == nil or HasTech(pPlayer, res.PrereqTech);
 end
 
+local function MultiplyNeed(pPlayer)
+	return MULTIPLY_FOOD - (HasCivic(pPlayer, "CIVIC_COUNCIL_OF_ELDERS") and 3 or 0);
+end
+local function StarveTurns(pPlayer)
+	return STARVE_TURNS + (HasCivic(pPlayer, "CIVIC_COUNCIL_OF_ELDERS") and 2 or 0);
+end
+
 local function CountNomads(pPlayer)
 	local n = 0;
 	for _, u in pPlayer:GetUnits():Members() do
@@ -426,9 +459,10 @@ end
 
 local function Multiply(playerID, pPlayer, pUnit)
 	local food = pUnit:GetProperty("PL_Food") or 0;
-	if food < MULTIPLY_FOOD then return; end
+	local need = MultiplyNeed(pPlayer);
+	if food < need then return; end
 	if CountNomads(pPlayer) >= MAX_NOMADS then
-		pUnit:SetProperty("PL_Food", MULTIPLY_FOOD);   -- full store, no room to grow
+		pUnit:SetProperty("PL_Food", need);   -- full store, no room to grow
 		return;
 	end
 	local spot = FreeLandNear(Map.GetPlot(pUnit:GetX(), pUnit:GetY()));
@@ -436,7 +470,7 @@ local function Multiply(playerID, pPlayer, pUnit)
 	local pNew = nil;
 	Try("Multiply", function() pNew = pPlayer:GetUnits():Create(BAND_INDEX, spot:GetX(), spot:GetY()); end);
 	if pNew == nil then return; end
-	pUnit:SetProperty("PL_Food", food - MULTIPLY_FOOD);
+	pUnit:SetProperty("PL_Food", food - need);
 	pNew:SetProperty("PL_Food", 0);
 	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_MULTIPLY_TITLE"), Locale.Lookup("LOC_PRIMEVAL_MULTIPLY_BODY"), spot:GetX(), spot:GetY());
 	Log("p" .. playerID .. " nomads multiplied (" .. CountNomads(pPlayer) .. ")");
@@ -452,6 +486,11 @@ local EDIBLE_EXTRA = {
 	RESOURCE_LEU_P0K_LLAMAS = true, RESOURCE_P0K_PENGUINS = true, RESOURCE_WHALES = true, RESOURCE_ALGAE = true,
 };
 local NOT_EDIBLE = { RESOURCE_SALT = true, RESOURCE_NITER = true };
+local ANIMALS = {
+	RESOURCE_DEER = true, RESOURCE_SHEEP = true, RESOURCE_CATTLE = true, RESOURCE_HORSES = true, RESOURCE_FURS = true,
+	RESOURCE_HAM = true, RESOURCE_OXEN = true, RESOURCE_LEU_P0K_CAPYBARAS = true, RESOURCE_LEU_P0K_LLAMAS = true,
+	RESOURCE_CSE_WALRUS = true, RESOURCE_P0K_PENGUINS = true, RESOURCE_TURTLES = true, RESOURCE_TM_TORTOISE = true,
+};
 local EDIBLE = {};
 for row in GameInfo.Resource_YieldChanges() do
 	if row.YieldType == "YIELD_FOOD" and row.YieldChange > 0 and not NOT_EDIBLE[row.ResourceType] then
@@ -517,6 +556,9 @@ local function Forage(playerID, pPlayer, pUnit)
 	if here == nil then return false; end
 	local store = pUnit:GetProperty("PL_Food") or 0;
 	if Yield(here, "YIELD_FOOD") >= 2 then store = store + 1; end
+	local season = Season();
+	if (season == 1 or season == 2) and WILD_FOOD_FEATURES[FeatureOf(here)] and HasTech(pPlayer, "TECH_GATHERING") then store = store + 1; end
+	if NextToWater(here) and HasTech(pPlayer, "TECH_FISHING") then store = store + 1; end
 
 	local plot = FindMeal(playerID, pPlayer, here);
 	if plot ~= nil then
@@ -524,6 +566,10 @@ local function Forage(playerID, pPlayer, pUnit)
 		plot:SetProperty("PL_Forage_" .. playerID, ElapsedTurns());
 		local food = Yield(plot, "YIELD_FOOD");
 		local meal = food + RESOURCE_MEAL;
+		if ANIMALS[res.ResourceType] and HasTech(pPlayer, "TECH_DOMESTICATION") then meal = meal + 2; end
+		local meals = (pPlayer:GetProperty("PL_Meals") or 0) + 1;
+		pPlayer:SetProperty("PL_Meals", meals);
+		if meals >= 5 then TechBoost(pPlayer, "TECH_DOMESTICATION"); end   -- wolves follow the scraps
 		local sci  = food + Yield(plot, "YIELD_PRODUCTION") + Yield(plot, "YIELD_SCIENCE");
 		local cul  = Yield(plot, "YIELD_CULTURE") + (res.ResourceClassType == "RESOURCECLASS_LUXURY" and LUXURY_CULTURE or 0);
 		local gold = Yield(plot, "YIELD_GOLD");
@@ -534,7 +580,7 @@ local function Forage(playerID, pPlayer, pUnit)
 		if fai > 0 then AddFaith(pPlayer, fai); end
 		store = store + meal;
 		Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_FORAGE_TITLE", Locale.Lookup(res.Name)),
-			Locale.Lookup("LOC_PRIMEVAL_FORAGE_BODY", meal, sci, cul, gold, fai, math.max(store - HUNGER, 0), MULTIPLY_FOOD),
+			Locale.Lookup("LOC_PRIMEVAL_FORAGE_BODY", meal, sci, cul, gold, fai, math.max(store - HUNGER, 0), MultiplyNeed(pPlayer)),
 			plot:GetX(), plot:GetY());
 		Relocate(plot, res);
 	end
@@ -546,10 +592,10 @@ local function Forage(playerID, pPlayer, pUnit)
 		local hungry = (pUnit:GetProperty("PL_Hungry") or 0) + 1;
 		pUnit:SetProperty("PL_Hungry", hungry);
 		pUnit:SetProperty("PL_Food", 0);
-		if hungry == STARVE_TURNS - 2 then
+		if hungry == StarveTurns(pPlayer) - 2 then
 			Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_HUNGRY_TITLE"), Locale.Lookup("LOC_PRIMEVAL_HUNGRY_BODY", 2), pUnit:GetX(), pUnit:GetY());
 		end
-		return hungry >= STARVE_TURNS and CountNomads(pPlayer) > 1;
+		return hungry >= StarveTurns(pPlayer) and CountNomads(pPlayer) > 1;
 	end
 	pUnit:SetProperty("PL_Hungry", 0);
 	pUnit:SetProperty("PL_Food", store);
@@ -661,6 +707,9 @@ local function OnPlayerTurnStarted(playerID)
 		end);
 	end
 	if units >= LABOUR_UNITS then CivicBoost(pPlayer, "CIVIC_DIVISION_OF_LABOUR"); end
+	local groups = CountNomads(pPlayer);
+	if groups >= 2 then CivicBoost(pPlayer, "CIVIC_KINSHIP"); end
+	if groups >= 3 then CivicBoost(pPlayer, "CIVIC_COUNCIL_OF_ELDERS"); end
 	if ElapsedTurns() > 4 * SEASON_TURNS then TechBoost(pPlayer, "TECH_ZODIAC"); end
 	CheckNeolithic(playerID, pPlayer);
 end
@@ -675,7 +724,7 @@ local function OnUnitKilled(killedPlayerID, killedUnitID, killerPlayerID, killer
 	end
 	if killed and killed:IsMajor() then
 		CivicBoost(killed, "CIVIC_CEREMONIAL_BURIAL");
-		if HasCivic(killed, "CIVIC_CEREMONIAL_BURIAL") then AddFaith(killed, BURIAL_FAITH); end
+		if HasCivic(killed, "CIVIC_CEREMONIAL_BURIAL") then SpiritFaith(killed, BURIAL_FAITH); end
 	end
 end
 pcall(function() Events.UnitKilledInCombat.Add(OnUnitKilled); end);

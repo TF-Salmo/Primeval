@@ -4,236 +4,164 @@
 <!-- DateCreated: 5/13/2017 12:31:05 AM -->
 
 <!-- Technology Tree Rows are a -3 to 4 index with -3 at the top of the screen, 0 in the middle, and 4 at the bottom -->
-<!-- The Rows are modified in the <Technologies> section -->
-<!-- Technology Tree Columns are not set specifically in this XML unlike Rows -->
-<!-- Technology Tree Columns are <Cost> weighted, relative to each other, within their specific <EraType>, both of which are set in the <Technologies> section -->
+<!-- Technology Tree Columns are <Cost> weighted, relative to each other, within their specific <EraType> -->
 <!-- Lines are automatically generated between techs via the <TechnologyPrereqs> section -->
-<!-- All you need to do is set what technologies are the <PrereqTech> for a particular tech.  The engine does the rest -->
-<!-- -->
+
+<!--
+	PREHISTORIC TECH TREE: from the first hominids to the Neolithic.
+	Every tech here is in ERA_PREHISTORIC, so the legacy Ancient Era starts
+	where the old game starts. See ../../DESIGN.md section 2.
+
+	Column 1 (10)  The Ways          Heavens | Earth | Fire
+	Column 2 (14)  Lower Palaeolithic  Zodiac, Stone Tools, Gathering, Fire
+	Column 3 (17)  Upper Palaeolithic  Shelter, Hunting, Fishing, Cooking
+	Column 4 (20)  Mesolithic/Neolithic Ground Stone, Domestication, Agriculture, Hide Working
+	then legacy: Sailing, Astrology, Mining, Animal Husbandry, Pottery, Irrigation
+-->
 
 <GameInfo>
 	<Types>
-		<!-- The 4 Elements -->
+		<!-- The Ways -->
 		<Row Type="TECH_WAYOFTHEHEAVENS" Kind="KIND_TECH" />
 		<Row Type="TECH_WAYOFTHEEARTH" Kind="KIND_TECH" />
 		<Row Type="TECH_WAYOFTHEFIRE" Kind="KIND_TECH" />
 
-		<!-- First level tech's -->
-		<Row Type="TECH_HUNTING" Kind="KIND_TECH" />
-		<Row Type="TECH_STONE_TOOLS" Kind="KIND_TECH" />
-		<Row Type="TECH_FIRE" Kind="KIND_TECH" />
-		<Row Type="TECH_SHELTER" Kind="KIND_TECH" />
-
-		<!-- Second level tech's -->
+		<!-- Lower Palaeolithic -->
 		<Row Type="TECH_ZODIAC" Kind="KIND_TECH" />
-		<Row Type="TECH_COOKING" Kind="KIND_TECH" />
-		<Row Type="TECH_AGRICULTURE" Kind="KIND_TECH" />
-		<Row Type="TECH_METALERGY" Kind="KIND_TECH" />
+		<Row Type="TECH_STONE_TOOLS" Kind="KIND_TECH" />
+		<Row Type="TECH_GATHERING" Kind="KIND_TECH" />
+		<Row Type="TECH_FIRE" Kind="KIND_TECH" />
 
+		<!-- Upper Palaeolithic -->
+		<Row Type="TECH_SHELTER" Kind="KIND_TECH" />
+		<Row Type="TECH_HUNTING" Kind="KIND_TECH" />
+		<Row Type="TECH_FISHING" Kind="KIND_TECH" />
+		<Row Type="TECH_COOKING" Kind="KIND_TECH" />
+
+		<!-- Mesolithic / Neolithic -->
+		<Row Type="TECH_GROUND_STONE" Kind="KIND_TECH" />
+		<Row Type="TECH_DOMESTICATION" Kind="KIND_TECH" />
+		<Row Type="TECH_AGRICULTURE" Kind="KIND_TECH" />
+		<Row Type="TECH_HIDEWORKING" Kind="KIND_TECH" />
+
+		<!-- Copper Age (Ancient Era) -->
+		<Row Type="TECH_METALERGY" Kind="KIND_TECH" />
 	</Types>
 
 	<Technologies>
-		<!-- Ancient Era-->
-		<!-- WAY OF ..... -->
-		<Row
-			TechnologyType="TECH_WAYOFTHEHEAVENS"
-			Name="The Way of the Heavens"
-			Cost="10"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="The earth shrinks to insignificance in comparison to the heavens. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Shelter"
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="-3"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<!-- ============ THE WAYS ============ -->
+		<Row TechnologyType="TECH_WAYOFTHEHEAVENS" Name="The Way of the Heavens" Cost="10" Repeatable="0" EmbarkAll="0"
+			Description="The earth shrinks to insignificance in comparison to the heavens. [NEWLINE][NEWLINE]Leads to: The Zodiac, Shelter."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-3" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_WAYOFTHEEARTH"
-			Name="The way of the Earth"
-			Cost="10"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="The earth is a flower. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Hunting [NEWLINE]  *  Technology: Gathering [NEWLINE]  *  Technology: Stone Tools"
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="0"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row TechnologyType="TECH_WAYOFTHEEARTH" Name="The Way of the Earth" Cost="10" Repeatable="0" EmbarkAll="0"
+			Description="The earth is a flower. [NEWLINE][NEWLINE]Leads to: Stone Tools, Gathering."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_WAYOFTHEFIRE"
-			Name="The Way of Fire"
-			Cost="10"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="The most powerful weapon on earth is the human soul on fire. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Fire"
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="3"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row TechnologyType="TECH_WAYOFTHEFIRE" Name="The Way of Fire" Cost="10" Repeatable="0" EmbarkAll="0"
+			Description="The most powerful weapon on earth is the human soul on fire. [NEWLINE][NEWLINE]Leads to: Fire."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
-		<!-- Early Techs -->
-		<Row
-			TechnologyType="TECH_ZODIAC"
-			Name="The Zodiac"
-			Cost="20"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="Discover the apparent path of the Sun across the celestial sphere over the course of the year."
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="-2"
-			AdvisorType="ADVISOR_RELIGIOUS"
-		/>
+		<!-- ============ LOWER PALAEOLITHIC ============ -->
+		<Row TechnologyType="TECH_ZODIAC" Name="The Zodiac" Cost="14" Repeatable="0" EmbarkAll="0"
+			Description="The same stars return with the same seasons. [NEWLINE][NEWLINE]Reveals Sakura. Natural wonders give double [ICON_Faith] Faith when first visited."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-2" AdvisorType="ADVISOR_RELIGIOUS" />
 
-		<Row
-			TechnologyType="TECH_FIRE"
-			Name="Fire"
-			Cost="15"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="The fire is the main comfort of the camp, whether in summer or winter. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  *  Technology: Cooking"
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="3"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row TechnologyType="TECH_STONE_TOOLS" Name="Stone Tools" Cost="14" Repeatable="0" EmbarkAll="0"
+			Description="A sharp flake struck from a cobble. [NEWLINE][NEWLINE]Allows the Slinger. Reveals Stone, Toys and useful woods (Pine, Oak, Bamboo, Ebony, Sandalwood)."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-1" AdvisorType="ADVISOR_GENERIC" />
 
+		<Row TechnologyType="TECH_GATHERING" Name="Gathering" Cost="14" Repeatable="0" EmbarkAll="0"
+			Description="Knowing which fruits, nuts and roots are safe, and when they ripen. [NEWLINE][NEWLINE]Reveals Bananas, Citrus, Berries, Strawberries, Dates, Honey and Truffles. Nomads in Forest, Jungle or Marsh gather +1 Food in Summer and Autumn."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="1" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_HUNTING"
-			Name="Hunting"
-			Cost="15"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="Catching wild animals for food. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  * Various animal resources"
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="0"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row TechnologyType="TECH_FIRE" Name="Fire" Cost="14" Repeatable="0" EmbarkAll="0"
+			Description="The fire is the main comfort of the camp, whether in summer or winter. [NEWLINE][NEWLINE]Reveals Peat. Halves winter cold damage."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_COOKING"
-			Name="Cooking"
-			Cost="17"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="The skill of preparing food by combining, mixing, and heating ingredients. [NEWLINE][NEWLINE] Unlocks: [NEWLINE]  * Various cooking resources"
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="3"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<!-- ============ UPPER PALAEOLITHIC ============ -->
+		<Row TechnologyType="TECH_SHELTER" Name="Shelter" Cost="17" Repeatable="0" EmbarkAll="0"
+			Description="Bands return each year to rich places and build lasting huts. [NEWLINE][NEWLINE]Your Nomads become Settlers and can found cities. Allows the Settler and the Palisade. Units resting in Forest or Jungle heal in Winter."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-3" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_AGRICULTURE"
-			Name="Agriculture"
-			Cost="17"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="The cultivation of crops."
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="0"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row TechnologyType="TECH_HUNTING" Name="Hunting" Cost="17" Repeatable="0" EmbarkAll="0"
+			Description="Spears and teamwork bring down big game. [NEWLINE][NEWLINE]Allows the Warrior and the Camp improvement. Reveals Deer, Wolf, Lion, Tiger and Toxins."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_SHELTER"
-			Name="Shelter"
-			Cost="17"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="A place giving temporary protection from bad weather or danger. [NEWLINE][NEWLINE] Unlocks: [NEWLINE] Bonus: +1 [ICON_HOUSING] housing in your capital city."
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="-3"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row TechnologyType="TECH_FISHING" Name="Fishing" Cost="17" Repeatable="0" EmbarkAll="0"
+			Description="Bone hooks, nets and fish traps at the water's edge. [NEWLINE][NEWLINE]Allows Fishing Boats. Reveals Fish, Crabs, Salmon, Cod, Mackerel, Mussels, Seashells and Algae. Nomads next to a river, lake or coast gather +1 Food."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_STONE_TOOLS"
-			Name="Stone Tools"
-			Cost="18"
-			Repeatable="0"
-			EmbarkAll="0"
-			Description="Allows the Slinger. Reveals Stone, Furs, Ivory and Toys."
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="-1"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row TechnologyType="TECH_COOKING" Name="Cooking" Cost="17" Repeatable="0" EmbarkAll="0"
+			Description="The skill of preparing food by combining, mixing, and heating ingredients. [NEWLINE][NEWLINE]Reveals Mushrooms, Maple, Saffron, Aloe, Medicinal Herbs, Poppies, Cocoa and Coffee."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			TechnologyType="TECH_METALERGY"
-			Name="Metalergy"
-			Cost="19"
-			Repeatable="0"
-			EmbarkAll="0"
+		<!-- ============ MESOLITHIC / NEOLITHIC ============ -->
+		<Row TechnologyType="TECH_GROUND_STONE" Name="Ground Stone" Cost="20" Repeatable="0" EmbarkAll="0"
+			Description="Polished stone axes fell trees and grind grain. [NEWLINE][NEWLINE]Allows the Quarry and clearing Forest. Reveals Jade and Quartz."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-1" AdvisorType="ADVISOR_GENERIC" />
+
+		<Row TechnologyType="TECH_DOMESTICATION" Name="Domestication" Cost="20" Repeatable="0" EmbarkAll="0"
+			Description="Wolves that follow the camp become dogs, and wild sheep are penned. [NEWLINE][NEWLINE]Allows the Scout. Reveals Sheep. Nomads get +2 Food from animal resources."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
+
+		<Row TechnologyType="TECH_AGRICULTURE" Name="Agriculture" Cost="20" Repeatable="0" EmbarkAll="0"
+			Description="Seeds of wild grasses are saved and sown. [NEWLINE][NEWLINE]Allows the Builder. Reveals Rice, Cotton, Barley, Potato, Sorghum, Tomato and Maize. With Division of Labour: the Neolithic Revolution."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="1" AdvisorType="ADVISOR_GENERIC" />
+
+		<Row TechnologyType="TECH_HIDEWORKING" Name="Hide Working" Cost="20" Repeatable="0" EmbarkAll="0"
+			Description="Scraped and sewn hides make warm clothes, tents and bags. [NEWLINE][NEWLINE]Reveals Furs and Ivory. Units no longer take winter cold damage."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
+
+		<!-- ============ COPPER AGE (Ancient Era) ============ -->
+		<Row TechnologyType="TECH_METALERGY" Name="Metalergy" Cost="19" Repeatable="0" EmbarkAll="0"
 			Description="Reveals Copper, Silver and Mercury deposits so they can be mined."
-			EraType="ERA_ANCIENT"
-			Critical="0"
-			BarbarianFree="0"
-			UITreeRow="3"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+			EraType="ERA_ANCIENT" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
 		<Update>
 			<Where TechnologyType="TECH_MINING"/>
 			<Set UITreeRow="2"/>
 		</Update>
-
 	</Technologies>
 
 	<TechnologyPrereqs>
-		<!-- Ancient Era-->
 		<!-- Remove existing legacy dependencies -->
 		<Delete Technology="TECH_IRRIGATION" PrereqTech="TECH_POTTERY" />
 		<Delete Technology="TECH_MINING" PrereqTech="TECH_MASONARY" />
 		<Delete Technology="TECH_MINING" PrereqTech="TECH_BRONZE_WORKING" />
 		<Delete Technology="TECH_MINING" PrereqTech="TECH_THE_WHEEL" />
 
-		<!-- Ancient Era-->
-		<!-- The 3 elements -->
-		<!-- Way of Earth -->
-		<Row Technology="TECH_STONE_TOOLS" PrereqTech="TECH_WAYOFTHEEARTH" />
-		<Row Technology="TECH_HUNTING" PrereqTech="TECH_WAYOFTHEEARTH" />
-		<Row Technology="TECH_AGRICULTURE" PrereqTech="TECH_HUNTING" />
-
-		<!-- Way of Heavens -->
+		<!-- Way of the Heavens -->
 		<Row Technology="TECH_ZODIAC" PrereqTech="TECH_WAYOFTHEHEAVENS" />
 		<Row Technology="TECH_SHELTER" PrereqTech="TECH_WAYOFTHEHEAVENS" />
-		<Row Technology="TECH_ASTROLOGY" PrereqTech="TECH_ZODIAC" />
+		<Row Technology="TECH_SHELTER" PrereqTech="TECH_GATHERING" />
 
-		<!-- Way of the Fire -->
+		<!-- Way of the Earth -->
+		<Row Technology="TECH_STONE_TOOLS" PrereqTech="TECH_WAYOFTHEEARTH" />
+		<Row Technology="TECH_GATHERING" PrereqTech="TECH_WAYOFTHEEARTH" />
+		<Row Technology="TECH_HUNTING" PrereqTech="TECH_STONE_TOOLS" />
+		<Row Technology="TECH_GROUND_STONE" PrereqTech="TECH_STONE_TOOLS" />
+		<Row Technology="TECH_DOMESTICATION" PrereqTech="TECH_HUNTING" />
+		<Row Technology="TECH_HIDEWORKING" PrereqTech="TECH_HUNTING" />
+		<Row Technology="TECH_FISHING" PrereqTech="TECH_GATHERING" />
+		<Row Technology="TECH_AGRICULTURE" PrereqTech="TECH_GATHERING" />
+		<Row Technology="TECH_AGRICULTURE" PrereqTech="TECH_SHELTER" />
+
+		<!-- Way of Fire -->
 		<Row Technology="TECH_FIRE" PrereqTech="TECH_WAYOFTHEFIRE" />
 		<Row Technology="TECH_COOKING" PrereqTech="TECH_FIRE" />
-		<Row Technology="TECH_POTTERY" PrereqTech="TECH_FIRE" />
 		<Row Technology="TECH_METALERGY" PrereqTech="TECH_COOKING" />
 		<Row Technology="TECH_METALERGY" PrereqTech="TECH_MINING" />
-		<Row Technology="TECH_MINING" PrereqTech="TECH_FIRE" />
 
-		<!-- Hooks to Early legacy techs -->
+		<!-- Hooks into the legacy Ancient Era -->
+		<Row Technology="TECH_ASTROLOGY" PrereqTech="TECH_ZODIAC" />
 		<Row Technology="TECH_SAILING" PrereqTech="TECH_SHELTER" />
-		<Row Technology="TECH_ANIMAL_HUSBANDRY" PrereqTech="TECH_HUNTING" />
-		<Row Technology="TECH_MINING" PrereqTech="TECH_STONE_TOOLS" />
-		<Row Technology="TECH_IRRIGATION" PrereqTech="TECH_AGRICULTURE" />
+		<Row Technology="TECH_SAILING" PrereqTech="TECH_FISHING" />
+		<Row Technology="TECH_MINING" PrereqTech="TECH_GROUND_STONE" />
+		<Row Technology="TECH_MINING" PrereqTech="TECH_FIRE" />
+		<Row Technology="TECH_ANIMAL_HUSBANDRY" PrereqTech="TECH_DOMESTICATION" />
 		<Row Technology="TECH_POTTERY" PrereqTech="TECH_AGRICULTURE" />
-
-
+		<Row Technology="TECH_POTTERY" PrereqTech="TECH_FIRE" />
+		<Row Technology="TECH_IRRIGATION" PrereqTech="TECH_AGRICULTURE" />
 	</TechnologyPrereqs>
-
 </GameInfo>

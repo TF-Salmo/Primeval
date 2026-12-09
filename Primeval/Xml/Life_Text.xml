@@ -29,6 +29,24 @@
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_CEREMONIAL_BURIAL" Language="en_US"><Text>The first of your people falls. You must honour them. Lose a unit.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_CIVIC_DIVISION_OF_LABOUR" Language="en_US"><Text>Have 5 or more units.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_DIVISION_OF_LABOUR" Language="en_US"><Text>More hands mean some can hunt while others make. Have 5 or more units.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_GATHERING" Language="en_US"><Text>End a unit's turn in Forest, Jungle or Marsh in Summer or Autumn.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_GATHERING" Language="en_US"><Text>Berries hang heavy in the warm months. End a unit's turn in Forest, Jungle or Marsh in Summer or Autumn.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_FISHING" Language="en_US"><Text>End a unit's turn on a river or next to water in Spring.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_FISHING" Language="en_US"><Text>Fish crowd the shallows in Spring. End a unit's turn on a river or next to water in Spring.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_GROUND_STONE" Language="en_US"><Text>End a unit's turn on Hills beside a river.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_GROUND_STONE" Language="en_US"><Text>Smooth river pebbles polish a stone edge. End a unit's turn on Hills beside a river.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_DOMESTICATION" Language="en_US"><Text>Eat 5 meals with your Nomads.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_DOMESTICATION" Language="en_US"><Text>Wolves creep closer to share the scraps. Eat 5 meals with your Nomads.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_HIDEWORKING" Language="en_US"><Text>End a unit's turn on Tundra or Snow in Winter.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_HIDEWORKING" Language="en_US"><Text>The bitter cold teaches you to dress in skins. End a unit's turn on Tundra or Snow in Winter.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_CIVIC_KINSHIP" Language="en_US"><Text>Have 2 Nomads groups.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_KINSHIP" Language="en_US"><Text>The band grows into a family of families. Have 2 Nomads groups.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_CIVIC_ORAL_TRADITION" Language="en_US"><Text>Let a Nomads group rest a turn without moving.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_ORAL_TRADITION" Language="en_US"><Text>A quiet night by the fire is a night for stories. Let a Nomads group rest a turn without moving.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_CIVIC_COUNCIL_OF_ELDERS" Language="en_US"><Text>Have 3 Nomads groups.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_COUNCIL_OF_ELDERS" Language="en_US"><Text>So many mouths need wise heads to lead them. Have 3 Nomads groups.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_CIVIC_ANIMISM" Language="en_US"><Text>Visit a natural wonder.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_ANIMISM" Language="en_US"><Text>Some places are full of spirit. Visit a natural wonder.</Text></Row>
 		<Row Tag="LOC_ABILITY_PRIMEVAL_SUMMER_ROAMING_NAME" Language="en_US"><Text>Summer Roaming</Text></Row>
 		<Row Tag="LOC_ABILITY_PRIMEVAL_SUMMER_ROAMING_DESCRIPTION" Language="en_US"><Text>+1 [ICON_Movement] Movement in Spring and Summer.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_SACRED_TITLE" Language="en_US"><Text>A sacred place</Text></Row>

@@ -2,103 +2,80 @@
 <!-- GameData5 -->
 <!-- Author: Owner -->
 <!-- DateCreated: 5/14/2017 10:38:01 PM -->
+<!--
+	PREHISTORIC CIVIC TREE: from the family band to the first laws.
+	All of these are ERA_PREHISTORIC except the Code of Hammurabi, which
+	replaces Code of Laws and opens the legacy Ancient Era. See ../../DESIGN.md section 2.
+
+	Kinship -> Division of Labour ............................ -> Craftsmanship
+	        -> Oral Tradition -> Council of Elders -> Code of Hammurabi -> (legacy)
+	        -> Cave Painting  -> Ceremonial Burial -> Animism -> Mysticism
+	                                               -> Foreign Trade
+-->
 <GameData>
-	<!-- Civics Tree -->
 	<Types>
-		<!-- The Ways -->
-
-
-		<!-- 2nd level civics -->
-		<Row Type="CIVIC_CODE_OF_HAMMURABI" Kind="KIND_CIVIC" />
-		<Row Type="CIVIC_CAVE_PAINTING" Kind="KIND_CIVIC" />
+		<Row Type="CIVIC_KINSHIP" Kind="KIND_CIVIC" />
 		<Row Type="CIVIC_DIVISION_OF_LABOUR" Kind="KIND_CIVIC" />
-
+		<Row Type="CIVIC_ORAL_TRADITION" Kind="KIND_CIVIC" />
+		<Row Type="CIVIC_CAVE_PAINTING" Kind="KIND_CIVIC" />
+		<Row Type="CIVIC_COUNCIL_OF_ELDERS" Kind="KIND_CIVIC" />
 		<Row Type="CIVIC_CEREMONIAL_BURIAL" Kind="KIND_CIVIC" />
-
+		<Row Type="CIVIC_ANIMISM" Kind="KIND_CIVIC" />
+		<Row Type="CIVIC_CODE_OF_HAMMURABI" Kind="KIND_CIVIC" />
 	</Types>
-
 
 	<Civics>
 		<Delete CivicType="CIVIC_CODE_OF_LAWS" />
 		<!-- Code of Laws replaced by CIVIC_CODE_OF_HAMMURABI -->
 
-		<!--- Ways -->
-		<!-- 
-		Burial or interment is the ritual act of placing a dead person or animal, sometimes with objects, into the ground. This is accomplished by excavating a pit or trench, placing the deceased and objects in it, and covering it over. Humans have been burying their dead for at least 100,000 years. Burial is often seen as indicating respect for the dead. It has been used to prevent the odor of decay, to give family members closure and prevent them from witnessing the decomposition of their loved ones, and in many cultures it has been seen as a necessary step for the deceased to enter the afterlife or to give back to the cycle of life.
+		<Row CivicType="CIVIC_KINSHIP" Name="Kinship" Cost="8" Repeatable="0"
+			Description="Mothers, fathers, brothers, sisters: the first society is the family. [NEWLINE][NEWLINE]+1 [ICON_Culture] Culture from Campfire Lore for each Nomads group."
+			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
-Methods of burial may be heavily ritualized and can include natural burial (sometimes called "green burial"); embalming or mummification; the use of containers for the dead such as shrouds, caskets, grave liners, and burial vaults all of which can retard decomposition of the body. Sometimes objects or grave goods are buried with the body, which may be dressed in fancy or ceremonial garb. Depending on the culture, the way the body is positioned may have great significance.
-		-->
-		<Row
-			CivicType="CIVIC_CEREMONIAL_BURIAL"
-			Name="Ceremonial Burial"
-			Cost="13"
-			Repeatable="0"
-			Description="Burial rituals."
-			EraType="ERA_ANCIENT"
-			BarbarianFree="1"
-			UITreeRow="2"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row CivicType="CIVIC_DIVISION_OF_LABOUR" Name="Division of Labour" Cost="10" Repeatable="0"
+			Description="Allocating separate tasks to different groups. [NEWLINE][NEWLINE]With Agriculture: the Neolithic Revolution (+1 [ICON_Housing] Housing in all cities and a free Builder)."
+			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="-2" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			CivicType="CIVIC_DIVISION_OF_LABOUR"
-			Name="Division of Labour"
-			Cost="10"
-			Repeatable="0"
-			Description="Allocating seperate tasks to different groups."
-			EraType="ERA_ANCIENT"
-			BarbarianFree="1"
-			UITreeRow="-2"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row CivicType="CIVIC_ORAL_TRADITION" Name="Oral Tradition" Cost="10" Repeatable="0"
+			Description="Stories around the fire carry knowledge from the old to the young. [NEWLINE][NEWLINE]+1 [ICON_Science] Science from Campfire Lore for each Nomads group."
+			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			CivicType="CIVIC_CAVE_PAINTING"
-			Name="Cave Painting"
-			Cost="10"
-			Repeatable="0"
-			Description="Depictions of animals and everyday life on cave walls."
-			EraType="ERA_ANCIENT"
-			BarbarianFree="1"
-			UITreeRow="2"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+		<Row CivicType="CIVIC_CAVE_PAINTING" Name="Cave Painting" Cost="10" Repeatable="0"
+			Description="Depictions of animals and everyday life on cave walls. [NEWLINE][NEWLINE]Allows the Monument."
+			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row
-			CivicType="CIVIC_CODE_OF_HAMMURABI"
-			Name="Code of Hammurabi"
-			Cost="12"
-			Repeatable="0"
+		<Row CivicType="CIVIC_COUNCIL_OF_ELDERS" Name="Council of Elders" Cost="13" Repeatable="0"
+			Description="The wisest settle disputes and share out the food. [NEWLINE][NEWLINE]Nomads need 3 less Food to multiply, and go hungry 2 turns longer before they starve."
+			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
+
+		<Row CivicType="CIVIC_CEREMONIAL_BURIAL" Name="Ceremonial Burial" Cost="13" Repeatable="0"
+			Description="The dead are laid to rest with flowers, ochre and tools."
+			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
+
+		<Row CivicType="CIVIC_ANIMISM" Name="Animism" Cost="15" Repeatable="0"
+			Description="Every river, beast and mountain has a spirit. [NEWLINE][NEWLINE]Double [ICON_Faith] Faith from mountains, natural wonders and the dead."
+			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="3" AdvisorType="ADVISOR_RELIGIOUS" />
+
+		<Row CivicType="CIVIC_CODE_OF_HAMMURABI" Name="Code of Hammurabi" Cost="18" Repeatable="0"
 			Description="Laws carved on stone slabs placed all around the city."
-			EraType="ERA_ANCIENT"
-			BarbarianFree="1"
-			UITreeRow="0"
-			AdvisorType="ADVISOR_GENERIC"
-		/>
+			EraType="ERA_ANCIENT" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 	</Civics>
 
 	<CivicPrereqs>
-
-		<!-- Unhook legacy civic dependencies -->
-		<!-- <Delete Civic="CIVIC_EARLY_EMPIRE" PrereqTech="TECH_POTTERY" /> -->
-
-		<!-- 1st level civics -->
+		<!-- Prehistoric -->
+		<Row Civic="CIVIC_DIVISION_OF_LABOUR" PrereqCivic="CIVIC_KINSHIP" />
+		<Row Civic="CIVIC_ORAL_TRADITION" PrereqCivic="CIVIC_KINSHIP" />
+		<Row Civic="CIVIC_CAVE_PAINTING" PrereqCivic="CIVIC_KINSHIP" />
+		<Row Civic="CIVIC_COUNCIL_OF_ELDERS" PrereqCivic="CIVIC_ORAL_TRADITION" />
 		<Row Civic="CIVIC_CEREMONIAL_BURIAL" PrereqCivic="CIVIC_CAVE_PAINTING" />
-		<Row Civic="CIVIC_CEREMONIAL_BURIAL" PrereqCivic="CIVIC_CODE_OF_HAMMURABI" />
+		<Row Civic="CIVIC_ANIMISM" PrereqCivic="CIVIC_CEREMONIAL_BURIAL" />
 
-		<!-- Legacy civics hooks -->
-		<!-- Craftsmanship prerequisites -->
+		<!-- Hooks into the legacy Ancient Era -->
+		<Row Civic="CIVIC_CODE_OF_HAMMURABI" PrereqCivic="CIVIC_COUNCIL_OF_ELDERS" />
 		<Row Civic="CIVIC_CRAFTSMANSHIP" PrereqCivic="CIVIC_DIVISION_OF_LABOUR" />
 		<Row Civic="CIVIC_CRAFTSMANSHIP" PrereqCivic="CIVIC_CODE_OF_HAMMURABI" />
-
-		<!--Ceremonial Burial preerequisites -->
 		<Row Civic="CIVIC_FOREIGN_TRADE" PrereqCivic="CIVIC_CEREMONIAL_BURIAL" />
-
-		<!-- Legacy civics hooks -->
-		<!--<Row Civic="CIVIC_EARLY_EMPIRE" PrereqCivic="CIVIC_FOREIGN_TRADE" />-->
-		<!--<Row Civic="CIVIC_MYSTICISM" PrereqCivic="CIVIC_FOREIGN_TRADE" />-->
-
-
+		<Row Civic="CIVIC_MYSTICISM" PrereqCivic="CIVIC_ANIMISM" />
 	</CivicPrereqs>
 
 	<StartingCivics>
@@ -107,7 +84,4 @@ Methods of burial may be heavily ritualized and can include natural burial (some
 			<Where Era="ERA_ANCIENT"/>
 		</Update>
 	</StartingCivics>
-
 </GameData>
-
-
