@@ -55,6 +55,18 @@ local function HasCivic(pPlayer, civicType)
 	local c = GameInfo.Civics[civicType];
 	return c ~= nil and pPlayer:GetCulture():HasCivic(c.Index);
 end
+local function HasPolicy(pPlayer, policyType)
+	local p = GameInfo.Policies[policyType];
+	if p == nil then return false; end
+	local ok, on = pcall(function() return pPlayer:GetCulture():IsPolicyActive(p.Index); end);
+	return ok and on == true;
+end
+local function InGovernment(pPlayer, govType)
+	local g = GameInfo.Governments[govType];
+	if g == nil then return false; end
+	local ok, cur = pcall(function() return pPlayer:GetCulture():GetCurrentGovernment(); end);
+	return ok and cur == g.Index;
+end
 
 -- ---------------------------------------------------------------------
 -- Progress bookkeeping.
@@ -159,6 +171,11 @@ local function NextToWater(plot)
 	if plot:IsRiver() then return true; end
 	return ForAdjacent(plot, function(adj) return adj:IsWater(); end);
 end
+-- On a river or next to a lake.
+local function NextToFreshWater(plot)
+	if plot:IsRiver() then return true; end
+	return ForAdjacent(plot, function(adj) return adj:IsLake(); end);
+end
 
 local function HiddenResourceClue(pPlayer, plot)
 	local r = plot:GetResourceType();
@@ -211,8 +228,14 @@ local function CheckUnit(playerID, pPlayer, pUnit, season)
 	end
 	-- Gathering: berries ripen in the woods in Summer and Autumn
 	if (season == 1 or season == 2) and WILD_FOOD_FEATURES[feature] then TechBoost(pPlayer, "TECH_GATHERING"); end
-	-- Fishing: the spring fish run
-	if season == 0 and NextToWater(plot) then TechBoost(pPlayer, "TECH_FISHING"); end
+	-- Beachcombing: the shore at low tide
+	if plot:IsCoastalLand() then TechBoost(pPlayer, "TECH_BEACHCOMBING"); end
+	-- Fishing: the spring fish run up the rivers
+	if season == 0 and NextToFreshWater(plot) then TechBoost(pPlayer, "TECH_FISHING"); end
+	-- Dugout Canoes: a river with big trees beside it
+	if plot:IsRiver() and (feature == "FEATURE_FOREST" or ForAdjacent(plot, function(adj) return FeatureOf(adj) == "FEATURE_FOREST"; end)) then
+		TechBoost(pPlayer, "TECH_CANOES");
+	end
 	-- Ground Stone: river pebbles below the hills
 	if plot:IsHills() and plot:IsRiver() then TechBoost(pPlayer, "TECH_GROUND_STONE"); end
 	-- Hide Working: the cold teaches you to dress
@@ -391,7 +414,8 @@ local function CampfireLore(pPlayer, pUnit)
 	local rested = (pUnit:GetProperty("PL_LastPlot") == here);
 	pUnit:SetProperty("PL_LastPlot", here);
 	if rested then CivicBoost(pPlayer, "CIVIC_ORAL_TRADITION"); end   -- a night of stories
-	local sci = LORE_SCIENCE + (HasCivic(pPlayer, "CIVIC_ORAL_TRADITION") and 1 or 0);
+	local sci = LORE_SCIENCE + (HasCivic(pPlayer, "CIVIC_ORAL_TRADITION") and 1 or 0)
+		+ (HasPolicy(pPlayer, "POLICY_PRIMEVAL_SONGLINES") and 1 or 0);
 	local cul = LORE_CULTURE + (HasCivic(pPlayer, "CIVIC_KINSHIP") and 1 or 0);
 	AddScience(pPlayer, sci);
 	AddCulture(pPlayer, cul + (rested and LORE_REST_BONUS or 0));
@@ -408,7 +432,7 @@ end
 --   Survive: each group eats HUNGER Food a turn. With an empty store it
 --   goes hungry; after STARVE_TURNS hungry turns it dies (never your last).
 --   Multiply: at MULTIPLY_FOOD stored, a new Nomads group splits off
---   (up to MAX_NOMADS). PrimevalBands.lua turns Nomads into Settlers once
+--   (up to the Nomad housing, see NomadHousing). PrimevalBands.lua turns Nomads into Settlers once
 --   the civ knows Shelter.
 -- ---------------------------------------------------------------------
 local FORAGE_COOLDOWN = 8;
@@ -417,7 +441,20 @@ local LUXURY_CULTURE  = 2;
 local MULTIPLY_FOOD   = 15;
 local HUNGER          = 1;
 local STARVE_TURNS    = 8;
-local MAX_NOMADS      = 6;
+-- Nomad housing: how many Nomads groups a people can keep. Caves and rock
+-- shelters house 2; each kind of shelter your people learn adds 1.
+local HOUSING_BASE = 2;
+local HOUSING = {
+	{ tech = "TECH_WAYOFTHEEARTH", name = "LOC_PRIMEVAL_HOUSING_WINDBREAK" },
+	{ tech = "TECH_FIRE",          name = "LOC_PRIMEVAL_HOUSING_HEARTH_HUT" },
+	{ tech = "TECH_HUNTING",       name = "LOC_PRIMEVAL_HOUSING_MAMMOTH_HOUSE" },
+	{ tech = "TECH_HIDEWORKING",   name = "LOC_PRIMEVAL_HOUSING_HIDE_TENT" },
+};
+local function NomadHousing(pPlayer)
+	local n = HOUSING_BASE;
+	for _, h in ipairs(HOUSING) do if HasTech(pPlayer, h.tech) then n = n + 1; end end
+	return n;
+end
 
 local function Yield(plot, yieldType)
 	local y = GameInfo.Yields[yieldType];
@@ -461,7 +498,12 @@ local function Multiply(playerID, pPlayer, pUnit)
 	local food = pUnit:GetProperty("PL_Food") or 0;
 	local need = MultiplyNeed(pPlayer);
 	if food < need then return; end
-	if CountNomads(pPlayer) >= MAX_NOMADS then
+	if CountNomads(pPlayer) >= NomadHousing(pPlayer) then
+		if pPlayer:GetProperty("PL_HousingFull") ~= NomadHousing(pPlayer) then
+			pPlayer:SetProperty("PL_HousingFull", NomadHousing(pPlayer));
+			Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_HOUSING_FULL_TITLE"),
+				Locale.Lookup("LOC_PRIMEVAL_HOUSING_FULL_BODY", NomadHousing(pPlayer)), pUnit:GetX(), pUnit:GetY());
+		end
 		pUnit:SetProperty("PL_Food", need);   -- full store, no room to grow
 		return;
 	end
@@ -558,22 +600,28 @@ local function Forage(playerID, pPlayer, pUnit)
 	if Yield(here, "YIELD_FOOD") >= 2 then store = store + 1; end
 	local season = Season();
 	if (season == 1 or season == 2) and WILD_FOOD_FEATURES[FeatureOf(here)] and HasTech(pPlayer, "TECH_GATHERING") then store = store + 1; end
-	if NextToWater(here) and HasTech(pPlayer, "TECH_FISHING") then store = store + 1; end
+	if here:IsCoastalLand() and HasTech(pPlayer, "TECH_BEACHCOMBING") then store = store + 1; end
+	if NextToFreshWater(here) and HasTech(pPlayer, "TECH_FISHING") then store = store + 1; end
+	if InGovernment(pPlayer, "GOVERNMENT_BAND_SOCIETY") then store = store + 1; end
 
 	local plot = FindMeal(playerID, pPlayer, here);
 	if plot ~= nil then
 		local res = GameInfo.Resources[plot:GetResourceType()];
 		plot:SetProperty("PL_Forage_" .. playerID, ElapsedTurns());
 		local food = Yield(plot, "YIELD_FOOD");
+		local fai  = Yield(plot, "YIELD_FAITH");
 		local meal = food + RESOURCE_MEAL;
-		if ANIMALS[res.ResourceType] and HasTech(pPlayer, "TECH_DOMESTICATION") then meal = meal + 2; end
+		if ANIMALS[res.ResourceType] then
+			if HasTech(pPlayer, "TECH_DOMESTICATION") then meal = meal + 2; end
+			if HasTech(pPlayer, "TECH_FIRE") then TechBoost(pPlayer, "TECH_COOKING"); end   -- meat over the fire
+			if HasPolicy(pPlayer, "POLICY_PRIMEVAL_SPIRIT_ANIMALS") then fai = fai + 2; end
+		end
 		local meals = (pPlayer:GetProperty("PL_Meals") or 0) + 1;
 		pPlayer:SetProperty("PL_Meals", meals);
 		if meals >= 5 then TechBoost(pPlayer, "TECH_DOMESTICATION"); end   -- wolves follow the scraps
 		local sci  = food + Yield(plot, "YIELD_PRODUCTION") + Yield(plot, "YIELD_SCIENCE");
 		local cul  = Yield(plot, "YIELD_CULTURE") + (res.ResourceClassType == "RESOURCECLASS_LUXURY" and LUXURY_CULTURE or 0);
 		local gold = Yield(plot, "YIELD_GOLD");
-		local fai  = Yield(plot, "YIELD_FAITH");
 		AddScience(pPlayer, sci);
 		AddCulture(pPlayer, cul);
 		if gold > 0 then Try("Gold", function() pPlayer:GetTreasury():ChangeGoldBalance(gold); end); end
@@ -632,6 +680,15 @@ local function SeasonTick()
 	end
 end
 
+local function SetAbilityOn(pUnit, ability, on)
+	pcall(function()
+		local ab = pUnit:GetAbility();
+		local n = ab:GetAbilityCount(ability);
+		if on and n == 0 then ab:ChangeAbilityCount(ability, 1);
+		elseif (not on) and n > 0 then ab:ChangeAbilityCount(ability, -n); end
+	end);
+end
+
 local function SetRoaming(pUnit, on)
 	pcall(function()
 		local ab = pUnit:GetAbility();
@@ -675,6 +732,10 @@ local function OnPlayerTurnStarted(playerID)
 			CheckUnit(playerID, pPlayer, pUnit, season);
 			if pUnit:GetType() == BAND_INDEX then
 				SetRoaming(pUnit, season == 0 or season == 1);
+				SetAbilityOn(pUnit, "ABILITY_PRIMEVAL_SONGLINES", HasPolicy(pPlayer, "POLICY_PRIMEVAL_SONGLINES"));
+				if HasPolicy(pPlayer, "POLICY_PRIMEVAL_RITES_OF_PASSAGE") and pUnit:GetDamage() > 0 then
+					pUnit:SetDamage(math.max(0, pUnit:GetDamage() - 10));
+				end
 				if noCity then CampfireLore(pPlayer, pUnit); end
 				if Forage(playerID, pPlayer, pUnit) then table.insert(starved, pUnit); end
 			end

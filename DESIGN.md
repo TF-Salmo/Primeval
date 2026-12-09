@@ -33,20 +33,22 @@ Every Primeval tech and civic gets a eureka or inspiration that fires from what 
 | Way of the Earth | Units have stood on 4 different terrain types |
 | Way of the Heavens | Next to a mountain or a natural wonder |
 | Way of Fire | Next to a volcano, a burning or burnt forest/jungle |
-| Hunting | Kill a barbarian unit |
+| Hunting | Find hidden game (or kill a barbarian) |
 | Stone Tools | End a turn on Hills |
 | Shelter | End a turn in Forest or Jungle during Winter |
 | Zodiac | Live through a full year of seasons (12 turns) |
 | Fire | Next to a volcano or burning forest *with* Way of Fire |
-| Cooking | Kill a barbarian unit *with* Fire |
+| Cooking | Eat a meal from an animal resource *with* Fire |
 | Agriculture | End a turn on Floodplains or Grassland by a river |
 | Metallurgy | Next to a Copper or Iron deposit (even a hidden one) |
 | Cave Painting (civic) | End a turn on Hills next to a Mountain (a cave) |
 | Ceremonial Burial (civic) | Lose a unit (the first burial) |
 | Division of Labour (civic) | Have 5 or more units |
 | Gathering | End a turn in Forest, Jungle or Marsh in Summer or Autumn |
-| Fishing | End a turn on a river or next to water in Spring |
-| Ground Stone | End a turn on Hills beside a river |
+| Fishing | End a turn on a river or next to a lake in Spring |
+| Axes and Querns | End a turn on Hills beside a river |
+| Beachcombing | End a turn on the coast |
+| Dugout Canoes | End a turn on a river beside a Forest |
 | Domestication | Nomads eat 5 meals (wolves follow the scraps) |
 | Hide Working | End a turn on Tundra or Snow in Winter |
 | Kinship (civic) | Have 2 Nomads groups |
@@ -106,13 +108,38 @@ Agriculture needs Shelter: you farm where you live.
 | Spirit | Animism | double spirit faith |
 | Legacy hooks | | Council of Elders → Code of Hammurabi; Division of Labour+Hammurabi → Craftsmanship; Burial → Foreign Trade; Animism → Mysticism |
 
+**Resources** (`Sql/EarlyAdvances.sql`, at most about five per advance): the three Ways show the
+first basics (Earth: Berries, Strawberries, Pine, Oak; Heavens: Sakura, Opal, Lapis; Fire: Peat,
+Tobacco, Incense). Civics reveal some too: Cave Painting Toys, Ceremonial Burial Amber, Animism the
+healing and ritual plants, Foreign Trade the spices, Craftsmanship the fibres and dyes.
+
+**New in this pass:** Beachcombing (shore food, before Fishing), Dugout Canoes (land units starting
+on a river: +1 Movement, free river crossing), Ground Stone renamed **Axes and Querns**.
+
 **Nomad food bonuses:** Gathering +1 Food in Forest/Jungle/Marsh in Summer and Autumn;
-Fishing +1 Food next to water; Domestication +2 Food from animal resources.
+Beachcombing +1 Food on the coast; Fishing +1 Food on a river or by a lake;
+Domestication +2 Food from animal resources; Band Society +1 Food.
 Eaten resources leave the tile and regrow on a random empty tile of the same terrain.
 
-Ideas taken from the Prehistoric Era mod (re-made here with Primeval's own rows, no copied assets):
-Gathering, Fishing, Ground Stone, Domestication (Scout), Hide Working, Oral Tradition, the Quarry at
-ground stone, Fishing Boats before Sailing. `Sql/EarlyAdvances.sql` (loads last) holds the unlocks.
+**Nomad housing** (how many Nomads groups you can keep): 2 (caves and rock shelters), +1 for each
+shelter your people learn: Windbreak (Way of the Earth), Hearth Hut like Terra Amata (Fire),
+Mammoth-bone House like Mezhyrich (Hunting), Hide Tent (Hide Working). Max 6.
+
+**Government:** Band Society (Kinship): 1 Wildcard slot; Nomads +1 Food. Then Kraterocracy
+(Code of Hammurabi), then Chiefdom (Foreign Trade).
+
+**Policy cards**
+| Card | Civic | Slot | Effect |
+|---|---|---|---|
+| Songlines | Oral Tradition | Economic | Nomads +1 Movement, +1 Science from Campfire Lore; +1 Science in the capital |
+| Rites of Passage | Council of Elders | Military | +50% combat XP; Nomads heal 10 a turn |
+| Spirit Animals | Animism | Economic | +2 Faith per animal meal; +1 Faith in the capital |
+
+## 8. World pacing (`LUA/PrimevalWorld.lua`)
+- **Goody huts** are lifted off the map at the start and put back once the first people know
+  **Shelter** (turn 30 at the latest).
+- **Barbarian camps** are removed until a city has stood 10 turns (turn 50 at the latest).
+- **Barbarian ships** are removed until anyone knows **Sailing**.
 
 ---
 

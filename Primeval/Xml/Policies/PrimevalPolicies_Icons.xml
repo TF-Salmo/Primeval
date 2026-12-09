@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<IconDefinitions>
+		<Row Name="ICON_POLICY_PRIMEVAL_SONGLINES" Atlas="ICON_ATLAS_POLICIES" Index="0"/>
+		<Row Name="ICON_POLICY_PRIMEVAL_RITES_OF_PASSAGE" Atlas="ICON_ATLAS_POLICIES" Index="1"/>
+		<Row Name="ICON_POLICY_PRIMEVAL_SPIRIT_ANIMALS" Atlas="ICON_ATLAS_POLICIES" Index="0"/>
+	</IconDefinitions>
+</GameData>

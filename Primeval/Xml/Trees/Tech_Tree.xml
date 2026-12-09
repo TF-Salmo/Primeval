@@ -13,9 +13,12 @@
 	where the old game starts. See ../../DESIGN.md section 2.
 
 	Column 1 (10)  The Ways          Heavens | Earth | Fire
-	Column 2 (14)  Lower Palaeolithic  Zodiac, Stone Tools, Gathering, Fire
+	Column 2 (14)  Lower Palaeolithic  Zodiac, Stone Tools, Gathering, Beachcombing, Fire
 	Column 3 (17)  Upper Palaeolithic  Shelter, Hunting, Fishing, Cooking
-	Column 4 (20)  Mesolithic/Neolithic Ground Stone, Domestication, Agriculture, Hide Working
+	Column 4 also holds Dugout Canoes (river travel).
+	Nomad housing (how many Nomads groups you can have): 2, +1 each for
+	Windbreak (Way of the Earth), Hearth Hut (Fire), Mammoth-bone House (Hunting), Hide Tent (Hide Working).
+	Column 4 (20)  Mesolithic/Neolithic Axes and Querns, Domestication, Agriculture, Hide Working
 	then legacy: Sailing, Astrology, Mining, Animal Husbandry, Pottery, Irrigation
 -->
 
@@ -30,6 +33,7 @@
 		<Row Type="TECH_ZODIAC" Kind="KIND_TECH" />
 		<Row Type="TECH_STONE_TOOLS" Kind="KIND_TECH" />
 		<Row Type="TECH_GATHERING" Kind="KIND_TECH" />
+		<Row Type="TECH_BEACHCOMBING" Kind="KIND_TECH" />
 		<Row Type="TECH_FIRE" Kind="KIND_TECH" />
 
 		<!-- Upper Palaeolithic -->
@@ -43,6 +47,7 @@
 		<Row Type="TECH_DOMESTICATION" Kind="KIND_TECH" />
 		<Row Type="TECH_AGRICULTURE" Kind="KIND_TECH" />
 		<Row Type="TECH_HIDEWORKING" Kind="KIND_TECH" />
+		<Row Type="TECH_CANOES" Kind="KIND_TECH" />
 
 		<!-- Copper Age (Ancient Era) -->
 		<Row Type="TECH_METALERGY" Kind="KIND_TECH" />
@@ -51,67 +56,75 @@
 	<Technologies>
 		<!-- ============ THE WAYS ============ -->
 		<Row TechnologyType="TECH_WAYOFTHEHEAVENS" Name="The Way of the Heavens" Cost="10" Repeatable="0" EmbarkAll="0"
-			Description="The earth shrinks to insignificance in comparison to the heavens. [NEWLINE][NEWLINE]Leads to: The Zodiac, Shelter."
+			Description="The earth shrinks to insignificance in comparison to the heavens. [NEWLINE][NEWLINE]Reveals Sakura, Opal and Lapis Lazuli. Leads to: The Zodiac, Shelter."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-3" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_WAYOFTHEEARTH" Name="The Way of the Earth" Cost="10" Repeatable="0" EmbarkAll="0"
-			Description="The earth is a flower. [NEWLINE][NEWLINE]Leads to: Stone Tools, Gathering."
+			Description="The earth is a flower. [NEWLINE][NEWLINE]Reveals Berries, Strawberries, Pine and Oak. Housing: the Windbreak (+1 Nomads group). Leads to: Stone Tools, Gathering, Beachcombing."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_WAYOFTHEFIRE" Name="The Way of Fire" Cost="10" Repeatable="0" EmbarkAll="0"
-			Description="The most powerful weapon on earth is the human soul on fire. [NEWLINE][NEWLINE]Leads to: Fire."
+			Description="The most powerful weapon on earth is the human soul on fire. [NEWLINE][NEWLINE]Reveals Peat, Tobacco and Incense. Leads to: Fire."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
 		<!-- ============ LOWER PALAEOLITHIC ============ -->
 		<Row TechnologyType="TECH_ZODIAC" Name="The Zodiac" Cost="14" Repeatable="0" EmbarkAll="0"
-			Description="The same stars return with the same seasons. [NEWLINE][NEWLINE]Reveals Sakura. Natural wonders give double [ICON_Faith] Faith when first visited."
+			Description="The same stars return with the same seasons. [NEWLINE][NEWLINE]Reveals Tortoise. Natural wonders give double [ICON_Faith] Faith when first visited."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-2" AdvisorType="ADVISOR_RELIGIOUS" />
 
 		<Row TechnologyType="TECH_STONE_TOOLS" Name="Stone Tools" Cost="14" Repeatable="0" EmbarkAll="0"
-			Description="A sharp flake struck from a cobble. [NEWLINE][NEWLINE]Allows the Slinger. Reveals Stone, Toys and useful woods (Pine, Oak, Bamboo, Ebony, Sandalwood)."
+			Description="A sharp flake struck from a cobble. [NEWLINE][NEWLINE]Allows the Slinger. Reveals Stone, Bamboo, Ebony and Sandalwood."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-1" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_GATHERING" Name="Gathering" Cost="14" Repeatable="0" EmbarkAll="0"
-			Description="Knowing which fruits, nuts and roots are safe, and when they ripen. [NEWLINE][NEWLINE]Reveals Bananas, Citrus, Berries, Strawberries, Dates, Honey and Truffles. Nomads in Forest, Jungle or Marsh gather +1 Food in Summer and Autumn."
+			Description="Knowing which fruits and nuts are safe, and when they ripen. [NEWLINE][NEWLINE]Reveals Bananas, Citrus, Dates, Plums and Mangosteen. Nomads in Forest, Jungle or Marsh gather +1 Food in Summer and Autumn."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="1" AdvisorType="ADVISOR_GENERIC" />
 
+		<Row TechnologyType="TECH_BEACHCOMBING" Name="Beachcombing" Cost="14" Repeatable="0" EmbarkAll="0"
+			Description="At low tide the shore is a larder: shellfish, crabs and seaweed. Great shell middens mark the first coastal people. [NEWLINE][NEWLINE]Reveals Mussels, Seashells, Crabs, Algae and Turtles. Nomads on the coast gather +1 Food."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
+
 		<Row TechnologyType="TECH_FIRE" Name="Fire" Cost="14" Repeatable="0" EmbarkAll="0"
-			Description="The fire is the main comfort of the camp, whether in summer or winter. [NEWLINE][NEWLINE]Reveals Peat. Halves winter cold damage."
+			Description="The fire is the main comfort of the camp, whether in summer or winter. [NEWLINE][NEWLINE]Smoke drives bees from the hive: reveals Honey and Beeswax. Halves winter cold damage. Housing: the Hearth Hut, like those at Terra Amata (+1 Nomads group)."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
 		<!-- ============ UPPER PALAEOLITHIC ============ -->
 		<Row TechnologyType="TECH_SHELTER" Name="Shelter" Cost="17" Repeatable="0" EmbarkAll="0"
-			Description="Bands return each year to rich places and build lasting huts. [NEWLINE][NEWLINE]Your Nomads become Settlers and can found cities. Allows the Settler and the Palisade. Units resting in Forest or Jungle heal in Winter."
+			Description="Bands return each year to rich places and build lasting huts. [NEWLINE][NEWLINE]Your Nomads become Settlers and can found cities. Allows the Settler and the Palisade. Units resting in Forest or Jungle heal in Winter. Goody huts appear across the world once the first people know Shelter."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-3" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_HUNTING" Name="Hunting" Cost="17" Repeatable="0" EmbarkAll="0"
-			Description="Spears and teamwork bring down big game. [NEWLINE][NEWLINE]Allows the Warrior and the Camp improvement. Reveals Deer, Wolf, Lion, Tiger and Toxins."
+			Description="Spears and teamwork bring down big game. [NEWLINE][NEWLINE]Allows the Warrior and the Camp improvement. Reveals Deer, Wolf, Lion, Tiger and Capybara. Housing: the Mammoth-bone House, like those at Mezhyrich (+1 Nomads group)."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_FISHING" Name="Fishing" Cost="17" Repeatable="0" EmbarkAll="0"
-			Description="Bone hooks, nets and fish traps at the water's edge. [NEWLINE][NEWLINE]Allows Fishing Boats. Reveals Fish, Crabs, Salmon, Cod, Mackerel, Mussels, Seashells and Algae. Nomads next to a river, lake or coast gather +1 Food."
+			Description="Bone hooks, nets and fish weirs on rivers and shores. [NEWLINE][NEWLINE]Allows Fishing Boats. Reveals Fish, Salmon, Cod and Mackerel. Nomads on a river or next to a lake gather +1 Food."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_COOKING" Name="Cooking" Cost="17" Repeatable="0" EmbarkAll="0"
-			Description="The skill of preparing food by combining, mixing, and heating ingredients. [NEWLINE][NEWLINE]Reveals Mushrooms, Maple, Saffron, Aloe, Medicinal Herbs, Poppies, Cocoa and Coffee."
+			Description="The skill of preparing food by combining, mixing, and heating ingredients. [NEWLINE][NEWLINE]Reveals Salt, Mushrooms, Maple and Saffron."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
 		<!-- ============ MESOLITHIC / NEOLITHIC ============ -->
-		<Row TechnologyType="TECH_GROUND_STONE" Name="Ground Stone" Cost="20" Repeatable="0" EmbarkAll="0"
-			Description="Polished stone axes fell trees and grind grain. [NEWLINE][NEWLINE]Allows the Quarry and clearing Forest. Reveals Jade and Quartz."
+		<Row TechnologyType="TECH_GROUND_STONE" Name="Axes and Querns" Cost="20" Repeatable="0" EmbarkAll="0"
+			Description="Stone ground smooth on sandstone: the polished axe fells trees, the quern grinds seed to flour. [NEWLINE][NEWLINE]Allows the Quarry and clearing Forest. Reveals Jade and Quartz."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-1" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_DOMESTICATION" Name="Domestication" Cost="20" Repeatable="0" EmbarkAll="0"
-			Description="Wolves that follow the camp become dogs, and wild sheep are penned. [NEWLINE][NEWLINE]Allows the Scout. Reveals Sheep. Nomads get +2 Food from animal resources."
+			Description="Wolves that follow the camp become dogs; pigs and sheep are penned. [NEWLINE][NEWLINE]Allows the Scout. Reveals Sheep, Wool, Ham and Truffles. Nomads get +2 Food from animal resources."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_AGRICULTURE" Name="Agriculture" Cost="20" Repeatable="0" EmbarkAll="0"
-			Description="Seeds of wild grasses are saved and sown. [NEWLINE][NEWLINE]Allows the Builder. Reveals Rice, Cotton, Barley, Potato, Sorghum, Tomato and Maize. With Division of Labour: the Neolithic Revolution."
+			Description="Seeds of wild grasses are saved and sown. [NEWLINE][NEWLINE]Allows the Builder. Reveals Wheat, Barley, Rice, Maize and Quinoa. With Division of Labour: the Neolithic Revolution."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="1" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_HIDEWORKING" Name="Hide Working" Cost="20" Repeatable="0" EmbarkAll="0"
-			Description="Scraped and sewn hides make warm clothes, tents and bags. [NEWLINE][NEWLINE]Reveals Furs and Ivory. Units no longer take winter cold damage."
+			Description="Scraped and sewn hides make warm clothes, tents and bags. [NEWLINE][NEWLINE]Reveals Furs, Ivory and Leather. Units no longer take winter cold damage. Housing: the Hide Tent (+1 Nomads group)."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
+
+		<Row TechnologyType="TECH_CANOES" Name="Dugout Canoes" Cost="20" Repeatable="0" EmbarkAll="0"
+			Description="A log hollowed with fire and adze carries a family down the river. [NEWLINE][NEWLINE]Land units that start their turn on a river get +1 [ICON_Movement] Movement and ignore the cost of crossing rivers. Reveals Pearls, Sea Urchins, Walrus and Penguins."
+			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
 		<!-- ============ COPPER AGE (Ancient Era) ============ -->
 		<Row TechnologyType="TECH_METALERGY" Name="Metalergy" Cost="19" Repeatable="0" EmbarkAll="0"
@@ -143,7 +156,9 @@
 		<Row Technology="TECH_GROUND_STONE" PrereqTech="TECH_STONE_TOOLS" />
 		<Row Technology="TECH_DOMESTICATION" PrereqTech="TECH_HUNTING" />
 		<Row Technology="TECH_HIDEWORKING" PrereqTech="TECH_HUNTING" />
-		<Row Technology="TECH_FISHING" PrereqTech="TECH_GATHERING" />
+		<Row Technology="TECH_BEACHCOMBING" PrereqTech="TECH_WAYOFTHEEARTH" />
+		<Row Technology="TECH_FISHING" PrereqTech="TECH_BEACHCOMBING" />
+		<Row Technology="TECH_CANOES" PrereqTech="TECH_FISHING" />
 		<Row Technology="TECH_AGRICULTURE" PrereqTech="TECH_GATHERING" />
 		<Row Technology="TECH_AGRICULTURE" PrereqTech="TECH_SHELTER" />
 
@@ -156,7 +171,7 @@
 		<!-- Hooks into the legacy Ancient Era -->
 		<Row Technology="TECH_ASTROLOGY" PrereqTech="TECH_ZODIAC" />
 		<Row Technology="TECH_SAILING" PrereqTech="TECH_SHELTER" />
-		<Row Technology="TECH_SAILING" PrereqTech="TECH_FISHING" />
+		<Row Technology="TECH_SAILING" PrereqTech="TECH_CANOES" />
 		<Row Technology="TECH_MINING" PrereqTech="TECH_GROUND_STONE" />
 		<Row Technology="TECH_MINING" PrereqTech="TECH_FIRE" />
 		<Row Technology="TECH_ANIMAL_HUSBANDRY" PrereqTech="TECH_DOMESTICATION" />

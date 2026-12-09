@@ -7,8 +7,8 @@
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_WAYOFTHEHEAVENS" Language="en_US"><Text>High places draw the eye to the sky. Have a unit next to a mountain or a natural wonder.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_WAYOFTHEFIRE" Language="en_US"><Text>Have a unit next to a volcano or a burning or burnt forest.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_WAYOFTHEFIRE" Language="en_US"><Text>Wildfire is terrible, and it is power. Have a unit next to a volcano or a burning or burnt forest.</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_HUNTING" Language="en_US"><Text>Kill a barbarian unit.</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_HUNTING" Language="en_US"><Text>The first great hunt teaches cunning and teamwork. Kill a barbarian unit.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_HUNTING" Language="en_US"><Text>Find hidden game, or kill a barbarian unit.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_HUNTING" Language="en_US"><Text>Tracks lead to big game. Stand on or next to a hidden animal resource, or kill a barbarian unit.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_STONE_TOOLS" Language="en_US"><Text>End a unit's turn on Hills.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_STONE_TOOLS" Language="en_US"><Text>Flint and chert lie in the hills. End a unit's turn on Hills.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_SHELTER" Language="en_US"><Text>End a unit's turn in Forest or Jungle in Winter.</Text></Row>
@@ -17,8 +17,8 @@
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_ZODIAC" Language="en_US"><Text>The same stars return each year. Live through a full year of seasons.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_FIRE" Language="en_US"><Text>Know the Way of Fire, then have a unit next to a volcano or burning forest.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_FIRE" Language="en_US"><Text>Your people carry the flame home. Know the Way of Fire, then have a unit next to a volcano or burning forest.</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_COOKING" Language="en_US"><Text>Know Fire, then kill a barbarian unit.</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_COOKING" Language="en_US"><Text>Meat over the fire feeds more mouths. Know Fire, then kill a barbarian unit.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_COOKING" Language="en_US"><Text>Know Fire, then eat a meal from an animal resource.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_COOKING" Language="en_US"><Text>Meat over the fire feeds more mouths. Know Fire, then have your Nomads eat a meal from an animal resource.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_AGRICULTURE" Language="en_US"><Text>End a unit's turn on Floodplains or riverside Grassland.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_AGRICULTURE" Language="en_US"><Text>Wild grain grows thick by the water. End a unit's turn on Floodplains or riverside Grassland.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_METALERGY" Language="en_US"><Text>Have a unit on or next to Copper or Iron, even before you can see it.</Text></Row>
@@ -31,8 +31,8 @@
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_DIVISION_OF_LABOUR" Language="en_US"><Text>More hands mean some can hunt while others make. Have 5 or more units.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_GATHERING" Language="en_US"><Text>End a unit's turn in Forest, Jungle or Marsh in Summer or Autumn.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_GATHERING" Language="en_US"><Text>Berries hang heavy in the warm months. End a unit's turn in Forest, Jungle or Marsh in Summer or Autumn.</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_FISHING" Language="en_US"><Text>End a unit's turn on a river or next to water in Spring.</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_FISHING" Language="en_US"><Text>Fish crowd the shallows in Spring. End a unit's turn on a river or next to water in Spring.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_FISHING" Language="en_US"><Text>End a unit's turn on a river or next to a lake in Spring.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_FISHING" Language="en_US"><Text>Fish crowd up the rivers in Spring. End a unit's turn on a river or next to a lake in Spring.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_GROUND_STONE" Language="en_US"><Text>End a unit's turn on Hills beside a river.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_GROUND_STONE" Language="en_US"><Text>Smooth river pebbles polish a stone edge. End a unit's turn on Hills beside a river.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_DOMESTICATION" Language="en_US"><Text>Eat 5 meals with your Nomads.</Text></Row>
@@ -47,6 +47,20 @@
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_COUNCIL_OF_ELDERS" Language="en_US"><Text>So many mouths need wise heads to lead them. Have 3 Nomads groups.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_CIVIC_ANIMISM" Language="en_US"><Text>Visit a natural wonder.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_CIVIC_ANIMISM" Language="en_US"><Text>Some places are full of spirit. Visit a natural wonder.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_BEACHCOMBING" Language="en_US"><Text>End a unit's turn on the coast.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_BEACHCOMBING" Language="en_US"><Text>The tide goes out and leaves a feast. End a unit's turn on the coast.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_TECH_CANOES" Language="en_US"><Text>End a unit's turn on a river beside a Forest.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_BOOST_LONG_TECH_CANOES" Language="en_US"><Text>A great fallen trunk floats by. End a unit's turn on a river beside a Forest.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HOUSING_WINDBREAK" Language="en_US"><Text>Windbreak</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HOUSING_HEARTH_HUT" Language="en_US"><Text>Hearth Hut</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HOUSING_MAMMOTH_HOUSE" Language="en_US"><Text>Mammoth-bone House</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HOUSING_HIDE_TENT" Language="en_US"><Text>Hide Tent</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HOUSING_FULL_TITLE" Language="en_US"><Text>No room for more</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HOUSING_FULL_BODY" Language="en_US"><Text>Your people can house only {1_Num} Nomads groups. Learn new shelters (Way of the Earth, Fire, Hunting, Hide Working) to grow.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HUTS_TITLE" Language="en_US"><Text>Old camps found</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HUTS_BODY" Language="en_US"><Text>Your people now know what to look for: abandoned camps and caches (goody huts) can be found across the land.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_RAIDERS_TITLE" Language="en_US"><Text>Raiders</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_RAIDERS_BODY" Language="en_US"><Text>Settled villages draw raiders. Barbarian camps can now appear.</Text></Row>
 		<Row Tag="LOC_ABILITY_PRIMEVAL_SUMMER_ROAMING_NAME" Language="en_US"><Text>Summer Roaming</Text></Row>
 		<Row Tag="LOC_ABILITY_PRIMEVAL_SUMMER_ROAMING_DESCRIPTION" Language="en_US"><Text>+1 [ICON_Movement] Movement in Spring and Summer.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_SACRED_TITLE" Language="en_US"><Text>A sacred place</Text></Row>

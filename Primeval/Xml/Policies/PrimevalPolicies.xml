@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prehistoric policy cards (Oral Tradition, Council of Elders, Animism).
+     Each card has a city bonus (modifier) and a Nomads bonus (LUA/PrimevalLife.lua). -->
+<GameData>
+	<Types>
+		<Row Type="POLICY_PRIMEVAL_SONGLINES" Kind="KIND_POLICY" />
+		<Row Type="POLICY_PRIMEVAL_RITES_OF_PASSAGE" Kind="KIND_POLICY" />
+		<Row Type="POLICY_PRIMEVAL_SPIRIT_ANIMALS" Kind="KIND_POLICY" />
+	</Types>
+
+	<Policies>
+		<Row PolicyType="POLICY_PRIMEVAL_SONGLINES" Name="LOC_POLICY_PRIMEVAL_SONGLINES_NAME"
+			 Description="LOC_POLICY_PRIMEVAL_SONGLINES_DESCRIPTION" PrereqCivic="CIVIC_ORAL_TRADITION" GovernmentSlotType="SLOT_ECONOMIC" />
+		<Row PolicyType="POLICY_PRIMEVAL_RITES_OF_PASSAGE" Name="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_NAME"
+			 Description="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_DESCRIPTION" PrereqCivic="CIVIC_COUNCIL_OF_ELDERS" GovernmentSlotType="SLOT_MILITARY" />
+		<Row PolicyType="POLICY_PRIMEVAL_SPIRIT_ANIMALS" Name="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_NAME"
+			 Description="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_DESCRIPTION" PrereqCivic="CIVIC_ANIMISM" GovernmentSlotType="SLOT_ECONOMIC" />
+	</Policies>
+
+	<!-- Replaced by the Classical cards of the same kind -->
+	<ObsoletePolicies>
+		<Row PolicyType="POLICY_PRIMEVAL_SONGLINES" ObsoletePolicy="POLICY_INSPIRATION" />
+		<Row PolicyType="POLICY_PRIMEVAL_SPIRIT_ANIMALS" ObsoletePolicy="POLICY_REVELATION" />
+	</ObsoletePolicies>
+
+	<PolicyModifiers>
+		<Row PolicyType="POLICY_PRIMEVAL_SONGLINES" ModifierId="PRIMEVAL_SONGLINES_SCIENCE" />
+		<Row PolicyType="POLICY_PRIMEVAL_RITES_OF_PASSAGE" ModifierId="PRIMEVAL_RITES_EXPERIENCE" />
+		<Row PolicyType="POLICY_PRIMEVAL_SPIRIT_ANIMALS" ModifierId="PRIMEVAL_SPIRIT_ANIMALS_FAITH" />
+	</PolicyModifiers>
+
+	<Modifiers>
+		<Row ModifierId="PRIMEVAL_SONGLINES_SCIENCE" ModifierType="MODIFIER_PLAYER_CAPITAL_CITY_ADJUST_CITY_YIELD_CHANGE" />
+		<Row ModifierId="PRIMEVAL_RITES_EXPERIENCE" ModifierType="MODIFIER_PLAYER_UNITS_ADJUST_UNIT_EXPERIENCE_MODIFIER" />
+		<Row ModifierId="PRIMEVAL_SPIRIT_ANIMALS_FAITH" ModifierType="MODIFIER_PLAYER_CAPITAL_CITY_ADJUST_CITY_YIELD_CHANGE" />
+	</Modifiers>
+
+	<ModifierArguments>
+		<Row ModifierId="PRIMEVAL_SONGLINES_SCIENCE" Name="YieldType" Value="YIELD_SCIENCE" />
+		<Row ModifierId="PRIMEVAL_SONGLINES_SCIENCE" Name="Amount" Value="1" />
+		<Row ModifierId="PRIMEVAL_RITES_EXPERIENCE" Name="Amount" Value="50" />
+		<Row ModifierId="PRIMEVAL_SPIRIT_ANIMALS_FAITH" Name="YieldType" Value="YIELD_FAITH" />
+		<Row ModifierId="PRIMEVAL_SPIRIT_ANIMALS_FAITH" Name="Amount" Value="1" />
+	</ModifierArguments>
+</GameData>

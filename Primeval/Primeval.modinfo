@@ -101,8 +101,13 @@
       <Properties><LoadOrder>900001</LoadOrder></Properties>
       <File>Sql/EarlyAdvances.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="Primeval_20_Policies">
+      <Properties><LoadOrder>520</LoadOrder></Properties>
+      <File>Xml/Policies/PrimevalPolicies.xml</File>
+    </UpdateDatabase>
     <UpdateText id="TextAction">
       <Properties><LoadOrder>500</LoadOrder></Properties>
+      <File>Xml/Policies/PrimevalPolicies_Text.xml</File>
       <File>Xml/Policies/Burial_Rights_Text.xml</File>
       <File>Xml/Buildings/PalisadeWalls_Text.xml</File>
       <File>Xml/Governments/Governments_Text.xml</File>
@@ -117,12 +122,14 @@
       <File>LUA/PrimevalBands.lua</File>
       <File>LUA/PrimevalLife.lua</File>
       <File>LUA/CityFounded.lua</File>
+      <File>LUA/PrimevalWorld.lua</File>
     </AddGameplayScripts>
     <UpdateIcons id="PolicyIcons">
       <Properties><LoadOrder>500</LoadOrder></Properties>
       <File>Xml/Policies/The_Hunt_Icons.xml</File>
       <File>Xml/Policies/Burial_Rights_Icons.xml</File>
       <File>Xml/Policies/Stockades_Icons.xml</File>
+      <File>Xml/Policies/PrimevalPolicies_Icons.xml</File>
     </UpdateIcons>
     <UpdateIcons id="BandIcons">
       <Properties><LoadOrder>500</LoadOrder></Properties>
@@ -236,5 +243,9 @@
     <File>Art/ToT_BuildingAtlas_A_80.dds</File>
     <File>UI/PrimevalUI.xml</File>
     <File>UI/PrimevalUI.lua</File>
+    <File>Xml/Policies/PrimevalPolicies.xml</File>
+    <File>Xml/Policies/PrimevalPolicies_Text.xml</File>
+    <File>Xml/Policies/PrimevalPolicies_Icons.xml</File>
+    <File>LUA/PrimevalWorld.lua</File>
   </Files>
 </Mod>
