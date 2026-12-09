@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Invisible in-game context: sends the human's research/civic choice to
+<!-- In-game context: sends the human's research/civic choice to
      the gameplay scripts (LUA/PrimevalLife.lua, GameEvents.PrimevalTargets). -->
 <Context>
+	<!-- Meal counter under each of your Nomads groups (PrimevalUI.lua) -->
+	<Container ID="NomadLabels"/>
+	<Instance Name="NomadLabel">
+		<ZoomAnchor ID="Anchor" ZoomOffsetNear="0,0,0" ZoomOffsetFar="0,0,0">
+			<Box ID="Back" Anchor="C,C" Size="46,20" Offset="0,34" Color="0,0,0,170">
+				<Label ID="Text" Anchor="C,C" Style="FontNormal14" Color="255,255,255,255"/>
+			</Box>
+		</ZoomAnchor>
+	</Instance>
 </Context>

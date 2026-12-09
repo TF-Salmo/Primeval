@@ -722,6 +722,7 @@ local function Forage(playerID, pPlayer, pUnit)
 		local plot = FindMeal(playerID, pPlayer, here);
 		if plot ~= nil then
 			pUnit:SetProperty("PL_MealTurn", ElapsedTurns());
+			pUnit:SetProperty("PL_MealsEaten", (pUnit:GetProperty("PL_MealsEaten") or 0) + 1);
 			store = EatMeal(playerID, pPlayer, plot, store);
 		end
 	end
@@ -922,6 +923,7 @@ local function OnUnitMoveComplete(playerID, unitID, x, y)
 	if plot == nil or not CanEat(playerID, pPlayer, plot) then return; end
 	pUnit:SetProperty("PL_MealTurn", due);
 	Log("p" .. playerID .. " nomads ate on arrival");
+	pUnit:SetProperty("PL_MealsEaten", (pUnit:GetProperty("PL_MealsEaten") or 0) + 1);
 	local store = EatMeal(playerID, pPlayer, plot, pUnit:GetProperty("PL_Food") or 0);
 	pUnit = pPlayer:GetUnits():FindID(unitID);   -- the meal may have finished Shelter
 	if pUnit ~= nil and pUnit:GetType() == BAND_INDEX then
