@@ -126,7 +126,7 @@ shelter your people learn: Windbreak (Way of the Earth), Hearth Hut like Terra A
 Mammoth-bone House like Mezhyrich (Hunting), Hide Tent (Hide Working). Max 6.
 
 **Governments** (the government screen puts them in columns by slot count, one per step):
-Geniocracy (start, 0 slots) -> Gerontocracy, rule by the elders (Kinship, 1 Wildcard; Nomads +1 Food)
+Geniocracy (start, 0 slots) -> Gerontocracy, rule by the elders (Council of Elders, 1 Wildcard; Nomads +1 Food)
 -> Kraterocracy, rule by the strong (Code of Hammurabi, Military + Wildcard)
 -> Chiefdom (Foreign Trade, Military + Economic + Wildcard) -> Classical governments (4 slots).
 
@@ -137,7 +137,9 @@ Writing: have 2 cities. Astrology: Zodiac + a natural wonder. Foreign Trade: mee
 **Pacing into the Ancient era:** Writing needs Pottery *and* Irrigation (cost 80);
 Foreign Trade needs Ceremonial Burial *and* Code of Hammurabi.
 
-**Meals:** Nomads eat a resource the moment they stop on it (one meal a turn).
+**Meals:** Nomads eat a resource the moment they stop on it (one meal a turn). Hidden food
+(resources whose tech is not known yet) can be eaten too: wild grain, fish and game fed people
+long before farming. 12 Food to multiply (9 with Council of Elders).
 A new Nomads group splits off the moment the store is full; all Nomads become Settlers the
 moment Shelter is learned. Civics finished by the script unlock their governments and
 policy cards at once (the engine skips that step for scripted civics).

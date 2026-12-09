@@ -442,7 +442,11 @@ local function UnlockForCivic(pPlayer, civicIndex)
 	if civic == nil then return; end
 	local c = pPlayer:GetCulture();
 	for g in GameInfo.Governments() do
-		if g.PrereqCivic == civic.CivicType then pcall(function() c:UnlockGovernment(g.Index); end); end
+		if g.PrereqCivic == civic.CivicType then
+			pcall(function() c:UnlockGovernment(g.Index); end);
+			local ok, v = pcall(function() return c:IsGovernmentUnlocked(g.Hash); end);
+			Log("p" .. pPlayer:GetID() .. " government " .. g.GovernmentType .. " unlocked: " .. tostring(ok and v));
+		end
 	end
 	for p in GameInfo.Policies() do
 		if p.PrereqCivic == civic.CivicType then pcall(function() c:UnlockPolicy(p.Index); end); end
@@ -510,7 +514,7 @@ end
 local FORAGE_COOLDOWN = 8;
 local RESOURCE_MEAL   = 4;
 local LUXURY_CULTURE  = 2;
-local MULTIPLY_FOOD   = 15;
+local MULTIPLY_FOOD   = 12;
 local HUNGER          = 1;
 local STARVE_TURNS    = 8;
 -- Nomad housing: how many Nomads groups a people can keep. Caves and rock
@@ -648,7 +652,8 @@ end
 local function CanEat(playerID, pPlayer, p)
 	local r = p:GetResourceType();
 	local res = (r ~= nil and r >= 0) and GameInfo.Resources[r] or nil;
-	if res == nil or not EDIBLE[res.ResourceType] or not ResourceVisible(pPlayer, res) then return false; end
+	-- hidden food counts too: people ate wild grain, fish and game long before they farmed them
+	if res == nil or not EDIBLE[res.ResourceType] then return false; end
 	if p:IsCity() or p:IsOwned() or p:GetImprovementType() >= 0 then return false; end   -- never eat a city's land
 	local last = p:GetProperty("PL_Forage_" .. playerID);
 	if last ~= nil and ElapsedTurns() - last < FORAGE_COOLDOWN then return false; end
@@ -814,7 +819,13 @@ local function OnPlayerTurnStarted(playerID)
 	local units = 0;
 	local starved = {};
 
-	for _, pUnit in pPlayer:GetUnits():Members() do
+	-- work from a snapshot of unit ids: Settlers may replace Nomads mid-loop
+	local ids = {};
+	for _, u in pPlayer:GetUnits():Members() do table.insert(ids, u:GetID()); end
+	if ExposedMembers then ExposedMembers.PrimevalInTurnLoop = true; end
+	for _, id in ipairs(ids) do
+		local pUnit = pPlayer:GetUnits():FindID(id);
+		if pUnit ~= nil and Map.GetPlot(pUnit:GetX(), pUnit:GetY()) ~= nil then
 		units = units + 1;
 		if IsLandUnit(pUnit) then
 			CheckUnit(playerID, pPlayer, pUnit, season);
@@ -828,7 +839,9 @@ local function OnPlayerTurnStarted(playerID)
 				if Forage(playerID, pPlayer, pUnit) then table.insert(starved, pUnit); end
 			end
 		end
+		end
 	end
+	if ExposedMembers then ExposedMembers.PrimevalInTurnLoop = false; end
 	-- never change the unit list while looping over it
 	for _, pUnit in ipairs(starved) do
 		local x, y = pUnit:GetX(), pUnit:GetY();
@@ -908,6 +921,7 @@ local function OnUnitMoveComplete(playerID, unitID, x, y)
 	local plot = Map.GetPlot(x, y);
 	if plot == nil or not CanEat(playerID, pPlayer, plot) then return; end
 	pUnit:SetProperty("PL_MealTurn", due);
+	Log("p" .. playerID .. " nomads ate on arrival");
 	local store = EatMeal(playerID, pPlayer, plot, pUnit:GetProperty("PL_Food") or 0);
 	pUnit = pPlayer:GetUnits():FindID(unitID);   -- the meal may have finished Shelter
 	if pUnit ~= nil and pUnit:GetType() == BAND_INDEX then

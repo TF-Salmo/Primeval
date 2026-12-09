@@ -131,6 +131,8 @@ end
 
 GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
 pcall(function() Events.ResearchCompleted.Add(function(playerID, techIndex)
+	-- inside PrimevalLife's unit loop: it settles them itself when the loop ends
+	if ExposedMembers and ExposedMembers.PrimevalInTurnLoop then return; end
 	if TECH ~= nil and techIndex == TECH.Index then pcall(function() SettleAll(playerID); end); end
 end); end);
 

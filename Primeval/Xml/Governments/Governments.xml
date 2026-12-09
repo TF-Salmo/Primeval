@@ -43,12 +43,12 @@
 		/>
 
 		<!-- Gerontocracy (type id GOVERNMENT_BAND_SOCIETY kept for saves): rule by the kin
-		     elders, from Kinship. 1 Wildcard slot; Nomads gather +1 Food (script).
+		     elders, from Council of Elders. 1 Wildcard slot; Nomads gather +1 Food (script).
 		     The government screen puts governments in columns by slot count, so the
 		     ladder is 0 Geniocracy, 1 Gerontocracy, 2 Kraterocracy, 3 Chiefdom, 4 Classical. -->
 		<Row GovernmentType="GOVERNMENT_BAND_SOCIETY"
 			 Name="LOC_GOVERNMENT_BAND_SOCIETY_NAME"
-			 PrereqCivic="CIVIC_KINSHIP"
+			 PrereqCivic="CIVIC_COUNCIL_OF_ELDERS"
 			 InherentBonusDesc="LOC_GOVT_INHERENT_BONUS_BAND_SOCIETY"
 			 AccumulatedBonusShortDesc="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_BAND_SOCIETY"
 			 AccumulatedBonusDesc="LOC_GOVT_ACCUMULATED_BONUS_BAND_SOCIETY"
