@@ -44,7 +44,7 @@ Every Primeval tech and civic gets a eureka or inspiration that fires from what 
 | Cave Painting (civic) | End a turn on Hills next to a Mountain (a cave) |
 | Ceremonial Burial (civic) | Lose a unit (the first burial) |
 | Division of Labour (civic) | Have 5 or more units |
-| Gathering | End a turn in Forest, Jungle or Marsh in Summer or Autumn |
+| Foraging | End a turn in Forest, Jungle or Marsh in Summer or Autumn |
 | Fishing | End a turn on a river or next to a lake in Spring |
 | Axes and Querns | End a turn on Hills beside a river |
 | Beachcombing | End a turn on the coast |
@@ -90,12 +90,12 @@ where the base game starts. Each column is one stage of human development.
 | Stage | Techs | Unlocks |
 |---|---|---|
 | The Ways | Heavens, Earth, Fire | roots |
-| Lower Palaeolithic | Zodiac, Stone Tools, Gathering, Fire | Slinger; Stone, woods; wild fruit, honey, truffles; Peat; fire halves cold |
+| Lower Palaeolithic | Zodiac, Stone Tools, Foraging, Fire | Slinger; Stone, woods; wild fruit, honey, truffles; Peat; fire halves cold |
 | Upper Palaeolithic | Shelter, Hunting, Fishing, Cooking | Settler, Palisade, cities; Warrior, Camp, big game; Fishing Boats, shore food; herbs, cocoa, coffee |
 | Mesolithic / Neolithic | Ground Stone, Domestication, Agriculture, Hide Working | Quarry, clear Forest, Jade, Quartz; Scout, Sheep; Builder, grains, Neolithic Revolution; Furs, Ivory, no cold damage |
 | Legacy hooks | | Shelter+Fishing → Sailing; Zodiac → Astrology; Ground Stone+Fire → Mining; Domestication → Animal Husbandry; Agriculture+Fire → Pottery; Agriculture → Irrigation; Cooking+Mining → Metalergy |
 
-Shelter needs Gathering: people settle where wild food is rich (the Natufian path).
+Shelter needs Foraging: people settle where wild food is rich (the Natufian path).
 Agriculture needs Shelter: you farm where you live.
 
 **Civics**
@@ -116,7 +116,7 @@ healing and ritual plants, Foreign Trade the spices, Craftsmanship the fibres an
 **New in this pass:** Beachcombing (shore food, before Fishing), Dugout Canoes (land units starting
 on a river: +1 Movement, free river crossing), Ground Stone renamed **Axes and Querns**.
 
-**Nomad food bonuses:** Gathering +1 Food in Forest/Jungle/Marsh in Summer and Autumn;
+**Nomad food bonuses:** Foraging +1 Food in Forest/Jungle/Marsh in Summer and Autumn;
 Beachcombing +1 Food on the coast; Fishing +1 Food on a river or by a lake;
 Domestication +2 Food from animal resources; Gerontocracy +1 Food.
 Eaten resources leave the tile and regrow on a random empty tile of the same terrain.
@@ -138,6 +138,9 @@ Writing: have 2 cities. Astrology: Zodiac + a natural wonder. Foreign Trade: mee
 Foreign Trade needs Ceremonial Burial *and* Code of Hammurabi.
 
 **Meals:** Nomads eat a resource the moment they stop on it (one meal a turn).
+A new Nomads group splits off the moment the store is full; all Nomads become Settlers the
+moment Shelter is learned. Civics finished by the script unlock their governments and
+policy cards at once (the engine skips that step for scripted civics).
 
 **Policy cards**
 | Card | Civic | Slot | Effect |

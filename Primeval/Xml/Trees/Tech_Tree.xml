@@ -13,7 +13,7 @@
 	where the old game starts. See ../../DESIGN.md section 2.
 
 	Column 1 (10)  The Ways          Heavens | Earth | Fire
-	Column 2 (14)  Lower Palaeolithic  Zodiac, Stone Tools, Gathering, Beachcombing, Fire
+	Column 2 (14)  Lower Palaeolithic  Zodiac, Stone Tools, Foraging, Beachcombing, Fire
 	Column 3 (17)  Upper Palaeolithic  Shelter, Hunting, Fishing, Cooking
 	Column 4 also holds Dugout Canoes (river travel).
 	Nomad housing (how many Nomads groups you can have): 2, +1 each for
@@ -60,7 +60,7 @@
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-3" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_WAYOFTHEEARTH" Name="The Way of the Earth" Cost="10" Repeatable="0" EmbarkAll="0"
-			Description="The earth is a flower. [NEWLINE][NEWLINE]Reveals Berries, Strawberries, Pine and Oak. Housing: the Windbreak (+1 Nomads group). Leads to: Stone Tools, Gathering, Beachcombing."
+			Description="The earth is a flower. [NEWLINE][NEWLINE]Reveals Berries, Strawberries, Pine and Oak. Housing: the Windbreak (+1 Nomads group). Leads to: Stone Tools, Foraging, Beachcombing."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_WAYOFTHEFIRE" Name="The Way of Fire" Cost="10" Repeatable="0" EmbarkAll="0"
@@ -76,7 +76,7 @@
 			Description="A sharp flake struck from a cobble. [NEWLINE][NEWLINE]Allows the Slinger. Reveals Stone, Bamboo, Ebony and Sandalwood."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="-1" AdvisorType="ADVISOR_GENERIC" />
 
-		<Row TechnologyType="TECH_GATHERING" Name="Gathering" Cost="14" Repeatable="0" EmbarkAll="0"
+		<Row TechnologyType="TECH_GATHERING" Name="Foraging" Cost="14" Repeatable="0" EmbarkAll="0"
 			Description="Knowing which fruits and nuts are safe, and when they ripen. [NEWLINE][NEWLINE]Reveals Bananas, Citrus, Dates, Plums and Mangosteen. Nomads in Forest, Jungle or Marsh gather +1 Food in Summer and Autumn."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="1" AdvisorType="ADVISOR_GENERIC" />
 

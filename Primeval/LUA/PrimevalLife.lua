@@ -255,7 +255,7 @@ local function CheckUnit(playerID, pPlayer, pUnit, season)
 	if season == 3 and (feature == "FEATURE_FOREST" or feature == "FEATURE_JUNGLE") then
 		TechBoost(pPlayer, "TECH_SHELTER");
 	end
-	-- Gathering: berries ripen in the woods in Summer and Autumn
+	-- Foraging: berries ripen in the woods in Summer and Autumn
 	if (season == 1 or season == 2) and WILD_FOOD_FEATURES[feature] then TechBoost(pPlayer, "TECH_GATHERING"); end
 	-- Beachcombing: the shore at low tide
 	if plot:IsCoastalLand() then TechBoost(pPlayer, "TECH_BEACHCOMBING"); end
@@ -434,6 +434,27 @@ local function AddScience(pPlayer, n)
 	end);
 end
 
+-- A civic finished by script does not unlock its governments and policy
+-- cards in the engine (they only appeared with the next normal civic), so
+-- unlock them here.
+local function UnlockForCivic(pPlayer, civicIndex)
+	local civic = GameInfo.Civics[civicIndex];
+	if civic == nil then return; end
+	local c = pPlayer:GetCulture();
+	for g in GameInfo.Governments() do
+		if g.PrereqCivic == civic.CivicType then pcall(function() c:UnlockGovernment(g.Index); end); end
+	end
+	for p in GameInfo.Policies() do
+		if p.PrereqCivic == civic.CivicType then pcall(function() c:UnlockPolicy(p.Index); end); end
+	end
+end
+
+-- Nomads settle the moment Shelter is known (PrimevalBands.lua does the swap).
+local function SettleIfReady(playerID)
+	local f = ExposedMembers and ExposedMembers.PrimevalSettleAll;
+	if f then Try("SettleAll", function() f(playerID); end); end
+end
+
 -- Add culture to the current civic; finish it when it is paid for.
 local function AddCulture(pPlayer, n)
 	if n <= 0 then return; end
@@ -449,6 +470,7 @@ local function AddCulture(pPlayer, n)
 		pPlayer:SetProperty(key, prog);
 		if prog >= cost then
 			c:SetCivic(civic, true);
+			UnlockForCivic(pPlayer, civic);
 			Log("civic done " .. GameInfo.Civics[civic].CivicType);
 		else
 			-- keep the civics-tree bar moving where the engine allows it
@@ -849,6 +871,14 @@ local function OnPlayerTurnStarted(playerID)
 	end);
 	if met then CivicBoost(pPlayer, "CIVIC_FOREIGN_TRADE"); end
 	CheckNeolithic(playerID, pPlayer);
+	SettleIfReady(playerID);
+	-- civics finished by script in earlier versions: make sure their unlocks exist
+	if pPlayer:GetProperty("PL_UnlockSweep") ~= 1 then
+		pPlayer:SetProperty("PL_UnlockSweep", 1);
+		for cv in GameInfo.Civics() do
+			if pPlayer:GetCulture():HasCivic(cv.Index) then UnlockForCivic(pPlayer, cv.Index); end
+		end
+	end
 end
 GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
 
@@ -878,7 +908,13 @@ local function OnUnitMoveComplete(playerID, unitID, x, y)
 	local plot = Map.GetPlot(x, y);
 	if plot == nil or not CanEat(playerID, pPlayer, plot) then return; end
 	pUnit:SetProperty("PL_MealTurn", due);
-	pUnit:SetProperty("PL_Food", EatMeal(playerID, pPlayer, plot, pUnit:GetProperty("PL_Food") or 0));
+	local store = EatMeal(playerID, pPlayer, plot, pUnit:GetProperty("PL_Food") or 0);
+	pUnit = pPlayer:GetUnits():FindID(unitID);   -- the meal may have finished Shelter
+	if pUnit ~= nil and pUnit:GetType() == BAND_INDEX then
+		pUnit:SetProperty("PL_Food", store);
+		Multiply(playerID, pPlayer, pUnit);       -- a new group splits off at once
+	end
+	SettleIfReady(playerID);
 end
 pcall(function() Events.UnitMoveComplete.Add(function(a, b, c, d) Try("MoveMeal", function() OnUnitMoveComplete(a, b, c, d); end); end); end);
 

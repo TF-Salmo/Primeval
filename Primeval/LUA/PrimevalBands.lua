@@ -88,6 +88,21 @@ local function StartSwap(playerID)
 	end
 end
 
+-- Shelter: every Nomads group settles down (called the moment Shelter is learned).
+local function SettleAll(playerID)
+	local pPlayer = Players[playerID];
+	if pPlayer == nil or pPlayer:IsBarbarian() then return; end
+	if pPlayer:IsMajor() and TECH ~= nil and not pPlayer:GetTechs():HasTech(TECH.Index) then return; end
+	for _, pUnit in ipairs(UnitsOfType(pPlayer, BAND.Index)) do
+		local x, y = pUnit:GetX(), pUnit:GetY();
+		if Swap(pPlayer, pUnit, SETTLER.Index) then
+			Notify(playerID, x, y, "LOC_PRIMEVAL_BAND_SETTLES_TITLE", "LOC_PRIMEVAL_BAND_SETTLES_BODY");
+			Log("p" .. playerID .. " nomads settled at " .. x .. "," .. y);
+		end
+	end
+end
+if ExposedMembers then ExposedMembers.PrimevalSettleAll = SettleAll; end   -- PrimevalLife.lua calls this when it finishes Shelter
+
 local function OnPlayerTurnStarted(playerID)
 	local pPlayer = Players[playerID];
 	if pPlayer == nil or pPlayer:IsBarbarian() then return; end
@@ -101,14 +116,7 @@ local function OnPlayerTurnStarted(playerID)
 	local knowsShelter = (TECH == nil) or pPlayer:GetTechs():HasTech(TECH.Index);
 
 	if knowsShelter or not pPlayer:IsMajor() then
-		-- Shelter: every Nomads group settles down.
-		for _, pUnit in ipairs(nomads) do
-			local x, y = pUnit:GetX(), pUnit:GetY();
-			if Swap(pPlayer, pUnit, SETTLER.Index) then
-				Notify(playerID, x, y, "LOC_PRIMEVAL_BAND_SETTLES_TITLE", "LOC_PRIMEVAL_BAND_SETTLES_BODY");
-				Log("p" .. playerID .. " nomads settled at " .. x .. "," .. y);
-			end
-		end
+		SettleAll(playerID);
 	elseif turn >= PRIMEVAL_WANDER_MAX and pPlayer:GetCities():GetCount() == 0
 	       and #UnitsOfType(pPlayer, SETTLER.Index) == 0 then
 		-- Safety net: one group settles so the civ gets its first city.
@@ -122,6 +130,9 @@ local function OnPlayerTurnStarted(playerID)
 end
 
 GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
+pcall(function() Events.ResearchCompleted.Add(function(playerID, techIndex)
+	if TECH ~= nil and techIndex == TECH.Index then pcall(function() SettleAll(playerID); end); end
+end); end);
 
 -- Also swap at load, so the AI cannot found a city with the start Settler first.
 for _, playerID in ipairs(PlayerManager.GetAliveMajorIDs()) do
