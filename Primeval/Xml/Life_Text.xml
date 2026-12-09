@@ -62,7 +62,7 @@
 		<Row Tag="LOC_PRIMEVAL_HOUSING_MAMMOTH_HOUSE" Language="en_US"><Text>Mammoth-bone House</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HOUSING_HIDE_TENT" Language="en_US"><Text>Hide Tent</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HOUSING_FULL_TITLE" Language="en_US"><Text>No room for more</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_HOUSING_FULL_BODY" Language="en_US"><Text>Your people can house only {1_Num} Nomads groups. Learn new shelters (Way of the Earth, Fire, Hunting, Hide Working) to grow.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_HOUSING_FULL_BODY" Language="en_US"><Text>Your people can house only {1_Num} Nomads groups. Learn new shelters (Way of the Earth, Hunting) to grow.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HUTS_TITLE" Language="en_US"><Text>Old camps found</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HUTS_BODY" Language="en_US"><Text>Your people now know what to look for: abandoned camps and caches (goody huts) can be found across the land.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_RAIDERS_TITLE" Language="en_US"><Text>Raiders</Text></Row>

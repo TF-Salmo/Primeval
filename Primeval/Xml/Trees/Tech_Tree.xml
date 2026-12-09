@@ -16,8 +16,8 @@
 	Column 2 (14)  Lower Palaeolithic  Zodiac, Stone Tools, Foraging, Beachcombing, Fire
 	Column 3 (17)  Upper Palaeolithic  Shelter, Hunting, Fishing, Cooking
 	Column 4 also holds Dugout Canoes (river travel).
-	Nomad housing (how many Nomads groups you can have): 2, +1 each for
-	Windbreak (Way of the Earth), Hearth Hut (Fire), Mammoth-bone House (Hunting), Hide Tent (Hide Working).
+	Nomad housing (how many Nomads groups you can have): 1, +1 each for
+	Windbreak (Way of the Earth) and Mammoth-bone House (Hunting). Max 3.
 	Column 4 (20)  Mesolithic/Neolithic Axes and Querns, Domestication, Agriculture, Hide Working
 	then legacy: Sailing, Astrology, Mining, Animal Husbandry, Pottery, Irrigation
 -->
@@ -85,7 +85,7 @@
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_FIRE" Name="Fire" Cost="14" Repeatable="0" EmbarkAll="0"
-			Description="The fire is the main comfort of the camp, whether in summer or winter. [NEWLINE][NEWLINE]Smoke drives bees from the hive: reveals Honey and Beeswax. Halves winter cold damage. Housing: the Hearth Hut, like those at Terra Amata (+1 Nomads group)."
+			Description="The fire is the main comfort of the camp, whether in summer or winter. [NEWLINE][NEWLINE]Smoke drives bees from the hive: reveals Honey and Beeswax. Halves winter cold damage."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
 		<!-- ============ UPPER PALAEOLITHIC ============ -->
@@ -119,7 +119,7 @@
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="1" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_HIDEWORKING" Name="Hide Working" Cost="20" Repeatable="0" EmbarkAll="0"
-			Description="Scraped and sewn hides make warm clothes, tents and bags. [NEWLINE][NEWLINE]Reveals Furs, Ivory and Leather. Units no longer take winter cold damage. Housing: the Hide Tent (+1 Nomads group)."
+			Description="Scraped and sewn hides make warm clothes, tents and bags. [NEWLINE][NEWLINE]Reveals Furs, Ivory and Leather. Units no longer take winter cold damage."
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row TechnologyType="TECH_CANOES" Name="Dugout Canoes" Cost="20" Repeatable="0" EmbarkAll="0"

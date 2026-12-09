@@ -514,17 +514,15 @@ end
 local FORAGE_COOLDOWN = 8;
 local RESOURCE_MEAL   = 4;
 local LUXURY_CULTURE  = 2;
-local MULTIPLY_FOOD   = 12;
+local MULTIPLY_FOOD   = 15;
 local HUNGER          = 1;
 local STARVE_TURNS    = 8;
 -- Nomad housing: how many Nomads groups a people can keep. Caves and rock
 -- shelters house 2; each kind of shelter your people learn adds 1.
-local HOUSING_BASE = 2;
+local HOUSING_BASE = 1;
 local HOUSING = {
 	{ tech = "TECH_WAYOFTHEEARTH", name = "LOC_PRIMEVAL_HOUSING_WINDBREAK" },
-	{ tech = "TECH_FIRE",          name = "LOC_PRIMEVAL_HOUSING_HEARTH_HUT" },
 	{ tech = "TECH_HUNTING",       name = "LOC_PRIMEVAL_HOUSING_MAMMOTH_HOUSE" },
-	{ tech = "TECH_HIDEWORKING",   name = "LOC_PRIMEVAL_HOUSING_HIDE_TENT" },
 };
 local function NomadHousing(pPlayer)
 	local n = HOUSING_BASE;

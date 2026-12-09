@@ -14,7 +14,7 @@ Core idea: **the land teaches you.** In prehistory you don't "research" fire, yo
 - **Survive:** each Nomads group eats 1 Food a turn. It gathers the best visible resource on or
   next to its tile (each tile once per 8 turns) and +1 Food on any 2+ Food tile. No food for
   8 turns and the group dies (never your last one).
-- **Multiply:** with 15 Food stored, a new Nomads group splits off (up to 6).
+- **Multiply:** with 15 Food stored, a new Nomads group splits off (up to 3).
 - **Settle:** when you know **Shelter**, every Nomads group becomes a Settler.
   Safety net: no city by turn 30 and one group settles anyway.
 - The Scout is the base-game Scout again.
@@ -121,9 +121,9 @@ Beachcombing +1 Food on the coast; Fishing +1 Food on a river or by a lake;
 Domestication +2 Food from animal resources; Gerontocracy +1 Food.
 Eaten resources leave the tile and regrow on a random empty tile of the same terrain.
 
-**Nomad housing** (how many Nomads groups you can keep): 2 (caves and rock shelters), +1 for each
-shelter your people learn: Windbreak (Way of the Earth), Hearth Hut like Terra Amata (Fire),
-Mammoth-bone House like Mezhyrich (Hunting), Hide Tent (Hide Working). Max 6.
+**Nomad housing** (how many Nomads groups you can keep): 1 (caves and rock shelters), +1 for each
+shelter your people learn: Windbreak (Way of the Earth), Mammoth-bone House like Mezhyrich
+(Hunting). Max 3. Usual result at Shelter: 1-2 groups (so 1-2 Settlers), 3 only with luck and Hunting.
 
 **Governments** (the government screen puts them in columns by slot count, one per step):
 Geniocracy (start, 0 slots) -> Gerontocracy, rule by the elders (Council of Elders, 1 Wildcard; Nomads +1 Food)
@@ -139,7 +139,7 @@ Foreign Trade needs Ceremonial Burial *and* Code of Hammurabi.
 
 **Meals:** Nomads eat a resource the moment they stop on it (one meal a turn). Hidden food
 (resources whose tech is not known yet) can be eaten too: wild grain, fish and game fed people
-long before farming. 12 Food to multiply (9 with Council of Elders).
+long before farming. 15 Food to multiply (12 with Council of Elders).
 A new Nomads group splits off the moment the store is full; all Nomads become Settlers the
 moment Shelter is learned. Civics finished by the script unlock their governments and
 policy cards at once (the engine skips that step for scripted civics).

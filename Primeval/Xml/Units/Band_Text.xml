@@ -5,7 +5,7 @@
 			<Text>Nomads</Text>
 		</Row>
 		<Row Tag="LOC_UNIT_PRIMEVAL_BAND_DESCRIPTION" Language="en_US">
-			<Text>Your people before the first city: hunter-gatherers roaming the land. Nomads gather food from resources on or next to their tile (even wild food you cannot see on the map yet) and eat 1 Food a turn. With 12 Food stored they multiply: a new Nomads group splits off (up to 6). A group with no food for 8 turns dies (never your last). Foraging also gives [ICON_Science] Science, [ICON_Culture] Culture, [ICON_Gold] Gold or [ICON_Faith] Faith. When you learn Shelter, all Nomads become Settlers. If you still have no city on turn 30, one group settles anyway.</Text>
+			<Text>Your people before the first city: hunter-gatherers roaming the land. Nomads gather food from resources on or next to their tile (even wild food you cannot see on the map yet) and eat 1 Food a turn. With 15 Food stored they multiply: a new Nomads group splits off (up to 3: 2 with the Windbreak, 3 with the Mammoth-bone House). A group with no food for 8 turns dies (never your last). Foraging also gives [ICON_Science] Science, [ICON_Culture] Culture, [ICON_Gold] Gold or [ICON_Faith] Faith. When you learn Shelter, all Nomads become Settlers. If you still have no city on turn 30, one group settles anyway.</Text>
 		</Row>
 		<Row Tag="LOC_PRIMEVAL_BAND_SETTLES_TITLE" Language="en_US">
 			<Text>Nomads settle</Text>
