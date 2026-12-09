@@ -4,4 +4,5 @@
 --------------------------------------------------------------
 
 -- BUILDING MONUMENT ---
-UPDATE Buildings SET PrereqTech = "TECH_ZODIAC" WHERE BuildingType = "BUILDING_MONUMENT";
+-- Cave Painting (art = first culture building), so a new city has a culture build.
+UPDATE Buildings SET PrereqTech = NULL, PrereqCivic = "CIVIC_CAVE_PAINTING" WHERE BuildingType = "BUILDING_MONUMENT";

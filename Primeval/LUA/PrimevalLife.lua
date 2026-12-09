@@ -442,6 +442,55 @@ local function Multiply(playerID, pPlayer, pUnit)
 	Log("p" .. playerID .. " nomads multiplied (" .. CountNomads(pPlayer) .. ")");
 end
 
+-- Edible resources: anything with a food yield (not salt/niter) plus game,
+-- seafood and wild plants that give other yields.
+local EDIBLE_EXTRA = {
+	RESOURCE_DEER = true, RESOURCE_CRABS = true, RESOURCE_BARLEY = true, RESOURCE_TRUFFLES = true,
+	RESOURCE_SALMON = true, RESOURCE_CSE_SALMON = true, RESOURCE_OXEN = true, RESOURCE_TURTLES = true,
+	RESOURCE_TM_TORTOISE = true, RESOURCE_SEA_URCHIN = true, RESOURCE_CAVIAR = true, RESOURCE_OLIVES = true,
+	RESOURCE_COCOA = true, RESOURCE_CSE_MANGOSTEEN = true, RESOURCE_CSE_WALRUS = true, RESOURCE_SEASHELLS = true,
+	RESOURCE_LEU_P0K_LLAMAS = true, RESOURCE_P0K_PENGUINS = true, RESOURCE_WHALES = true, RESOURCE_ALGAE = true,
+};
+local NOT_EDIBLE = { RESOURCE_SALT = true, RESOURCE_NITER = true };
+local EDIBLE = {};
+for row in GameInfo.Resource_YieldChanges() do
+	if row.YieldType == "YIELD_FOOD" and row.YieldChange > 0 and not NOT_EDIBLE[row.ResourceType] then
+		EDIBLE[row.ResourceType] = true;
+	end
+end
+for k in pairs(EDIBLE_EXTRA) do EDIBLE[k] = true; end
+
+local function Rand(n)
+	local r = nil;
+	pcall(function() r = TerrainBuilder.GetRandomNumber(n, "Primeval relocate"); end);
+	if r == nil then r = math.random(0, n - 1); end
+	return r;
+end
+
+-- An eaten resource leaves its tile and grows again on a random empty tile
+-- of the same terrain (and feature) somewhere else in the world.
+local function Relocate(plot, res)
+	Try("Relocate", function()
+		local terrain, feature = plot:GetTerrainType(), plot:GetFeatureType();
+		local cands = {};
+		for i = 0, Map.GetPlotCount() - 1 do
+			local p = Map.GetPlotByIndex(i);
+			if p ~= nil and p:GetIndex() ~= plot:GetIndex()
+			   and p:GetTerrainType() == terrain and p:GetFeatureType() == feature
+			   and p:GetResourceType() < 0 and not p:IsCity() and p:GetImprovementType() < 0 then
+				local ok = true;
+				pcall(function() ok = ResourceBuilder.CanHaveResource(p, res.Index); end);
+				if ok then table.insert(cands, p); end
+			end
+		end
+		ResourceBuilder.SetResourceType(plot, -1);
+		if #cands == 0 then Log(res.ResourceType .. " eaten (no free tile to regrow)"); return; end
+		local dest = cands[Rand(#cands) + 1];
+		ResourceBuilder.SetResourceType(dest, res.Index, 1);
+		Log(string.format("%s eaten at %d,%d, regrows at %d,%d", res.ResourceType, plot:GetX(), plot:GetY(), dest:GetX(), dest:GetY()));
+	end);
+end
+
 -- The best resource this group can gather now (its tile first, then neighbours).
 local function FindMeal(playerID, pPlayer, plot)
 	local key = "PL_Forage_" .. playerID;
@@ -449,7 +498,8 @@ local function FindMeal(playerID, pPlayer, plot)
 	local function Consider(p)
 		local r = p:GetResourceType();
 		local res = (r ~= nil and r >= 0) and GameInfo.Resources[r] or nil;
-		if res == nil or not ResourceVisible(pPlayer, res) then return false; end
+		if res == nil or not EDIBLE[res.ResourceType] or not ResourceVisible(pPlayer, res) then return false; end
+		if p:IsCity() or p:IsOwned() or p:GetImprovementType() >= 0 then return false; end   -- never eat a city's land
 		local last = p:GetProperty(key);
 		if last ~= nil and ElapsedTurns() - last < FORAGE_COOLDOWN then return false; end
 		local f = Yield(p, "YIELD_FOOD");
@@ -486,6 +536,7 @@ local function Forage(playerID, pPlayer, pUnit)
 		Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_FORAGE_TITLE", Locale.Lookup(res.Name)),
 			Locale.Lookup("LOC_PRIMEVAL_FORAGE_BODY", meal, sci, cul, gold, fai, math.max(store - HUNGER, 0), MULTIPLY_FOOD),
 			plot:GetX(), plot:GetY());
+		Relocate(plot, res);
 	end
 
 	-- eat

@@ -13,7 +13,8 @@ UPDATE Units SET PrereqTech = "TECH_SHELTER" WHERE UnitType = "UNIT_SETTLER";
 UPDATE Units SET PrereqTech = "TECH_STONE_TOOLS" WHERE UnitType = "UNIT_SLINGER";
 
 -- UNIT BUILDER ---
-UPDATE Units SET PrereqTech = "TECH_ZODIAC" WHERE UnitType = "UNIT_BUILDER";
+-- Agriculture: a new city must be able to improve its land.
+UPDATE Units SET PrereqTech = "TECH_AGRICULTURE" WHERE UnitType = "UNIT_BUILDER";
 
 -- UNIT WARRIOR ---
 UPDATE Units SET PrereqTech = "TECH_HUNTING" WHERE UnitType = "UNIT_WARRIOR";
