@@ -108,3 +108,21 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 INSERT INTO TechnologyModifiers (TechnologyType, ModifierId) VALUES
 	('TECH_CANOES', 'PRIMEVAL_CANOE_RIVER_MOVE'),
 	('TECH_CANOES', 'PRIMEVAL_CANOE_IGNORE_RIVERS');
+
+
+-- Council of Elders: +1 Wildcard policy slot until Political Philosophy
+-- (the elders' council grows the band's government; later governments replace it).
+INSERT OR IGNORE INTO Requirements (RequirementId, RequirementType, Inverse)
+	VALUES ('PRIMEVAL_REQ_NO_POLITICAL_PHILOSOPHY', 'REQUIREMENT_PLAYER_HAS_CIVIC', 1);
+INSERT OR IGNORE INTO RequirementArguments (RequirementId, Name, Value)
+	VALUES ('PRIMEVAL_REQ_NO_POLITICAL_PHILOSOPHY', 'CivicType', 'CIVIC_POLITICAL_PHILOSOPHY');
+INSERT OR IGNORE INTO RequirementSets (RequirementSetId, RequirementSetType)
+	VALUES ('PRIMEVAL_BEFORE_POLITICAL_PHILOSOPHY', 'REQUIREMENTSET_TEST_ALL');
+INSERT OR IGNORE INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+	VALUES ('PRIMEVAL_BEFORE_POLITICAL_PHILOSOPHY', 'PRIMEVAL_REQ_NO_POLITICAL_PHILOSOPHY');
+INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId)
+	VALUES ('PRIMEVAL_ELDERS_WILDCARD_SLOT', 'MODIFIER_PLAYER_CULTURE_ADJUST_GOVERNMENT_SLOTS_MODIFIER', 'PRIMEVAL_BEFORE_POLITICAL_PHILOSOPHY');
+INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value)
+	VALUES ('PRIMEVAL_ELDERS_WILDCARD_SLOT', 'GovernmentSlotType', 'SLOT_WILDCARD');
+INSERT OR IGNORE INTO CivicModifiers (CivicType, ModifierId)
+	VALUES ('CIVIC_COUNCIL_OF_ELDERS', 'PRIMEVAL_ELDERS_WILDCARD_SLOT');

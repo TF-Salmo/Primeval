@@ -130,10 +130,17 @@ local function OnPlayerTurnStarted(playerID)
 end
 
 GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
+-- Shelter learned: settle once the engine has finished its current events
+-- (swapping units inside the research event is unsafe).
+local m_SettleQueue = {};
 pcall(function() Events.ResearchCompleted.Add(function(playerID, techIndex)
-	-- inside PrimevalLife's unit loop: it settles them itself when the loop ends
+	if TECH ~= nil and techIndex == TECH.Index then m_SettleQueue[playerID] = true; end
+end); end);
+pcall(function() Events.GameCoreEventPublishComplete.Add(function()
+	if next(m_SettleQueue) == nil then return; end
 	if ExposedMembers and ExposedMembers.PrimevalInTurnLoop then return; end
-	if TECH ~= nil and techIndex == TECH.Index then pcall(function() SettleAll(playerID); end); end
+	local q = m_SettleQueue; m_SettleQueue = {};
+	for pid in pairs(q) do pcall(function() SettleAll(pid); end); end
 end); end);
 
 -- Also swap at load, so the AI cannot found a city with the start Settler first.

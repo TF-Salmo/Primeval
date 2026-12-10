@@ -126,7 +126,7 @@ shelter your people learn: Windbreak (Way of the Earth), Mammoth-bone House like
 (Hunting). Max 3. Usual result at Shelter: 1-2 groups (so 1-2 Settlers), 3 only with luck and Hunting.
 
 **Governments** (the government screen puts them in columns by slot count, one per step):
-Geniocracy (start, 0 slots) -> Gerontocracy, rule by the elders (Council of Elders, 1 Wildcard; Nomads +1 Food)
+Geniocracy (start, 0 slots) -> Gerontocracy, rule by the elders (Kinship, 1 Wildcard; Nomads +1 Food; Council of Elders adds +1 Wildcard slot until Political Philosophy)
 -> Kraterocracy, rule by the strong (Code of Hammurabi, Military + Wildcard)
 -> Chiefdom (Foreign Trade, Military + Economic + Wildcard) -> Classical governments (4 slots).
 

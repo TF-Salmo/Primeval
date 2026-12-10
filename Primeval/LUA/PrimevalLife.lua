@@ -390,26 +390,6 @@ local function TargetCivic(pPlayer)
 	return row.Index;
 end
 
--- Newly revealed resources: make the map redraw them now. A tech finished
--- by script otherwise shows its resources a turn or two late.
-local function RefreshResources(playerID, techIndex)
-	local tech = GameInfo.Technologies[techIndex];
-	local vis = PlayersVisibility[playerID];
-	if tech == nil or vis == nil then return; end
-	local types, any = {}, false;
-	for r in GameInfo.Resources() do
-		if r.PrereqTech == tech.TechnologyType then types[r.Index] = true; any = true; end
-	end
-	if not any then return; end
-	for i = 0, Map.GetPlotCount() - 1 do
-		local p = Map.GetPlotByIndex(i);
-		if p and types[p:GetResourceType()] and vis:IsRevealed(i) then
-			vis:ChangeVisibilityCount(i, 1);
-			vis:ChangeVisibilityCount(i, -1);
-		end
-	end
-end
-
 -- Add science to the current tech; finish it when it is paid for.
 -- Progress = the larger of Primeval's own count and the engine's (if readable).
 local function AddScience(pPlayer, n)
@@ -427,7 +407,6 @@ local function AddScience(pPlayer, n)
 			pcall(function() t:SetResearchProgress(tech, cost); end);
 			t:SetTech(tech, true);
 			Log("tech done " .. GameInfo.Technologies[tech].TechnologyType);
-			Try("RefreshResources", function() RefreshResources(pPlayer:GetID(), tech); end);
 		else
 			pcall(function() t:SetResearchProgress(tech, prog); end);
 		end
@@ -600,6 +579,7 @@ local EDIBLE_EXTRA = {
 	RESOURCE_TM_TORTOISE = true, RESOURCE_SEA_URCHIN = true, RESOURCE_CAVIAR = true, RESOURCE_OLIVES = true,
 	RESOURCE_COCOA = true, RESOURCE_CSE_MANGOSTEEN = true, RESOURCE_CSE_WALRUS = true, RESOURCE_SEASHELLS = true,
 	RESOURCE_LEU_P0K_LLAMAS = true, RESOURCE_P0K_PENGUINS = true, RESOURCE_WHALES = true, RESOURCE_ALGAE = true,
+	RESOURCE_SAKURA = true,   -- wild cherries
 };
 local NOT_EDIBLE = { RESOURCE_SALT = true, RESOURCE_NITER = true };
 local ANIMALS = {
@@ -930,12 +910,21 @@ local function OnUnitMoveComplete(playerID, unitID, x, y)
 	end
 	SettleIfReady(playerID);
 end
-pcall(function() Events.UnitMoveComplete.Add(function(a, b, c, d) Try("MoveMeal", function() OnUnitMoveComplete(a, b, c, d); end); end); end);
+-- Changing units, techs or the map inside the move event crashed the game,
+-- so moves are queued and handled once the engine has finished its events.
+local m_MoveQueue = {};
+local function OnMoveQueued(a, b, c, d) table.insert(m_MoveQueue, { a, b, c, d }); end
+local function FlushMoves()
+	if #m_MoveQueue == 0 then return; end
+	local q = m_MoveQueue; m_MoveQueue = {};
+	for _, m in ipairs(q) do Try("MoveMeal", function() OnUnitMoveComplete(m[1], m[2], m[3], m[4]); end); end
+end
+if pcall(function() Events.GameCoreEventPublishComplete.Add(FlushMoves); end) then
+	pcall(function() Events.UnitMoveComplete.Add(OnMoveQueued); end);
+else
+	Log("no GameCoreEventPublishComplete: arrival meals off (turn-start meals still work)");
+end
 
--- Techs the engine finishes: refresh their resources too.
-pcall(function() Events.ResearchCompleted.Add(function(playerID, techIndex)
-	local p = Players[playerID];
-	if p and p:IsHuman() then Try("RefreshResources", function() RefreshResources(playerID, techIndex); end); end
-end); end);
+
 
 Log("loaded");
