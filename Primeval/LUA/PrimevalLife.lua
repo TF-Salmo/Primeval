@@ -788,6 +788,24 @@ end
 -- ---------------------------------------------------------------------
 -- Turn driver
 -- ---------------------------------------------------------------------
+-- Meal tags (UI/PrimevalUI.lua): publish plain numbers for the interface,
+-- so it never has to read live units (doing that crashed the game).
+local function PublishNomads(playerID)
+	if not ExposedMembers then return; end
+	local p = Players[playerID];
+	if p == nil or not p:IsHuman() then return; end
+	local list = {};
+	for _, u in p:GetUnits():Members() do
+		if u:GetType() == BAND_INDEX and u:GetX() >= 0 then
+			table.insert(list, { x = u:GetX(), y = u:GetY(),
+				meals = u:GetProperty("PL_MealsEaten") or 0, food = u:GetProperty("PL_Food") or 0 });
+		end
+	end
+	ExposedMembers.PrimevalNomads = ExposedMembers.PrimevalNomads or {};
+	ExposedMembers.PrimevalNomads[playerID] = list;
+	ExposedMembers.PrimevalNomadsVersion = (ExposedMembers.PrimevalNomadsVersion or 0) + 1;
+end
+
 local function OnPlayerTurnStarted(playerID)
 	SeasonTick();
 	local pPlayer = Players[playerID];
@@ -864,6 +882,7 @@ local function OnPlayerTurnStarted(playerID)
 	if met then CivicBoost(pPlayer, "CIVIC_FOREIGN_TRADE"); end
 	CheckNeolithic(playerID, pPlayer);
 	SettleIfReady(playerID);
+	Try("PublishNomads", function() PublishNomads(playerID); end);
 	-- civics finished by script in earlier versions: make sure their unlocks exist
 	if pPlayer:GetProperty("PL_UnlockSweep") ~= 1 then
 		pPlayer:SetProperty("PL_UnlockSweep", 1);
@@ -917,7 +936,12 @@ local function OnMoveQueued(a, b, c, d) table.insert(m_MoveQueue, { a, b, c, d }
 local function FlushMoves()
 	if #m_MoveQueue == 0 then return; end
 	local q = m_MoveQueue; m_MoveQueue = {};
-	for _, m in ipairs(q) do Try("MoveMeal", function() OnUnitMoveComplete(m[1], m[2], m[3], m[4]); end); end
+	local seen = {};
+	for _, m in ipairs(q) do
+		Try("MoveMeal", function() OnUnitMoveComplete(m[1], m[2], m[3], m[4]); end);
+		seen[m[1]] = true;
+	end
+	for pid in pairs(seen) do Try("PublishNomads", function() PublishNomads(pid); end); end
 end
 if pcall(function() Events.GameCoreEventPublishComplete.Add(FlushMoves); end) then
 	pcall(function() Events.UnitMoveComplete.Add(OnMoveQueued); end);

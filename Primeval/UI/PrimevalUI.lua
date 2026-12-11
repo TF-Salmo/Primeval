@@ -37,29 +37,29 @@ pcall(function() Events.CivicQueueChanged.Add(OnPlayer); end);
 print("PRIMEVAL_UI: loaded");
 
 -- ---------------------------------------------------------------------
--- Meal counter: a small "[ICON_Food] meals eaten" tag under each of the
--- local player's Nomads (unit property PL_MealsEaten, set by PrimevalLife).
--- Hover it to see the food store. Refreshed twice a second.
+-- Meal tag under each of the local player's Nomads: "[ICON_Food] meals".
+-- Reads only plain numbers that PrimevalLife.lua publishes in
+-- ExposedMembers.PrimevalNomads; it never touches live units (reading the
+-- unit list from here every half second crashed the game).
 -- ---------------------------------------------------------------------
-local BAND = GameInfo.Units["UNIT_PRIMEVAL_BAND"];
 local m_LabelIM = InstanceManager:new("NomadLabel", "Anchor", Controls.NomadLabels);
-local m_Timer = 0;
+local m_Timer, m_Version = 0, -1;
 
 local function RefreshNomadLabels()
+	local ver = ExposedMembers and ExposedMembers.PrimevalNomadsVersion or 0;
+	if ver == m_Version then return; end
+	m_Version = ver;
 	m_LabelIM:ResetInstances();
 	local pid = Game.GetLocalPlayer();
-	local p = (pid ~= nil and pid >= 0) and Players[pid] or nil;
-	if p == nil or BAND == nil then return; end
-	for _, u in p:GetUnits():Members() do
-		if u:GetType() == BAND.Index and u:GetX() >= 0 then
-			local meals, food = 0, 0;
-			pcall(function() meals = u:GetProperty("PL_MealsEaten") or 0; food = u:GetProperty("PL_Food") or 0; end);
-			local inst = m_LabelIM:GetInstance();
-			local wx, wy, wz = UI.GridToWorld(u:GetX(), u:GetY());
-			inst.Anchor:SetWorldPositionVal(wx, wy, wz);
-			inst.Text:SetText("[ICON_Food]" .. tostring(meals));
-			inst.Back:SetToolTipString(Locale.Lookup("LOC_PRIMEVAL_NOMAD_LABEL_TT", meals, food));
-		end
+	local all = ExposedMembers and ExposedMembers.PrimevalNomads;
+	local list = (all and pid ~= nil and pid >= 0) and all[pid] or nil;
+	if list == nil then return; end
+	for _, n in ipairs(list) do
+		local inst = m_LabelIM:GetInstance();
+		local wx, wy, wz = UI.GridToWorld(n.x, n.y);
+		inst.Anchor:SetWorldPositionVal(wx, wy, wz);
+		inst.Text:SetText("[ICON_Food]" .. tostring(n.meals));
+		inst.Back:SetToolTipString(Locale.Lookup("LOC_PRIMEVAL_NOMAD_LABEL_TT", n.meals, n.food));
 	end
 end
 

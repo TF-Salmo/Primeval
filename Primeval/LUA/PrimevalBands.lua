@@ -100,6 +100,11 @@ local function SettleAll(playerID)
 			Log("p" .. playerID .. " nomads settled at " .. x .. "," .. y);
 		end
 	end
+	-- no Nomads left: clear their meal tags (UI/PrimevalUI.lua)
+	if ExposedMembers and ExposedMembers.PrimevalNomads and #UnitsOfType(pPlayer, BAND.Index) == 0 then
+		ExposedMembers.PrimevalNomads[playerID] = {};
+		ExposedMembers.PrimevalNomadsVersion = (ExposedMembers.PrimevalNomadsVersion or 0) + 1;
+	end
 end
 if ExposedMembers then ExposedMembers.PrimevalSettleAll = SettleAll; end   -- PrimevalLife.lua calls this when it finishes Shelter
 
