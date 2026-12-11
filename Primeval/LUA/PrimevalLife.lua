@@ -11,6 +11,7 @@
 
 local SEASON_TURNS   = 3;      -- turns per season, 4 seasons a year
 local LORE_SCIENCE   = 2;      -- per band per turn, before the first city
+local AI_LORE_BONUS  = 1;      -- extra science per AI band per turn
 local LORE_CULTURE   = 1;
 local LORE_REST_BONUS= 1;      -- extra culture when the band rested
 local WINTER_DAMAGE  = 10;
@@ -334,11 +335,32 @@ local function PrereqsMet(prereqTable, keyCol, prereqCol, rowType, hasFn)
 	end
 	return true;
 end
+-- Shelter and every tech before it: the AI heads there first, as a person would
+-- (picking the cheapest tech left the AI settling 11-14 turns after the player).
+local SHELTER_PATH = {};
+do
+	local function Walk(tt)
+		if SHELTER_PATH[tt] then return; end
+		SHELTER_PATH[tt] = true;
+		for p in GameInfo.TechnologyPrereqs() do
+			if p.Technology == tt then Walk(p.PrereqTech); end
+		end
+	end
+	if GameInfo.Technologies["TECH_SHELTER"] then Walk("TECH_SHELTER"); end
+end
 local function AutoTech(pPlayer)
 	local t = pPlayer:GetTechs();
 	local best = nil;
+	local onPath = false;
+	if not pPlayer:IsHuman() then
+		for tt in pairs(SHELTER_PATH) do
+			local r = GameInfo.Technologies[tt];
+			if r ~= nil and not t:HasTech(r.Index) then onPath = true; break; end
+		end
+	end
 	for row in GameInfo.Technologies() do
 		if not t:HasTech(row.Index) and (best == nil or row.Cost < best.Cost)
+		   and (not onPath or SHELTER_PATH[row.TechnologyType])
 		   and PrereqsMet(GameInfo.TechnologyPrereqs, "Technology", "PrereqTech", row.TechnologyType,
 		                  function(pt) return HasTech(pPlayer, pt); end) then
 			best = row;
@@ -470,6 +492,7 @@ local function CampfireLore(pPlayer, pUnit)
 	pUnit:SetProperty("PL_LastPlot", here);
 	if rested then CivicBoost(pPlayer, "CIVIC_ORAL_TRADITION"); end   -- a night of stories
 	local sci = LORE_SCIENCE + (HasCivic(pPlayer, "CIVIC_ORAL_TRADITION") and 1 or 0)
+		+ (pPlayer:IsHuman() and 0 or AI_LORE_BONUS)   -- AI bands find little food: help them keep pace
 		+ (HasPolicy(pPlayer, "POLICY_PRIMEVAL_SONGLINES") and 1 or 0);
 	local cul = LORE_CULTURE + (HasCivic(pPlayer, "CIVIC_KINSHIP") and 1 or 0);
 	AddScience(pPlayer, sci);

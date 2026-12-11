@@ -108,13 +108,16 @@ local function SettleAll(playerID)
 end
 if ExposedMembers then ExposedMembers.PrimevalSettleAll = SettleAll; end   -- PrimevalLife.lua calls this when it finishes Shelter
 
--- City-states wait as Nomads until the first civ learns Shelter.
+-- City-states wait as Nomads until half the civs know Shelter
+-- (one fast player settling them all at once put them ahead of the AI civs).
 local function AnyMajorKnowsShelter()
 	if TECH == nil then return true; end
+	local n, k = 0, 0;
 	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
-		if Players[id]:GetTechs():HasTech(TECH.Index) then return true; end
+		n = n + 1;
+		if Players[id]:GetTechs():HasTech(TECH.Index) then k = k + 1; end
 	end
-	return false;
+	return n == 0 or k * 2 >= n;
 end
 
 local function OnPlayerTurnStarted(playerID)
@@ -152,8 +155,6 @@ local m_SettleQueue = {};
 pcall(function() Events.ResearchCompleted.Add(function(playerID, techIndex)
 	if TECH ~= nil and techIndex == TECH.Index then
 		m_SettleQueue[playerID] = true;
-		-- first civ with Shelter: the city-states settle too
-		pcall(function() for _, id in ipairs(PlayerManager.GetAliveMinorIDs()) do m_SettleQueue[id] = true; end end);
 	end
 end); end);
 pcall(function() Events.GameCoreEventPublishComplete.Add(function()

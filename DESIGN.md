@@ -150,7 +150,9 @@ policy cards at once (the engine skips that step for scripted civics).
 | Spirit Animals | Animism | Economic | +2 Faith per animal meal; +1 Faith in the capital |
 
 ## 8. World pacing (`LUA/PrimevalWorld.lua`)
-- **City-states** start as Nomads too and settle when the first civ learns **Shelter**
+- **AI** researches the Shelter path first and gets +1 Science per band (Campfire Lore),
+  so AI civs settle close to the player.
+- **City-states** start as Nomads too and settle when half the civs know **Shelter**
   (turn 30 at the latest) (`LUA/PrimevalBands.lua`).
 - **Goody huts** are lifted off the map at the start and put back once the first people know
   **Shelter** (turn 30 at the latest).
