@@ -121,3 +121,11 @@ INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value)
 	VALUES ('PRIMEVAL_ELDERS_WILDCARD_SLOT', 'GovernmentSlotType', 'SLOT_WILDCARD');
 INSERT OR IGNORE INTO CivicModifiers (CivicType, ModifierId)
 	VALUES ('CIVIC_COUNCIL_OF_ELDERS', 'PRIMEVAL_ELDERS_WILDCARD_SLOT');
+
+-- Iron Working: the Iron Age came about 1,500 years after the Bronze Age. Smelting
+-- iron needed hotter furnaces (Masonry) and the trade networks of the late Bronze
+-- Age (Currency), so it now waits for both, and costs more.
+INSERT OR IGNORE INTO TechnologyPrereqs (Technology, PrereqTech) VALUES
+	('TECH_IRON_WORKING', 'TECH_MASONRY'),
+	('TECH_IRON_WORKING', 'TECH_CURRENCY');
+UPDATE Technologies SET Cost = 170 WHERE TechnologyType = 'TECH_IRON_WORKING';

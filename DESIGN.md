@@ -174,3 +174,7 @@ policy cards at once (the engine skips that step for scripted civics).
 - `Primeval/LUA/PrimevalLife.lua` — seasons, campfire lore, discovery, sacred places, Neolithic.
 - `Primeval/LUA/PrimevalBands.lua` — band settling rule.
 - `Primeval/Xml/Life_Text.xml` — all text.
+
+## Iron Age
+
+Iron Working needs Bronze Working, Masonry (hotter furnaces) and Currency (late Bronze Age trade); cost 170 (was 120). Keeps a real gap after Bronze Working.
