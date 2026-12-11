@@ -109,7 +109,7 @@ Agriculture needs Shelter: you farm where you live.
 | Legacy hooks | | Council of Elders → Code of Hammurabi; Division of Labour+Hammurabi → Craftsmanship; Burial → Foreign Trade; Animism → Mysticism |
 
 **Resources** (`Sql/EarlyAdvances.sql`, at most about five per advance): the three Ways show the
-first basics (known from the start: Berries, Strawberries; Earth: Pine, Oak; Heavens: Sakura, Opal, Lapis; Fire: Peat,
+first basics (known from the start: wild fruit eaten raw - Berries, Strawberries, Cherries (Sakura), Bananas, Citrus, Dates, Plums, Mangosteen, Pomegranates; Foraging: Mushrooms; Earth: Pine, Oak; Heavens: Opal, Lapis; Fire: Peat,
 Tobacco, Incense). Civics reveal some too: Cave Painting Toys, Ceremonial Burial Amber, Animism the
 healing and ritual plants, Foreign Trade the spices, Craftsmanship the fibres and dyes.
 
