@@ -71,7 +71,7 @@ end
 -- First turn: the starting Settler becomes Nomads (major civs, before any city).
 local function StartSwap(playerID)
 	local pPlayer = Players[playerID];
-	if pPlayer == nil or not pPlayer:IsMajor() then return; end
+	if pPlayer == nil or pPlayer:IsBarbarian() then return; end   -- majors and city-states
 	if pPlayer:GetProperty("PL_StartSwap") == 1 then return; end
 	if Game.GetCurrentGameTurn() - PrimevalStartTurn() > 1 then
 		pPlayer:SetProperty("PL_StartSwap", 1);   -- old save / late join: leave it alone
@@ -108,6 +108,15 @@ local function SettleAll(playerID)
 end
 if ExposedMembers then ExposedMembers.PrimevalSettleAll = SettleAll; end   -- PrimevalLife.lua calls this when it finishes Shelter
 
+-- City-states wait as Nomads until the first civ learns Shelter.
+local function AnyMajorKnowsShelter()
+	if TECH == nil then return true; end
+	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+		if Players[id]:GetTechs():HasTech(TECH.Index) then return true; end
+	end
+	return false;
+end
+
 local function OnPlayerTurnStarted(playerID)
 	local pPlayer = Players[playerID];
 	if pPlayer == nil or pPlayer:IsBarbarian() then return; end
@@ -120,7 +129,9 @@ local function OnPlayerTurnStarted(playerID)
 	local turn = Game.GetCurrentGameTurn() - PrimevalStartTurn() + 1;
 	local knowsShelter = (TECH == nil) or pPlayer:GetTechs():HasTech(TECH.Index);
 
-	if knowsShelter or not pPlayer:IsMajor() then
+	if not pPlayer:IsMajor() then
+		if AnyMajorKnowsShelter() or turn >= PRIMEVAL_WANDER_MAX then SettleAll(playerID); end
+	elseif knowsShelter then
 		SettleAll(playerID);
 	elseif turn >= PRIMEVAL_WANDER_MAX and pPlayer:GetCities():GetCount() == 0
 	       and #UnitsOfType(pPlayer, SETTLER.Index) == 0 then
@@ -139,7 +150,11 @@ GameEvents.PlayerTurnStarted.Add(OnPlayerTurnStarted);
 -- (swapping units inside the research event is unsafe).
 local m_SettleQueue = {};
 pcall(function() Events.ResearchCompleted.Add(function(playerID, techIndex)
-	if TECH ~= nil and techIndex == TECH.Index then m_SettleQueue[playerID] = true; end
+	if TECH ~= nil and techIndex == TECH.Index then
+		m_SettleQueue[playerID] = true;
+		-- first civ with Shelter: the city-states settle too
+		pcall(function() for _, id in ipairs(PlayerManager.GetAliveMinorIDs()) do m_SettleQueue[id] = true; end end);
+	end
 end); end);
 pcall(function() Events.GameCoreEventPublishComplete.Add(function()
 	if next(m_SettleQueue) == nil then return; end
@@ -149,7 +164,9 @@ pcall(function() Events.GameCoreEventPublishComplete.Add(function()
 end); end);
 
 -- Also swap at load, so the AI cannot found a city with the start Settler first.
-for _, playerID in ipairs(PlayerManager.GetAliveMajorIDs()) do
+local startIDs = PlayerManager.GetAliveMajorIDs();
+pcall(function() for _, id in ipairs(PlayerManager.GetAliveMinorIDs()) do table.insert(startIDs, id); end end);
+for _, playerID in ipairs(startIDs) do
 	pcall(function() StartSwap(playerID); end);
 end
 
