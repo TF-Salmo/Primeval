@@ -422,9 +422,9 @@ local function UnlockForCivic(pPlayer, civicIndex)
 	local c = pPlayer:GetCulture();
 	for g in GameInfo.Governments() do
 		if g.PrereqCivic == civic.CivicType then
+			-- (never call IsGovernmentUnlocked here: with a Hash it crashed the game)
 			pcall(function() c:UnlockGovernment(g.Index); end);
-			local ok, v = pcall(function() return c:IsGovernmentUnlocked(g.Hash); end);
-			Log("p" .. pPlayer:GetID() .. " government " .. g.GovernmentType .. " unlocked: " .. tostring(ok and v));
+			Log("p" .. pPlayer:GetID() .. " government " .. g.GovernmentType .. " unlocked");
 		end
 	end
 	for p in GameInfo.Policies() do
