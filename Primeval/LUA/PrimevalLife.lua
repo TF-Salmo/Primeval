@@ -630,8 +630,16 @@ end
 local function CanEat(playerID, pPlayer, p)
 	local r = p:GetResourceType();
 	local res = (r ~= nil and r >= 0) and GameInfo.Resources[r] or nil;
-	-- hidden food counts too: people ate wild grain, fish and game long before they farmed them
 	if res == nil or not EDIBLE[res.ResourceType] then return false; end
+	-- only food the player can see: hidden meals made Nomads multiply "out of nowhere"
+	if res.PrereqTech ~= nil then
+		local t = GameInfo.Technologies[res.PrereqTech];
+		if t ~= nil and not pPlayer:GetTechs():HasTech(t.Index) then return false; end
+	end
+	if res.PrereqCivic ~= nil then
+		local c = GameInfo.Civics[res.PrereqCivic];
+		if c ~= nil and not pPlayer:GetCulture():HasCivic(c.Index) then return false; end
+	end
 	if p:IsCity() or p:IsOwned() or p:GetImprovementType() >= 0 then return false; end   -- never eat a city's land
 	local last = p:GetProperty("PL_Forage_" .. playerID);
 	if last ~= nil and ElapsedTurns() - last < FORAGE_COOLDOWN then return false; end

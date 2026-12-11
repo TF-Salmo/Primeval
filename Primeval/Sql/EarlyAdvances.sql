@@ -13,7 +13,8 @@ CREATE TABLE PrimevalResourceLadder (ResourceType TEXT PRIMARY KEY, Tech TEXT, C
 
 INSERT INTO PrimevalResourceLadder (ResourceType, Tech) VALUES
 	-- The Ways
-	('RESOURCE_BERRIES','TECH_WAYOFTHEEARTH'), ('RESOURCE_STRAWBERRY','TECH_WAYOFTHEEARTH'),
+	-- wild berries are known from the start: the first food a band can see and eat
+	('RESOURCE_BERRIES',NULL), ('RESOURCE_STRAWBERRY',NULL),
 	('RESOURCE_PINE','TECH_WAYOFTHEEARTH'), ('RESOURCE_OAK','TECH_WAYOFTHEEARTH'),
 	('RESOURCE_SAKURA','TECH_WAYOFTHEHEAVENS'), ('RESOURCE_P0K_OPAL','TECH_WAYOFTHEHEAVENS'), ('RESOURCE_LAPIS','TECH_WAYOFTHEHEAVENS'),
 	('RESOURCE_JNR_PEAT','TECH_WAYOFTHEFIRE'), ('RESOURCE_TOBACCO','TECH_WAYOFTHEFIRE'), ('RESOURCE_INCENSE','TECH_WAYOFTHEFIRE'),
@@ -126,3 +127,13 @@ INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value)
 	VALUES ('PRIMEVAL_ELDERS_WILDCARD_SLOT', 'GovernmentSlotType', 'SLOT_WILDCARD');
 INSERT OR IGNORE INTO CivicModifiers (CivicType, ModifierId)
 	VALUES ('CIVIC_COUNCIL_OF_ELDERS', 'PRIMEVAL_ELDERS_WILDCARD_SLOT');
+
+-- Geniocracy: its one Wildcard slot comes from this modifier, not from
+-- Government_SlotCounts, so it stays in the 0-slot column of the government
+-- screen (one column per prehistoric government).
+INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType)
+	VALUES ('PRIMEVAL_GENIOCRACY_WILDCARD_SLOT', 'MODIFIER_PLAYER_CULTURE_ADJUST_GOVERNMENT_SLOTS_MODIFIER');
+INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value)
+	VALUES ('PRIMEVAL_GENIOCRACY_WILDCARD_SLOT', 'GovernmentSlotType', 'SLOT_WILDCARD');
+INSERT OR IGNORE INTO GovernmentModifiers (GovernmentType, ModifierId)
+	VALUES ('GOVERNMENT_GENIOCRACY', 'PRIMEVAL_GENIOCRACY_WILDCARD_SLOT');
