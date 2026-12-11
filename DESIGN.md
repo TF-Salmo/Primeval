@@ -126,7 +126,7 @@ shelter your people learn: Windbreak (Way of the Earth), Mammoth-bone House like
 (Hunting). Max 3. Usual result at Shelter: 1-2 groups (so 1-2 Settlers), 3 only with luck and Hunting.
 
 **Governments** (the government screen puts them in columns by slot count, one per step):
-Geniocracy (start, 1 Wildcard slot from a government modifier, so it keeps the 0-slot column) -> Gerontocracy, rule by the elders (Kinship, 1 Wildcard; Nomads +1 Food; Council of Elders adds +1 Wildcard slot until Political Philosophy)
+Geniocracy (start, 1 Wildcard) -> Gerontocracy, rule by the elders (Kinship, 2 Wildcard; Nomads +1 Food) -> Kraterocracy (Military + Economic + Wildcard) -> Chiefdom (Military + Economic + 2 Wildcard). Council of Elders: +1 Wildcard slot for good. Never add slots that come and go (government modifiers, requirement sets): switching government with one froze the game
 -> Kraterocracy, rule by the strong (Code of Hammurabi, Military + Wildcard)
 -> Chiefdom (Foreign Trade, Military + Economic + Wildcard) -> Classical governments (4 slots).
 
@@ -137,7 +137,7 @@ Writing: have 2 cities. Astrology: Zodiac + a natural wonder. Foreign Trade: mee
 **Pacing into the Ancient era:** Writing needs Pottery *and* Irrigation (cost 80);
 Foreign Trade needs Ceremonial Burial *and* Code of Hammurabi.
 
-**Meals:** Nomads eat a resource the moment they stop on it (one meal a turn). Only food the player can see (its revealing tech or civic is known) is eaten. 15 Food to multiply (12 with Council of Elders).
+**Meals:** an eaten resource regrows at least 8 tiles away. Nomads eat a resource the moment they stop on it (one meal a turn). Only food the player can see (its revealing tech or civic is known) is eaten. 15 Food to multiply (12 with Council of Elders).
 A new Nomads group splits off the moment the store is full; all Nomads become Settlers the
 moment Shelter is learned. Civics finished by the script unlock their governments and
 policy cards at once (the engine skips that step for scripted civics).

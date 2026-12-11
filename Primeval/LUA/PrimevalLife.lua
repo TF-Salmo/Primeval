@@ -604,6 +604,7 @@ end
 
 -- An eaten resource leaves its tile and grows again on a random empty tile
 -- of the same terrain (and feature) somewhere else in the world.
+local REGROW_MIN_DIST = 8;   -- tiles
 local function Relocate(plot, res)
 	Try("Relocate", function()
 		local terrain, feature = plot:GetTerrainType(), plot:GetFeatureType();
@@ -620,7 +621,20 @@ local function Relocate(plot, res)
 		end
 		ResourceBuilder.SetResourceType(plot, -1);
 		if #cands == 0 then Log(res.ResourceType .. " eaten (no free tile to regrow)"); return; end
-		local dest = cands[Rand(#cands) + 1];
+		-- regrow well away (no walking back and forth between tiles next door);
+		-- if nothing is far enough, use the farthest tiles found
+		local far, best = {}, -1;
+		for _, p in ipairs(cands) do
+			local d = Map.GetPlotDistance(plot:GetX(), plot:GetY(), p:GetX(), p:GetY());
+			if d >= REGROW_MIN_DIST then table.insert(far, p); end
+			if d > best then best = d; end
+		end
+		if #far == 0 then
+			for _, p in ipairs(cands) do
+				if Map.GetPlotDistance(plot:GetX(), plot:GetY(), p:GetX(), p:GetY()) == best then table.insert(far, p); end
+			end
+		end
+		local dest = far[Rand(#far) + 1];
 		ResourceBuilder.SetResourceType(dest, res.Index, 1);
 		Log(string.format("%s eaten at %d,%d, regrows at %d,%d", res.ResourceType, plot:GetX(), plot:GetY(), dest:GetX(), dest:GetY()));
 	end);

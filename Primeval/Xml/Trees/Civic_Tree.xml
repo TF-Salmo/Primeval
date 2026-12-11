@@ -45,7 +45,7 @@
 			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="2" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row CivicType="CIVIC_COUNCIL_OF_ELDERS" Name="Council of Elders" Cost="13" Repeatable="0"
-			Description="The wisest settle disputes and share out the food. [NEWLINE][NEWLINE]Nomads need 3 less Food to multiply, and go hungry 2 turns longer before they starve. +1 Wildcard policy slot (until Political Philosophy). Policy: Rites of Passage."
+			Description="The wisest settle disputes and share out the food. [NEWLINE][NEWLINE]Nomads need 3 less Food to multiply, and go hungry 2 turns longer before they starve. +1 Wildcard policy slot (permanent). Policy: Rites of Passage."
 			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row CivicType="CIVIC_CEREMONIAL_BURIAL" Name="Ceremonial Burial" Cost="13" Repeatable="0"
