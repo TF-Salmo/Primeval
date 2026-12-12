@@ -408,6 +408,25 @@ local function AutoCivic(pPlayer)
 	return best and best.Index or nil;
 end
 
+-- A civic finished by script can stay the AI's "current" civic. The AI then never
+-- picks another one and all its Culture piles up unused (3 of 5 AIs, for 12+
+-- turns). Two turn starts in a row without a live civic: pick one. One turn is
+-- normal, the AI chooses during its own turn.
+local function UnstickCivic(playerID, pPlayer)
+	if pPlayer:IsHuman() or pPlayer:GetCities():GetCount() == 0 then return; end
+	local c = pPlayer:GetCulture();
+	local id = c:GetProgressingCivic();
+	if id ~= nil and id >= 0 and not c:HasCivic(id) then
+		if (pPlayer:GetProperty("PL_CivicIdle") or 0) ~= 0 then pPlayer:SetProperty("PL_CivicIdle", 0); end
+		return;
+	end
+	local idle = (pPlayer:GetProperty("PL_CivicIdle") or 0) + 1;
+	if idle < 2 then pPlayer:SetProperty("PL_CivicIdle", idle); return; end
+	pPlayer:SetProperty("PL_CivicIdle", 0);
+	local pick = AutoCivic(pPlayer);
+	Log("p" .. playerID .. " civic was stuck on " .. tostring(id) .. ", now " .. (pick and GameInfo.Civics[pick].CivicType or "none"));
+end
+
 local function TargetTech(pPlayer)
 	local t = pPlayer:GetTechs();
 	local id = pPlayer:IsHuman() and pPlayer:GetProperty("PL_TargetTech") or nil;
@@ -945,6 +964,11 @@ local function OnPlayerTurnStarted(playerID)
 				tostring((pPlayer:GetProperty("PL_TargetCivic")))));
 		end);
 	end
+	if not pPlayer:IsHuman() and ElapsedTurns() % 10 == 0 then
+		Try("AILog", function()
+			Log("p" .. playerID .. " AI turn " .. ElapsedTurns() .. ": civic " .. tostring(pPlayer:GetCulture():GetProgressingCivic()));
+		end);
+	end
 	-- test log: which prehistoric cards are active, and how far Nomads can move
 	if pPlayer:IsHuman() and noCity then
 		Try("CardLog", function()
@@ -978,6 +1002,7 @@ local function OnPlayerTurnStarted(playerID)
 		end
 	end);
 	if met then CivicBoost(pPlayer, "CIVIC_FOREIGN_TRADE"); end
+	Try("UnstickCivic", function() UnstickCivic(playerID, pPlayer); end);
 	CheckNeolithic(playerID, pPlayer);
 	SettleIfReady(playerID);
 	Try("PublishNomads", function() PublishNomads(playerID); end);
