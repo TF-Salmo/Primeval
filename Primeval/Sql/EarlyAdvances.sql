@@ -149,3 +149,7 @@ INSERT OR IGNORE INTO AiFavoredItems (ListType, Item, Favored) VALUES
 	('PrimevalFarmingTechs', 'TECH_AGRICULTURE',      1),
 	('PrimevalFarmingTechs', 'TECH_ANIMAL_HUSBANDRY', 1),
 	('PrimevalFarmingTechs', 'TECH_POTTERY',          1);
+
+-- Barbarian camps were guarded by Spearmen (bronze spears) from the first camp,
+-- long before anyone knew Bronze Working. Guards are now Warriors.
+UPDATE BarbarianTribes SET DefenderTag = 'CLASS_MELEE' WHERE DefenderTag = 'CLASS_ANTI_CAVALRY';

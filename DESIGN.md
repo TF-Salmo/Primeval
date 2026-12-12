@@ -186,3 +186,4 @@ Iron Working needs Bronze Working, Masonry (hotter furnaces) and Currency (late 
 - AI bands gather +1 Food a turn, so they can multiply once before Shelter.
 - The Neolithic Revolution adds 1 Citizen to the capital.
 - CIVIC_CODE_OF_HAMMURABI is shown as "Customary Law": it comes before Writing.
+- Barbarian camp guards are Warriors, not Spearmen (no bronze before Bronze Working).
