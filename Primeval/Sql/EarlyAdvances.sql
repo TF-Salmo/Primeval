@@ -129,3 +129,23 @@ INSERT OR IGNORE INTO TechnologyPrereqs (Technology, PrereqTech) VALUES
 	('TECH_IRON_WORKING', 'TECH_MASONRY'),
 	('TECH_IRON_WORKING', 'TECH_CURRENCY');
 UPDATE Technologies SET Cost = 170 WHERE TechnologyType = 'TECH_IRON_WORKING';
+
+-- Farming first. Farmers dug the first real mines (flint, then copper), grain was
+-- parched and baked over a hearth, kilns came before smelting, and copper before
+-- bronze. Also stops the AI civs reaching metal with no Agriculture.
+INSERT OR IGNORE INTO TechnologyPrereqs (Technology, PrereqTech) VALUES
+	('TECH_AGRICULTURE',    'TECH_FIRE'),
+	('TECH_MINING',         'TECH_AGRICULTURE'),
+	('TECH_METALERGY',      'TECH_POTTERY'),
+	('TECH_BRONZE_WORKING', 'TECH_METALERGY'),
+	('TECH_THE_WHEEL',      'TECH_POTTERY');
+
+-- AI civs and city-states favour farming and herding.
+INSERT OR IGNORE INTO AiListTypes (ListType) VALUES ('PrimevalFarmingTechs');
+INSERT OR IGNORE INTO AiLists (ListType, LeaderType, System) VALUES
+	('PrimevalFarmingTechs', 'TRAIT_LEADER_MAJOR_CIV',  'Technologies'),
+	('PrimevalFarmingTechs', 'MINOR_CIV_DEFAULT_TRAIT', 'Technologies');
+INSERT OR IGNORE INTO AiFavoredItems (ListType, Item, Favored) VALUES
+	('PrimevalFarmingTechs', 'TECH_AGRICULTURE',      1),
+	('PrimevalFarmingTechs', 'TECH_ANIMAL_HUSBANDRY', 1),
+	('PrimevalFarmingTechs', 'TECH_POTTERY',          1);

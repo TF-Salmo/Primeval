@@ -106,7 +106,7 @@ Agriculture needs Shelter: you farm where you live.
 | Band life | Division of Labour, Oral Tradition, Cave Painting | Neolithic hook; +1 Science from Campfire Lore; Monument |
 | Tribe | Council of Elders, Ceremonial Burial | Nomads multiply at 3 less Food and starve 2 turns later; faith from the dead |
 | Spirit | Animism | double spirit faith |
-| Legacy hooks | | Council of Elders → Code of Hammurabi; Division of Labour+Hammurabi → Craftsmanship; Burial → Foreign Trade; Animism → Mysticism |
+| Legacy hooks | | Council of Elders → Customary Law; Division of Labour+Hammurabi → Craftsmanship; Burial → Foreign Trade; Animism → Mysticism |
 
 **Resources** (`Sql/EarlyAdvances.sql`, at most about five per advance): the three Ways show the
 first basics (known from the start: wild fruit eaten raw - Berries, Strawberries, Cherries (Sakura), Bananas, Citrus, Dates, Plums, Mangosteen, Pomegranates; Foraging: Mushrooms; Earth: Pine, Oak; Heavens: Opal, Lapis; Fire: Peat,
@@ -127,7 +127,7 @@ shelter your people learn: Windbreak (Way of the Earth), Mammoth-bone House like
 
 **Governments** (the government screen puts them in columns by slot count, one per step):
 Geniocracy (start, 1 Wildcard) -> Gerontocracy, rule by the elders (Kinship, 2 Wildcard; Nomads +1 Food) -> Kraterocracy (Military + Economic + Wildcard) -> Chiefdom (Military + Economic + 2 Wildcard). Council of Elders: +1 Wildcard slot for good. Never add slots that come and go (government modifiers, requirement sets): switching government with one froze the game
--> Kraterocracy, rule by the strong (Code of Hammurabi, Military + Wildcard)
+-> Kraterocracy, rule by the strong (Customary Law, Military + Wildcard)
 -> Chiefdom (Foreign Trade, Military + Economic + Wildcard) -> Classical governments (4 slots).
 
 **Eurekas:** a eureka fires only once all its prerequisites are known, never on turn 1, and at
@@ -135,7 +135,7 @@ most one tech eureka and one civic inspiration a turn (a blocked one fires next 
 Writing: have 2 cities. Astrology: Zodiac + a natural wonder. Foreign Trade: meet another civ.
 
 **Pacing into the Ancient era:** Writing needs Pottery *and* Irrigation (cost 80);
-Foreign Trade needs Ceremonial Burial *and* Code of Hammurabi.
+Foreign Trade needs Ceremonial Burial *and* Customary Law.
 
 **Meals:** an eaten resource regrows at least 8 tiles away. Nomads eat a resource the moment they stop on it (one meal a turn). Only food the player can see (its revealing tech or civic is known) is eaten. 15 Food to multiply (12 with Council of Elders).
 A new Nomads group splits off the moment the store is full; all Nomads become Settlers the
@@ -178,3 +178,11 @@ policy cards at once (the engine skips that step for scripted civics).
 ## Iron Age
 
 Iron Working needs Bronze Working, Masonry (hotter furnaces) and Currency (late Bronze Age trade); cost 170 (was 120). Keeps a real gap after Bronze Working.
+
+## Farming before metal
+
+- Agriculture needs Fire. Mining needs Agriculture. Metallurgy needs Pottery (kilns) and costs 35. Bronze Working needs Metallurgy. The Wheel needs Pottery.
+- AI civs and city-states favour Agriculture, Pottery and Animal Husbandry (`PrimevalFarmingTechs`).
+- AI bands gather +1 Food a turn, so they can multiply once before Shelter.
+- The Neolithic Revolution adds 1 Citizen to the capital.
+- CIVIC_CODE_OF_HAMMURABI is shown as "Customary Law": it comes before Writing.

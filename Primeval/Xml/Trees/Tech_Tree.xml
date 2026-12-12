@@ -127,7 +127,7 @@
 			EraType="ERA_PREHISTORIC" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 
 		<!-- ============ COPPER AGE (Ancient Era) ============ -->
-		<Row TechnologyType="TECH_METALERGY" Name="Metalergy" Cost="19" Repeatable="0" EmbarkAll="0"
+		<Row TechnologyType="TECH_METALERGY" Name="Metallurgy" Cost="35" Repeatable="0" EmbarkAll="0"
 			Description="Reveals Copper, Silver and Mercury deposits so they can be mined."
 			EraType="ERA_ANCIENT" Critical="0" BarbarianFree="0" UITreeRow="3" AdvisorType="ADVISOR_GENERIC" />
 

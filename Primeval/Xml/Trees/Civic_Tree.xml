@@ -56,8 +56,8 @@
 			Description="Every river, beast and mountain has a spirit, and the healer knows the plants. [NEWLINE][NEWLINE]Double [ICON_Faith] Faith from mountains, natural wonders and the dead. Reveals Aloe, Medicinal Herbs, Poppies, Coca and Betel Nut. Policy: Spirit Animals."
 			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="3" AdvisorType="ADVISOR_RELIGIOUS" />
 
-		<Row CivicType="CIVIC_CODE_OF_HAMMURABI" Name="Code of Hammurabi" Cost="18" Repeatable="0"
-			Description="Laws carved on stone slabs placed all around the city."
+		<Row CivicType="CIVIC_CODE_OF_HAMMURABI" Name="Customary Law" Cost="18" Repeatable="0"
+			Description="Unwritten rules, remembered by the elders and binding on everyone."
 			EraType="ERA_ANCIENT" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 	</Civics>
 

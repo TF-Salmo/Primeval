@@ -518,6 +518,7 @@ local RESOURCE_MEAL   = 4;
 local LUXURY_CULTURE  = 2;
 local MULTIPLY_FOOD   = 15;
 local HUNGER          = 1;
+local AI_FORAGE_BONUS = 1;   -- AI bands never walk to food, so they never multiplied: one city to the human's two
 local STARVE_TURNS    = 8;
 -- Nomad housing: how many Nomads groups a people can keep. Caves and rock
 -- shelters house 2; each kind of shelter your people learn adds 1.
@@ -739,6 +740,7 @@ local function Forage(playerID, pPlayer, pUnit)
 	if here:IsCoastalLand() and HasTech(pPlayer, "TECH_BEACHCOMBING") then store = store + 1; end
 	if NextToFreshWater(here) and HasTech(pPlayer, "TECH_FISHING") then store = store + 1; end
 	if InGovernment(pPlayer, "GOVERNMENT_BAND_SOCIETY") then store = store + 1; end
+	if not pPlayer:IsHuman() then store = store + AI_FORAGE_BONUS; end
 
 	-- one meal a turn: skipped if the group already ate on arrival
 	if (pUnit:GetProperty("PL_MealTurn") or -1) < ElapsedTurns() then
@@ -826,6 +828,7 @@ local function CheckNeolithic(playerID, pPlayer)
 	pPlayer:SetProperty("PL_Neolithic", 1);
 	pPlayer:AttachModifierByID("PRIMEVAL_NEOLITHIC_HOUSING");
 	if BUILDER then pcall(function() pPlayer:GetUnits():Create(BUILDER.Index, capital:GetX(), capital:GetY()); end); end
+	Try("NeolithicGrowth", function() capital:ChangePopulation(1); end);   -- farming villages boomed
 	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_NEOLITHIC_TITLE"), Locale.Lookup("LOC_PRIMEVAL_NEOLITHIC_BODY"), capital:GetX(), capital:GetY());
 	Log("p" .. playerID .. " Neolithic Revolution");
 end
