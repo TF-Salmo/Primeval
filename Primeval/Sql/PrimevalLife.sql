@@ -62,3 +62,17 @@ INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
 	('PRIMEVAL_SONGLINES_MOVE', 'MODIFIER_PLAYER_UNIT_ADJUST_MOVEMENT');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 	('PRIMEVAL_SONGLINES_MOVE', 'Amount', '1');
+
+-- ---------------------------------------------------------------------
+-- The Hunt policy: +1 movement for Nomads (switched per unit by the script)
+-- ---------------------------------------------------------------------
+INSERT INTO Types (Type, Kind) VALUES ('ABILITY_PRIMEVAL_THE_HUNT', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_PRIMEVAL_THE_HUNT', 'CLASS_PRIMEVAL_BAND');
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive) VALUES
+	('ABILITY_PRIMEVAL_THE_HUNT', 'LOC_POLICY_THE_HUNT_NAME', 'LOC_POLICY_THE_HUNT_DESCRIPTION', 1);
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+	('ABILITY_PRIMEVAL_THE_HUNT', 'PRIMEVAL_THE_HUNT_MOVE');
+INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
+	('PRIMEVAL_THE_HUNT_MOVE', 'MODIFIER_PLAYER_UNIT_ADJUST_MOVEMENT');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+	('PRIMEVAL_THE_HUNT_MOVE', 'Amount', '1');

@@ -102,9 +102,9 @@ Agriculture needs Shelter: you farm where you live.
 
 | Stage | Civics | Effect |
 |---|---|---|
-| Root | Kinship | +1 Culture from Campfire Lore |
+| Root | Kinship | +1 Culture from Campfire Lore; Nomads multiply at 3 less Food and starve 2 turns later; The Hunt |
 | Band life | Division of Labour, Oral Tradition, Cave Painting | Neolithic hook; +1 Science from Campfire Lore; Monument |
-| Tribe | Council of Elders, Ceremonial Burial | Nomads multiply at 3 less Food and starve 2 turns later; faith from the dead |
+| Tribe | Council of Elders, Ceremonial Burial | permanent Wildcard slot; faith from the dead |
 | Spirit | Animism | double spirit faith |
 | Legacy hooks | | Council of Elders → Customary Law; Division of Labour+Hammurabi → Craftsmanship; Burial → Foreign Trade; Animism → Mysticism |
 
@@ -137,7 +137,7 @@ Writing: have 2 cities. Astrology: Zodiac + a natural wonder. Foreign Trade: mee
 **Pacing into the Ancient era:** Writing needs Pottery *and* Irrigation (cost 80);
 Foreign Trade needs Ceremonial Burial *and* Customary Law.
 
-**Meals:** an eaten resource regrows at least 8 tiles away. Nomads eat a resource the moment they stop on it (one meal a turn). Only food the player can see (its revealing tech or civic is known) is eaten. 15 Food to multiply (12 with Council of Elders).
+**Meals:** an eaten resource regrows at least 8 tiles away. Nomads eat a resource the moment they stop on it (one meal a turn). Only food the player can see (its revealing tech or civic is known) is eaten. 15 Food to multiply (12 with Kinship).
 A new Nomads group splits off the moment the store is full; all Nomads become Settlers the
 moment Shelter is learned. Civics finished by the script unlock their governments and
 policy cards at once (the engine skips that step for scripted civics).
@@ -145,9 +145,14 @@ policy cards at once (the engine skips that step for scripted civics).
 **Policy cards**
 | Card | Civic | Slot | Effect |
 |---|---|---|---|
+| The Hunt | Kinship | Military | Nomads +1 Movement |
 | Songlines | Oral Tradition | Economic | Nomads +1 Movement, +1 Science from Campfire Lore; +1 Science in the capital |
-| Rites of Passage | Council of Elders | Military | +50% combat XP; Nomads heal 10 a turn |
-| Spirit Animals | Animism | Economic | +2 Faith per animal meal; +1 Faith in the capital |
+| Rites of Passage | Oral Tradition | Military | +50% combat XP; Nomads heal 10 a turn |
+| Spirit Animals | Cave Painting | Economic | +2 Faith per animal meal; +1 Faith in the capital |
+
+Shelter turns every Nomads group into a Settler, around turn 20. So anything with a Nomads bonus
+must unlock from Kinship, Oral Tradition or Cave Painting: Council of Elders, Ceremonial Burial and
+Animism normally come after settling.
 
 ## 8. World pacing (`LUA/PrimevalWorld.lua`)
 - **AI** researches the Shelter path first and gets +1 Science per band (Campfire Lore),

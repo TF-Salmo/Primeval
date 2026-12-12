@@ -10,9 +10,8 @@
 		</Row>
 
 		<!-- The description of the policy. -->
-		<!-- +1 City [ICON_Ranged] Ranged Strength -->
 		<Row Tag="LOC_POLICY_THE_HUNT_DESCRIPTION" Language="en_US">
-			<Text>+1 [ICON_MOVEMENT] movement for nomads.</Text>
+			<Text>Nomads +1 [ICON_Movement] Movement.</Text>
 		</Row>
 
 		<!-- Civilopedia information about the policy. -->

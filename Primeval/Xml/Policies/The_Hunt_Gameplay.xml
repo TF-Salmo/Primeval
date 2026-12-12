@@ -10,41 +10,26 @@
 	</Types>
 
 	<!-- Define the new policy! -->
-	<!-- This policy requires the defensive tactics civic and is a military slot policy.-->
+	<!-- This policy requires the Kinship civic and is a military slot policy.-->
 	<!-- The icon of the policy is inferred by the PolicyType.  ICON_POLICY_STOCKADES -->
 	<!-- The historical context of the policy is inferred by the type as well. LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_STOCKADES_CHAPTER_HISTORY_PARA_<1-N>-->
 	<Policies>
 		<Row PolicyType="POLICY_THE_HUNT"
 			 Name="LOC_POLICY_THE_HUNT_NAME"
 			 Description="LOC_POLICY_THE_HUNT_DESCRIPTION"
-			 PrereqCivic="CIVIC_CAVE_PAINTING"
+			 PrereqCivic="CIVIC_KINSHIP"
 			 GovernmentSlotType="SLOT_MILITARY" />
 	</Policies>
 
 	<!-- Let's make the policy become obsolete when another policy is made available. -->
-	<!-- In this case, when Propaganda is unlocked, our policy can no longer be used. -->
+	<!-- In this case, when Bastions is unlocked, our policy can no longer be used. -->
 	<ObsoletePolicies>
 		<Row PolicyType="POLICY_THE_HUNT"
 			 ObsoletePolicy="POLICY_BASTIONS" />
 	</ObsoletePolicies>
 
-	<!-- The actual gameplay of the policy. -->
-	<!-- Many gameplay concepts utilize the modifier system to implact the game. -->
-	<!-- This gives designers some crazy flexibility with their mods. -->
-	<!-- This example mod will keep things simple, we'll give every player city +2 production  -->
-	<PolicyModifiers>
-		<Row PolicyType="POLICY_THE_HUNT"
-			 ModifierId="POLICY_THE_HUNT_MODIFIER"/>
-	</PolicyModifiers>
-
-	<!-- Define our new modifier and base it on the existing dynamic modifier type. -->
-	<Modifiers>
-		<Row ModifierId="POLICY_THE_HUNT_MODIFIER" ModifierType="MODIFIER_PLAYER_UNIT_ADJUST_MOVEMENT" />
-	</Modifiers>
-
-	<!-- Provide the required arguments to the modifier. -->
-	<ModifierArguments>
-		<Row ModifierId="POLICY_THE_HUNT_MODIFIER" Name="Amount" Value="1" Extra = "" />
-	</ModifierArguments>
+	<!-- The +1 Movement is ABILITY_PRIMEVAL_THE_HUNT (Sql/PrimevalLife.sql), switched on for
+	     each Nomads unit by LUA/PrimevalLife.lua while the card is slotted. A policy modifier of
+	     type MODIFIER_PLAYER_UNIT_ADJUST_MOVEMENT did nothing: its owner is the player, not a unit. -->
 
 </GameData>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prehistoric policy cards (Oral Tradition, Council of Elders, Animism).
+<!-- Prehistoric policy cards (Oral Tradition, Cave Painting). The Hunt (Kinship) is in
+     The_Hunt_Gameplay.xml. All unlock before Shelter, which turns Nomads into Settlers.
      Each card has a city bonus (modifier) and a Nomads bonus (LUA/PrimevalLife.lua). -->
 <GameData>
 	<Types>
@@ -12,9 +13,9 @@
 		<Row PolicyType="POLICY_PRIMEVAL_SONGLINES" Name="LOC_POLICY_PRIMEVAL_SONGLINES_NAME"
 			 Description="LOC_POLICY_PRIMEVAL_SONGLINES_DESCRIPTION" PrereqCivic="CIVIC_ORAL_TRADITION" GovernmentSlotType="SLOT_ECONOMIC" />
 		<Row PolicyType="POLICY_PRIMEVAL_RITES_OF_PASSAGE" Name="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_NAME"
-			 Description="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_DESCRIPTION" PrereqCivic="CIVIC_COUNCIL_OF_ELDERS" GovernmentSlotType="SLOT_MILITARY" />
+			 Description="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_DESCRIPTION" PrereqCivic="CIVIC_ORAL_TRADITION" GovernmentSlotType="SLOT_MILITARY" />
 		<Row PolicyType="POLICY_PRIMEVAL_SPIRIT_ANIMALS" Name="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_NAME"
-			 Description="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_DESCRIPTION" PrereqCivic="CIVIC_ANIMISM" GovernmentSlotType="SLOT_ECONOMIC" />
+			 Description="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_DESCRIPTION" PrereqCivic="CIVIC_CAVE_PAINTING" GovernmentSlotType="SLOT_ECONOMIC" />
 	</Policies>
 
 	<!-- Replaced by the Classical cards of the same kind -->

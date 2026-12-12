@@ -545,10 +545,10 @@ local function ResourceVisible(pPlayer, res)
 end
 
 local function MultiplyNeed(pPlayer)
-	return MULTIPLY_FOOD - (HasCivic(pPlayer, "CIVIC_COUNCIL_OF_ELDERS") and 3 or 0);
+	return MULTIPLY_FOOD - (HasCivic(pPlayer, "CIVIC_KINSHIP") and 3 or 0);
 end
 local function StarveTurns(pPlayer)
-	return STARVE_TURNS + (HasCivic(pPlayer, "CIVIC_COUNCIL_OF_ELDERS") and 2 or 0);
+	return STARVE_TURNS + (HasCivic(pPlayer, "CIVIC_KINSHIP") and 2 or 0);
 end
 
 local function CountNomads(pPlayer)
@@ -877,6 +877,7 @@ local function OnPlayerTurnStarted(playerID)
 			if pUnit:GetType() == BAND_INDEX then
 				SetRoaming(pUnit, season == 0 or season == 1);
 				SetAbilityOn(pUnit, "ABILITY_PRIMEVAL_SONGLINES", HasPolicy(pPlayer, "POLICY_PRIMEVAL_SONGLINES"));
+				SetAbilityOn(pUnit, "ABILITY_PRIMEVAL_THE_HUNT", HasPolicy(pPlayer, "POLICY_THE_HUNT"));
 				if HasPolicy(pPlayer, "POLICY_PRIMEVAL_RITES_OF_PASSAGE") and pUnit:GetDamage() > 0 then
 					pUnit:SetDamage(math.max(0, pUnit:GetDamage() - 10));
 				end
