@@ -549,7 +549,7 @@ local RESOURCE_MEAL   = 4;
 local LUXURY_CULTURE  = 2;
 local MULTIPLY_FOOD   = 15;
 local HUNGER          = 1;
-local AI_FORAGE_BONUS = 2;   -- AI bands never walk to food. At 1, bands on poor ground still settled as one city (3 of 5 AIs)
+local AI_FORAGE_BONUS = 1;   -- AI bands never walk to food, so they never multiplied: one city to the human's two
 local STARVE_TURNS    = 8;
 -- Nomad housing: how many Nomads groups a people can keep. Caves and rock
 -- shelters house 2; each kind of shelter your people learn adds 1.

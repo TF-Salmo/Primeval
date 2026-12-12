@@ -197,7 +197,7 @@ Iron Working needs Bronze Working, Masonry (hotter furnaces) and Currency (late 
 
 - Agriculture needs Fire. Mining needs Agriculture. Metallurgy needs Pottery (kilns) and costs 35. Bronze Working needs Metallurgy. The Wheel needs Pottery.
 - AI civs and city-states favour Agriculture, Pottery and Animal Husbandry (`PrimevalFarmingTechs`).
-- AI bands gather +2 Food a turn, so they can multiply once before Shelter.
+- AI bands gather +1 Food a turn, so they can multiply once before Shelter.
 - The Neolithic Revolution adds 1 Citizen to the capital.
 - CIVIC_CODE_OF_HAMMURABI is shown as "Customary Law": it comes before Writing.
 - Barbarian camp guards are Warriors, not Spearmen (no bronze before Bronze Working).
