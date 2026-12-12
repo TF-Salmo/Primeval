@@ -3,7 +3,7 @@
   <Properties>
     <Name>Primeval</Name>
     <Teaser>Early human development</Teaser>
-    <Description>Early human development. Start as a wandering band in a new Prehistoric Era: seasons, Campfire Lore, discoveries that trigger Eurekas, sacred places and the Neolithic shift. Resources stay hidden until their tech is known. Do not use with the Prehistoric Era mod.</Description>
+    <Description>Early human development. Start as a wandering band in a new Prehistoric Era: seasons, Campfire Lore, discoveries that trigger Eurekas, sacred places and the Neolithic shift. Resources stay hidden until their tech is known. Do not use with the Prehistoric Era mod. Compatibility: Real Governor Inspector (by Infixo) is not supported. Its window is sized for the original governors, so with extra governor mods its tabs can overflow and the new governors' abilities show blank.</Description>
     <Authors>Salmo.</Authors>
     <AffectsSavedGames>1</AffectsSavedGames>
     <CompatibleVersions>1.2,2.0</CompatibleVersions>
