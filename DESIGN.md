@@ -196,5 +196,5 @@ Iron Working needs Bronze Working, Masonry (hotter furnaces) and Currency (late 
 ## Dates
 
 - Turn 1 is 12,000 BC. Standard speed: 45 turns of 125 years, 30 of 100, 25 of 85, 35 of 50, then the game's own dates from 500 AD (turn 136). Other speeds are scaled.
-- Display only, in the top panel (`UI/PrimevalUI.lua`). The engine always counts from 4000 BC and ignores an earlier `StartEras.Year`, so do not change `GameSpeed_Turns`: it would push every other date and the end year off.
-- Save names and other screens still show the game's own dates before 500 AD.
+- Display only. The engine always counts from 4000 BC and ignores an earlier `StartEras.Year`, so do not change `GameSpeed_Turns`: it would push the end year off.
+- `UI/PrimevalDates.lua` wraps `Calendar.MakeYearStr` / `MakeDateStr`. Every screen has its own Lua environment, so each one includes it: Great People, Great Works (wildcard includes), Historic Moments, the save menu and the Climate screen (ReplaceUIScript). The top panel is rewritten from `UI/PrimevalUI.lua`.

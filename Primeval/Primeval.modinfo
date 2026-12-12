@@ -172,7 +172,17 @@
     <ImportFiles id="PrimevalUIFiles">
       <File>UI/PrimevalUI.xml</File>
       <File>UI/PrimevalUI.lua</File>
+      <File>UI/PrimevalDates.lua</File>
+      <File>UI/GreatPeoplePopup_PrimevalDates.lua</File>
+      <File>UI/GreatWorksOverview_PrimevalDates.lua</File>
+      <File>UI/GreatWorkShowcase_PrimevalDates.lua</File>
+      <File>UI/PrimevalHistoricMoments.lua</File>
+      <File>UI/PrimevalSaveGameMenu.lua</File>
+      <File>UI/PrimevalClimateScreen.lua</File>
     </ImportFiles>
+    <ReplaceUIScript id="PrimevalHistoricMoments" criteria="PrimevalXP1"><Properties><LoadOrder>1000</LoadOrder><LuaContext>HistoricMoments</LuaContext><LuaReplace>UI/PrimevalHistoricMoments.lua</LuaReplace></Properties></ReplaceUIScript>
+    <ReplaceUIScript id="PrimevalSaveGameMenu"><Properties><LoadOrder>1000</LoadOrder><LuaContext>SaveGameMenu</LuaContext><LuaReplace>UI/PrimevalSaveGameMenu.lua</LuaReplace></Properties></ReplaceUIScript>
+    <ReplaceUIScript id="PrimevalClimateScreen" criteria="PrimevalXP2"><Properties><LoadOrder>1000</LoadOrder><LuaContext>ClimateScreen</LuaContext><LuaReplace>UI/PrimevalClimateScreen.lua</LuaReplace></Properties></ReplaceUIScript>
     <AddUserInterfaces id="PrimevalUI">
       <Properties><Context>InGame</Context></Properties>
       <File>UI/PrimevalUI.xml</File>
@@ -243,6 +253,13 @@
     <File>Art/ToT_BuildingAtlas_A_80.dds</File>
     <File>UI/PrimevalUI.xml</File>
     <File>UI/PrimevalUI.lua</File>
+    <File>UI/PrimevalDates.lua</File>
+    <File>UI/GreatPeoplePopup_PrimevalDates.lua</File>
+    <File>UI/GreatWorksOverview_PrimevalDates.lua</File>
+    <File>UI/GreatWorkShowcase_PrimevalDates.lua</File>
+    <File>UI/PrimevalHistoricMoments.lua</File>
+    <File>UI/PrimevalSaveGameMenu.lua</File>
+    <File>UI/PrimevalClimateScreen.lua</File>
     <File>Xml/Policies/PrimevalPolicies.xml</File>
     <File>Xml/Policies/PrimevalPolicies_Text.xml</File>
     <File>Xml/Policies/PrimevalPolicies_Icons.xml</File>
