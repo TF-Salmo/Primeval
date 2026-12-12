@@ -189,6 +189,10 @@ Civics Tree and Tech Tree columns are sorted by cost, so do not change one tech'
 - `Primeval/LUA/PrimevalBands.lua` — band settling rule.
 - `Primeval/Xml/Life_Text.xml` — all text.
 
+## Icons
+
+`Xml/Primeval_Icons.xml` gives every Primeval tech, civic and government an icon from the game's own painted tech and civic sheets, so they match the base game. Techs also need a 30 px icon and the game has no 30 px civic sheet: `Icons/PrimevalCivics30.dds` is that sheet, same layout as Civics38. A new tech or civic needs its normal and `_FOW` rows there.
+
 ## Iron Age
 
 Iron Working needs Bronze Working, Masonry (hotter furnaces) and Currency (late Bronze Age trade); cost 170 (was 120). Keeps a real gap after Bronze Working.

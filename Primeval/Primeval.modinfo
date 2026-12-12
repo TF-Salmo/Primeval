@@ -130,6 +130,7 @@
       <File>Xml/Policies/Burial_Rights_Icons.xml</File>
       <File>Xml/Policies/Stockades_Icons.xml</File>
       <File>Xml/Policies/PrimevalPolicies_Icons.xml</File>
+      <File>Xml/Primeval_Icons.xml</File>
     </UpdateIcons>
     <UpdateIcons id="BandIcons">
       <Properties><LoadOrder>500</LoadOrder></Properties>
@@ -155,6 +156,7 @@
       <File>Icons/PrimevalBand38.dds</File>
       <File>Icons/PrimevalBand50.dds</File>
       <File>Icons/PrimevalBand80.dds</File>
+      <File>Icons/PrimevalCivics30.dds</File>
       <File>Icons/PrimevalBandFlagBlack22.dds</File>
       <File>Icons/PrimevalBandFlagBlack32.dds</File>
       <File>Icons/PrimevalBandFlagBlack80.dds</File>
@@ -238,6 +240,7 @@
     <File>Icons/PrimevalBand38.dds</File>
     <File>Icons/PrimevalBand50.dds</File>
     <File>Icons/PrimevalBand80.dds</File>
+    <File>Icons/PrimevalCivics30.dds</File>
     <File>Icons/PrimevalBandFlagBlack22.dds</File>
     <File>Icons/PrimevalBandFlagBlack32.dds</File>
     <File>Icons/PrimevalBandFlagBlack80.dds</File>
@@ -263,6 +266,7 @@
     <File>Xml/Policies/PrimevalPolicies.xml</File>
     <File>Xml/Policies/PrimevalPolicies_Text.xml</File>
     <File>Xml/Policies/PrimevalPolicies_Icons.xml</File>
+    <File>Xml/Primeval_Icons.xml</File>
     <File>LUA/PrimevalWorld.lua</File>
   </Files>
 </Mod>

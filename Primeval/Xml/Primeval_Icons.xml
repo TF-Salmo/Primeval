@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icons for the Primeval techs, civics and governments. They point at the game's own
+     painted tech and civic sheets, so they match the rest of the tree. -->
+<GameInfo>
+	<IconTextureAtlases>
+		<!-- The game has no 30 px civic sheet, but techs need that size: same layout as Civics38. -->
+		<Row Name="ICON_ATLAS_PRIMEVAL_CIVIC_ART" IconSize="160" IconsPerRow="8" IconsPerColumn="8" Filename="Civics160.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_CIVIC_ART" IconSize="42" IconsPerRow="8" IconsPerColumn="8" Filename="Civics42.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_CIVIC_ART" IconSize="38" IconsPerRow="8" IconsPerColumn="8" Filename="Civics38.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_CIVIC_ART" IconSize="30" IconsPerRow="8" IconsPerColumn="8" Filename="PrimevalCivics30.dds"/>
+		<Row Name="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" IconSize="42" IconsPerRow="8" IconsPerColumn="8" Filename="Civics42_FOW.dds"/>
+	</IconTextureAtlases>
+	<IconDefinitions>
+		<Replace Name="ICON_TECH_WAYOFTHEHEAVENS" Atlas="ICON_ATLAS_TECH" Index="4"/>	<!-- sun and moon -->
+		<Replace Name="ICON_TECH_WAYOFTHEHEAVENS_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="4"/>
+		<Replace Name="ICON_TECH_WAYOFTHEEARTH" Atlas="ICON_ATLAS_TECH" Index="58"/>	<!-- tree -->
+		<Replace Name="ICON_TECH_WAYOFTHEEARTH_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="58"/>
+		<Replace Name="ICON_TECH_WAYOFTHEFIRE" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="32"/>	<!-- fire -->
+		<Replace Name="ICON_TECH_WAYOFTHEFIRE_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="32"/>
+		<Replace Name="ICON_TECH_ZODIAC" Atlas="ICON_ATLAS_TECH" Index="11"/>	<!-- sextant -->
+		<Replace Name="ICON_TECH_ZODIAC_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="11"/>
+		<Replace Name="ICON_TECH_STONE_TOOLS" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="4"/>	<!-- hand and hammer -->
+		<Replace Name="ICON_TECH_STONE_TOOLS_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="4"/>
+		<Replace Name="ICON_TECH_GATHERING" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="25"/>	<!-- gathering sacks -->
+		<Replace Name="ICON_TECH_GATHERING_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="25"/>
+		<Replace Name="ICON_TECH_BEACHCOMBING" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="31"/>	<!-- fossil shell -->
+		<Replace Name="ICON_TECH_BEACHCOMBING_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="31"/>
+		<Replace Name="ICON_TECH_FIRE" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="32"/>	<!-- fire -->
+		<Replace Name="ICON_TECH_FIRE_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="32"/>
+		<Replace Name="ICON_TECH_SHELTER" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="28"/>	<!-- timber frame -->
+		<Replace Name="ICON_TECH_SHELTER_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="28"/>
+		<Replace Name="ICON_TECH_HUNTING" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="10"/>	<!-- spear and hide shield -->
+		<Replace Name="ICON_TECH_HUNTING_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="10"/>
+		<Replace Name="ICON_TECH_FISHING" Atlas="ICON_ATLAS_TECH" Index="40"/>	<!-- hands and water -->
+		<Replace Name="ICON_TECH_FISHING_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="40"/>
+		<Replace Name="ICON_TECH_COOKING" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART" Index="18"/>	<!-- meat and mug -->
+		<Replace Name="ICON_TECH_COOKING_FOW" Atlas="ICON_ATLAS_PRIMEVAL_CIVIC_ART_FOW" Index="18"/>
+		<Replace Name="ICON_TECH_GROUND_STONE" Atlas="ICON_ATLAS_TECH" Index="10"/>	<!-- millstone -->
+		<Replace Name="ICON_TECH_GROUND_STONE_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="10"/>
+		<Replace Name="ICON_TECH_DOMESTICATION" Atlas="ICON_ATLAS_TECH" Index="1"/>	<!-- sheep -->
+		<Replace Name="ICON_TECH_DOMESTICATION_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="1"/>
+		<Replace Name="ICON_TECH_AGRICULTURE" Atlas="ICON_ATLAS_TECH" Index="5"/>	<!-- sprout -->
+		<Replace Name="ICON_TECH_AGRICULTURE_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="5"/>
+		<Replace Name="ICON_TECH_HIDEWORKING" Atlas="ICON_ATLAS_TECH" Index="21"/>	<!-- leather straps -->
+		<Replace Name="ICON_TECH_HIDEWORKING_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="21"/>
+		<Replace Name="ICON_TECH_CANOES" Atlas="ICON_ATLAS_TECH" Index="15"/>	<!-- hull frame -->
+		<Replace Name="ICON_TECH_CANOES_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="15"/>
+		<Replace Name="ICON_TECH_METALERGY" Atlas="ICON_ATLAS_TECH" Index="33"/>	<!-- molten metal -->
+		<Replace Name="ICON_TECH_METALERGY_FOW" Atlas="ICON_ATLAS_TECH_FOW" Index="33"/>
+		<Replace Name="ICON_CIVIC_KINSHIP" Atlas="ICON_ATLAS_CIVICS" Index="16"/>	<!-- open hand -->
+		<Replace Name="ICON_CIVIC_KINSHIP_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="16"/>
+		<Replace Name="ICON_CIVIC_ORAL_TRADITION" Atlas="ICON_ATLAS_CIVICS" Index="32"/>	<!-- campfire -->
+		<Replace Name="ICON_CIVIC_ORAL_TRADITION_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="32"/>
+		<Replace Name="ICON_CIVIC_CAVE_PAINTING" Atlas="ICON_ATLAS_CIVICS" Index="34"/>	<!-- elephant -->
+		<Replace Name="ICON_CIVIC_CAVE_PAINTING_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="34"/>
+		<Replace Name="ICON_CIVIC_DIVISION_OF_LABOUR" Atlas="ICON_ATLAS_CIVICS" Index="4"/>	<!-- hand and hammer -->
+		<Replace Name="ICON_CIVIC_DIVISION_OF_LABOUR_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="4"/>
+		<Replace Name="ICON_CIVIC_COUNCIL_OF_ELDERS" Atlas="ICON_ATLAS_CIVICS" Index="8"/>	<!-- bearded elder -->
+		<Replace Name="ICON_CIVIC_COUNCIL_OF_ELDERS_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="8"/>
+		<Replace Name="ICON_CIVIC_CEREMONIAL_BURIAL" Atlas="ICON_ATLAS_CIVICS" Index="17"/>	<!-- skull and grave goods -->
+		<Replace Name="ICON_CIVIC_CEREMONIAL_BURIAL_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="17"/>
+		<Replace Name="ICON_CIVIC_ANIMISM" Atlas="ICON_ATLAS_CIVICS" Index="24"/>	<!-- spirit wings -->
+		<Replace Name="ICON_CIVIC_ANIMISM_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="24"/>
+		<Replace Name="ICON_CIVIC_CODE_OF_HAMMURABI" Atlas="ICON_ATLAS_CIVICS" Index="0"/>	<!-- scales -->
+		<Replace Name="ICON_CIVIC_CODE_OF_HAMMURABI_FOW" Atlas="ICON_ATLAS_CIVICS_FOW" Index="0"/>
+		<Replace Name="ICON_GOVERNMENT_GENIOCRACY" Atlas="ICON_ATLAS_GOVERNMENTS" Index="0"/>	<!-- same emblem as every government -->
+		<Replace Name="ICON_GOVERNMENT_GENIOCRACY_FOW" Atlas="ICON_ATLAS_GOVERNMENTS_FOW" Index="0"/>
+		<Replace Name="ICON_GOVERNMENT_BAND_SOCIETY" Atlas="ICON_ATLAS_GOVERNMENTS" Index="0"/>
+		<Replace Name="ICON_GOVERNMENT_BAND_SOCIETY_FOW" Atlas="ICON_ATLAS_GOVERNMENTS_FOW" Index="0"/>
+		<Replace Name="ICON_GOVERNMENT_KRATEROCRACY" Atlas="ICON_ATLAS_GOVERNMENTS" Index="0"/>
+		<Replace Name="ICON_GOVERNMENT_KRATEROCRACY_FOW" Atlas="ICON_ATLAS_GOVERNMENTS_FOW" Index="0"/>
+		<Replace Name="ICON_NOTIFICATION_USER_DEFINED_1" Atlas="ICON_ATLAS_NOTIFICATIONS" Index="0"/>	<!-- the generic notification -->
+		<Replace Name="ICON_NOTIFICATION_USER_DEFINED_2" Atlas="ICON_ATLAS_NOTIFICATIONS" Index="0"/>
+	</IconDefinitions>
+</GameInfo>
