@@ -28,8 +28,8 @@
 		<Delete CivicType="CIVIC_CODE_OF_LAWS" />
 		<!-- Code of Laws replaced by CIVIC_CODE_OF_HAMMURABI -->
 
-		<Row CivicType="CIVIC_KINSHIP" Name="Kinship" Cost="8" Repeatable="0"
-			Description="Mothers, fathers, brothers, sisters: the first society is the family. [NEWLINE][NEWLINE]Unlocks the Gerontocracy government (rule by the elders). +1 [ICON_Culture] Culture from Campfire Lore for each Nomads group. Nomads need 3 less Food to multiply, and go hungry 2 turns longer before they starve. Policy: The Hunt."
+		<Row CivicType="CIVIC_KINSHIP" Name="Kinship" Cost="5" Repeatable="0"
+			Description="Mothers, fathers, brothers, sisters: the first society is the family. [NEWLINE][NEWLINE]Unlocks the Gerontocracy government (rule by the elders). +1 [ICON_Culture] Culture from Campfire Lore for each Nomads group. Nomads need 3 less Food to multiply, and go hungry 2 turns longer before they starve. Policies: The Hunt and Rites of Passage."
 			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row CivicType="CIVIC_DIVISION_OF_LABOUR" Name="Division of Labour" Cost="10" Repeatable="0"
@@ -37,7 +37,7 @@
 			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="-2" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row CivicType="CIVIC_ORAL_TRADITION" Name="Oral Tradition" Cost="10" Repeatable="0"
-			Description="Stories around the fire carry knowledge from the old to the young. [NEWLINE][NEWLINE]+1 [ICON_Science] Science from Campfire Lore for each Nomads group. Policies: Songlines and Rites of Passage."
+			Description="Stories around the fire carry knowledge from the old to the young. [NEWLINE][NEWLINE]+1 [ICON_Science] Science from Campfire Lore for each Nomads group. Policy: Songlines."
 			EraType="ERA_PREHISTORIC" BarbarianFree="1" UITreeRow="0" AdvisorType="ADVISOR_GENERIC" />
 
 		<Row CivicType="CIVIC_CAVE_PAINTING" Name="Cave Painting" Cost="10" Repeatable="0"

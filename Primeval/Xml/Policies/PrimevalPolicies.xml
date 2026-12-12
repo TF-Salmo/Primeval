@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prehistoric policy cards (Oral Tradition, Cave Painting). The Hunt (Kinship) is in
-     The_Hunt_Gameplay.xml. All unlock before Shelter, which turns Nomads into Settlers.
+<!-- Prehistoric policy cards (Kinship, Oral Tradition, Cave Painting). The Hunt (Kinship) is
+     in The_Hunt_Gameplay.xml. All unlock before Shelter, which turns Nomads into Settlers.
+     Kinship must give 2 cards: Gerontocracy has 2 slots, and the government screen cannot
+     confirm cards while a slot is empty.
      Each card has a city bonus (modifier) and a Nomads bonus (LUA/PrimevalLife.lua). -->
 <GameData>
 	<Types>
@@ -13,7 +15,7 @@
 		<Row PolicyType="POLICY_PRIMEVAL_SONGLINES" Name="LOC_POLICY_PRIMEVAL_SONGLINES_NAME"
 			 Description="LOC_POLICY_PRIMEVAL_SONGLINES_DESCRIPTION" PrereqCivic="CIVIC_ORAL_TRADITION" GovernmentSlotType="SLOT_ECONOMIC" />
 		<Row PolicyType="POLICY_PRIMEVAL_RITES_OF_PASSAGE" Name="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_NAME"
-			 Description="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_DESCRIPTION" PrereqCivic="CIVIC_ORAL_TRADITION" GovernmentSlotType="SLOT_MILITARY" />
+			 Description="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_DESCRIPTION" PrereqCivic="CIVIC_KINSHIP" GovernmentSlotType="SLOT_MILITARY" />
 		<Row PolicyType="POLICY_PRIMEVAL_SPIRIT_ANIMALS" Name="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_NAME"
 			 Description="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_DESCRIPTION" PrereqCivic="CIVIC_CAVE_PAINTING" GovernmentSlotType="SLOT_ECONOMIC" />
 	</Policies>

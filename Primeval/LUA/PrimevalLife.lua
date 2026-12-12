@@ -12,7 +12,7 @@
 local SEASON_TURNS   = 3;      -- turns per season, 4 seasons a year
 local LORE_SCIENCE   = 2;      -- per band per turn, before the first city
 local AI_LORE_BONUS  = 1;      -- extra science per AI band per turn
-local LORE_CULTURE   = 1;
+local LORE_CULTURE   = 2;      -- keeps civics level with techs, so the Nomad cards come before Shelter
 local LORE_REST_BONUS= 1;      -- extra culture when the band rested
 local WINTER_DAMAGE  = 10;
 local SHELTER_HEAL   = 10;
@@ -375,11 +375,24 @@ local function AutoTech(pPlayer)
 	end
 	return best and best.Index or nil;
 end
+-- Civics with Nomad cards: first choice while the people still wander.
+local NOMAD_CIVICS = { "CIVIC_KINSHIP", "CIVIC_ORAL_TRADITION", "CIVIC_CAVE_PAINTING" };
 local function AutoCivic(pPlayer)
 	local c = pPlayer:GetCulture();
 	local best = nil;
+	if pPlayer:GetCities():GetCount() == 0 then
+		for _, ct in ipairs(NOMAD_CIVICS) do
+			local r = GameInfo.Civics[ct];
+			if best == nil and r ~= nil and not c:HasCivic(r.Index)
+			   and PrereqsMet(GameInfo.CivicPrereqs, "Civic", "PrereqCivic", ct,
+			                  function(pc) return HasCivic(pPlayer, pc); end) then
+				best = r;
+			end
+		end
+	end
+	local nomadPick = best ~= nil;
 	for row in GameInfo.Civics() do
-		if not c:HasCivic(row.Index) and (best == nil or row.Cost < best.Cost)
+		if not nomadPick and not c:HasCivic(row.Index) and (best == nil or row.Cost < best.Cost)
 		   and PrereqsMet(GameInfo.CivicPrereqs, "Civic", "PrereqCivic", row.CivicType,
 		                  function(pc) return HasCivic(pPlayer, pc); end) then
 			best = row;
@@ -454,6 +467,23 @@ local function UnlockForCivic(pPlayer, civicIndex)
 	end
 end
 
+-- The engine does not treat a scripted civic as completed this turn, so the
+-- player could not change cards or government for free, and got no prompt, until
+-- a city finished a civic the normal way. Firaxis' scenarios set the same flag.
+local function OfferCards(pPlayer, civicIndex)
+	if not pPlayer:IsHuman() then return; end
+	Try("SetCivicCompletedThisTurn", function() pPlayer:GetCulture():SetCivicCompletedThisTurn(true); end);
+	local civic = GameInfo.Civics[civicIndex];
+	local names = {};
+	for p in GameInfo.Policies() do
+		if p.PrereqCivic == civic.CivicType then table.insert(names, Locale.Lookup(p.Name)); end
+	end
+	if #names > 0 then
+		Notify(pPlayer:GetID(), Locale.Lookup("LOC_PRIMEVAL_CARDS_TITLE"),
+			Locale.Lookup("LOC_PRIMEVAL_CARDS_BODY", Locale.Lookup(civic.Name), table.concat(names, ", ")));
+	end
+end
+
 -- Nomads settle the moment Shelter is known (PrimevalBands.lua does the swap).
 local function SettleIfReady(playerID)
 	local f = ExposedMembers and ExposedMembers.PrimevalSettleAll;
@@ -476,6 +506,7 @@ local function AddCulture(pPlayer, n)
 		if prog >= cost then
 			c:SetCivic(civic, true);
 			UnlockForCivic(pPlayer, civic);
+			OfferCards(pPlayer, civic);
 			Log("civic done " .. GameInfo.Civics[civic].CivicType);
 		else
 			-- keep the civics-tree bar moving where the engine allows it
@@ -912,6 +943,24 @@ local function OnPlayerTurnStarted(playerID)
 				tostring((pPlayer:GetProperty("PL_TargetTech"))),
 				cn, tostring((civic and civic >= 0) and (pPlayer:GetProperty("PL_CP_" .. civic) or 0) or "-"), tostring((civic and civic >= 0) and CivicCost(pPlayer, civic) or "-"),
 				tostring((pPlayer:GetProperty("PL_TargetCivic")))));
+		end);
+	end
+	-- test log: which prehistoric cards are active, and how far Nomads can move
+	if pPlayer:IsHuman() and noCity then
+		Try("CardLog", function()
+			local on = {};
+			for _, pt in ipairs({ "POLICY_THE_HUNT", "POLICY_PRIMEVAL_SONGLINES", "POLICY_PRIMEVAL_RITES_OF_PASSAGE", "POLICY_PRIMEVAL_SPIRIT_ANIMALS" }) do
+				if HasPolicy(pPlayer, pt) then table.insert(on, pt); end
+			end
+			local moves = {};
+			for _, u in pPlayer:GetUnits():Members() do
+				if u:GetType() == BAND_INDEX then
+					local m = "?";
+					pcall(function() m = u:GetMaxMoves(); end);
+					table.insert(moves, tostring(m));
+				end
+			end
+			Log("p" .. playerID .. " cards [" .. table.concat(on, ", ") .. "] season " .. season .. " nomad moves [" .. table.concat(moves, ", ") .. "]");
 		end);
 	end
 	if units >= LABOUR_UNITS then CivicBoost(pPlayer, "CIVIC_DIVISION_OF_LABOUR"); end

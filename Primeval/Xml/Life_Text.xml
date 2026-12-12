@@ -88,6 +88,8 @@
 		<Row Tag="LOC_PRIMEVAL_MULTIPLY_BODY" Language="en_US"><Text>Well fed, your people have grown. A new Nomads group has split off.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HUNGRY_TITLE" Language="en_US"><Text>Nomads are starving</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HUNGRY_BODY" Language="en_US"><Text>This Nomads group has no food. Find a resource within {1_Num} turns or it will die.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_CARDS_TITLE" Language="en_US"><Text>New policy cards</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_CARDS_BODY" Language="en_US"><Text>{1_Civic} is complete. You can change cards and government for free this turn. New cards: {2_Cards}.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_STARVED_TITLE" Language="en_US"><Text>Nomads starved</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_STARVED_BODY" Language="en_US"><Text>A Nomads group found no food and has died.</Text></Row>
 	</LocalizedText>

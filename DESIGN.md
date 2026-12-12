@@ -21,7 +21,7 @@ Core idea: **the land teaches you.** In prehistory you don't "research" fire, yo
 
 ## 2. Campfire Lore (knowledge without cities)
 - A civ with no city normally earns 0 science and culture. Bands fix that.
-- Each Nomads group adds **+2 science** to your current tech and **+1 culture** to your current civic each turn.
+- Each Nomads group adds **+2 science** to your current tech and **+2 culture** to your current civic each turn.
 - A group that **rests** that turn tells stories by the fire: **+1 culture** more.
 - So the prehistoric techs and civics move forward while you wander.
 
@@ -102,7 +102,7 @@ Agriculture needs Shelter: you farm where you live.
 
 | Stage | Civics | Effect |
 |---|---|---|
-| Root | Kinship | +1 Culture from Campfire Lore; Nomads multiply at 3 less Food and starve 2 turns later; The Hunt |
+| Root | Kinship | +1 Culture from Campfire Lore; Nomads multiply at 3 less Food and starve 2 turns later; The Hunt, Rites of Passage |
 | Band life | Division of Labour, Oral Tradition, Cave Painting | Neolithic hook; +1 Science from Campfire Lore; Monument |
 | Tribe | Council of Elders, Ceremonial Burial | permanent Wildcard slot; faith from the dead |
 | Spirit | Animism | double spirit faith |
@@ -147,12 +147,21 @@ policy cards at once (the engine skips that step for scripted civics).
 |---|---|---|---|
 | The Hunt | Kinship | Military | Nomads +1 Movement |
 | Songlines | Oral Tradition | Economic | Nomads +1 Movement, +1 Science from Campfire Lore; +1 Science in the capital |
-| Rites of Passage | Oral Tradition | Military | +50% combat XP; Nomads heal 10 a turn |
+| Rites of Passage | Kinship | Military | +50% combat XP; Nomads heal 10 a turn |
 | Spirit Animals | Cave Painting | Economic | +2 Faith per animal meal; +1 Faith in the capital |
 
 Shelter turns every Nomads group into a Settler, around turn 20. So anything with a Nomads bonus
 must unlock from Kinship, Oral Tradition or Cave Painting: Council of Elders, Ceremonial Burial and
-Animism normally come after settling.
+Animism normally come after settling. With no pick from the player, civics go Kinship, Oral Tradition,
+Cave Painting first while there is no city.
+
+Two engine rules for cards:
+- A civic finished by script needs `SetCivicCompletedThisTurn(true)`, or the player gets no free card or
+  government change until a city finishes a civic (`OfferCards` in `LUA/PrimevalLife.lua`).
+- The government screen cannot confirm cards while a slot is empty. Each step needs at least as many
+  cards as slots: Kinship (Gerontocracy, 2 slots) gives 2 cards.
+
+Civics Tree and Tech Tree columns are sorted by cost, so do not change one tech's cost to pace it.
 
 ## 8. World pacing (`LUA/PrimevalWorld.lua`)
 - **AI** researches the Shelter path first and gets +1 Science per band (Campfire Lore),
