@@ -84,6 +84,7 @@ local function RefreshNomadLabels()
 	if list == nil then return; end
 	local heard = m_Heard[pid];
 	pcall(PlayNomadSounds, pid, #list);
+	if heard == nil then print("PRIMEVAL_UI: Nomad tags on (" .. #list .. ")"); end
 	if heard ~= nil then pcall(ShowMeals, pid, heard.meals); end
 	for _, n in ipairs(list) do
 		local inst = m_LabelIM:GetInstance();
@@ -146,10 +147,21 @@ local function RefreshDate()
 	if m_DateLabel ~= nil then m_DateLabel:SetText(date); end
 end
 
+local m_LastError = nil;
 ContextPtr:SetUpdate(function(dt)
 	m_Timer = m_Timer + (dt or 0);
 	if m_Timer < 0.5 then return; end
 	m_Timer = 0;
-	pcall(RefreshNomadLabels);
+	local ok, err = pcall(RefreshNomadLabels);
+	if not ok and err ~= m_LastError then m_LastError = err; print("PRIMEVAL_UI: ERROR " .. tostring(err)); end
 	pcall(RefreshDate);
+end);
+
+-- The game loads added interface files hidden, and a hidden context gets no
+-- updates and draws nothing: no tags, meal text, sounds or date.
+ContextPtr:SetHide(false);
+-- The tags belong with the unit flags, so panels and full screens cover them.
+Events.LoadScreenClose.Add(function()
+	local world = ContextPtr:LookUpControl("/InGame/WorldViewControls");
+	if world ~= nil then pcall(function() Controls.NomadLabels:ChangeParent(world); end); end
 end);

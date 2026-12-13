@@ -735,7 +735,10 @@ local function CanEat(playerID, pPlayer, p)
 	return true;
 end
 
--- The best resource this group can gather now (its tile first, then neighbours).
+-- The best resource this group can gather now: its own tile, or fish and other
+-- sea food from the shore. A person walks to food on land (eating it from next
+-- door made it vanish the turn before they got there); AI groups never walk to
+-- food, so they also gather from the land around them.
 local function FindMeal(playerID, pPlayer, plot)
 	local best, bestFood = nil, -1;
 	local function Consider(p)
@@ -745,7 +748,13 @@ local function FindMeal(playerID, pPlayer, plot)
 		return false;
 	end
 	Consider(plot);
-	if best == nil then ForAdjacent(plot, Consider); end
+	if best == nil then
+		local human = pPlayer:IsHuman();
+		ForAdjacent(plot, function(p)
+			if human and not p:IsWater() then return false; end
+			return Consider(p);
+		end);
+	end
 	return best;
 end
 
@@ -798,7 +807,10 @@ local function Forage(playerID, pPlayer, pUnit)
 	if here:IsCoastalLand() and HasTech(pPlayer, "TECH_BEACHCOMBING") then store = store + 1; end
 	if NextToFreshWater(here) and HasTech(pPlayer, "TECH_FISHING") then store = store + 1; end
 	if InGovernment(pPlayer, "GOVERNMENT_BAND_SOCIETY") then store = store + 1; end
-	if not pPlayer:IsHuman() then store = store + AI_FORAGE_BONUS; end
+	if not pPlayer:IsHuman() then
+		-- an AI group stays on its start tile: on poor land it only broke even and never multiplied
+		store = math.max(store, (pUnit:GetProperty("PL_Food") or 0) + 1) + AI_FORAGE_BONUS;
+	end
 
 	-- one meal a turn: skipped if the group already ate on arrival
 	if (pUnit:GetProperty("PL_MealTurn") or -1) < ElapsedTurns() then
@@ -913,6 +925,32 @@ local function CheckNeolithic(playerID, pPlayer)
 	Try("NeolithicGrowth", function() capital:ChangePopulation(1); end);   -- farming villages boomed
 	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_NEOLITHIC_TITLE"), Locale.Lookup("LOC_PRIMEVAL_NEOLITHIC_BODY"), capital:GetX(), capital:GetY());
 	Log("p" .. playerID .. " Neolithic Revolution");
+end
+
+-- ---------------------------------------------------------------------
+-- First Warriors: a city defends with the strength of its people's best melee
+-- unit, less 15. The stock game starts everyone with a Warrior; without one a
+-- city has no strength at all and a barbarian Scout takes it in one blow.
+-- So each people gets a Warrior with Hunting, or once barbarian camps appear.
+-- ---------------------------------------------------------------------
+local WARRIOR = GameInfo.Units["UNIT_WARRIOR"];
+local function FirstWarriors(playerID, pPlayer)
+	if WARRIOR == nil or pPlayer:GetProperty("PL_FirstWarriors") == 1 then return; end
+	if not HasTech(pPlayer, "TECH_HUNTING") and Game:GetProperty("PRIMEVAL_Raiders") ~= 1 then return; end
+	local capital = pPlayer:GetCities():GetCapitalCity();
+	if capital == nil then return; end
+	local plot = Map.GetPlot(capital:GetX(), capital:GetY());
+	for _, u in ipairs(Units.GetUnitsInPlot(plot) or {}) do   -- one military unit per tile
+		local info = GameInfo.Units[u:GetType()];
+		if info ~= nil and info.FormationClass == "FORMATION_CLASS_LAND_COMBAT" then plot = FreeLandNear(plot); break; end
+	end
+	if plot == nil then return; end   -- no room: try again next turn
+	local pNew = nil;
+	Try("FirstWarriors", function() pNew = pPlayer:GetUnits():Create(WARRIOR.Index, plot:GetX(), plot:GetY()); end);
+	if pNew == nil then return; end
+	pPlayer:SetProperty("PL_FirstWarriors", 1);
+	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_FIRST_WARRIORS_TITLE"), Locale.Lookup("LOC_PRIMEVAL_FIRST_WARRIORS_BODY"), plot:GetX(), plot:GetY());
+	Log("p" .. playerID .. " first Warriors");
 end
 
 -- ---------------------------------------------------------------------
@@ -1041,6 +1079,7 @@ local function OnPlayerTurnStarted(playerID)
 	if met then CivicBoost(pPlayer, "CIVIC_FOREIGN_TRADE"); end
 	Try("UnstickCivic", function() UnstickCivic(playerID, pPlayer); end);
 	CheckNeolithic(playerID, pPlayer);
+	FirstWarriors(playerID, pPlayer);
 	SettleIfReady(playerID);
 	Try("PublishNomads", function() PublishNomads(playerID); end);
 	-- civics finished by script in earlier versions: make sure their unlocks exist

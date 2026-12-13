@@ -79,6 +79,8 @@
 		<Row Tag="LOC_PRIMEVAL_SEASON_AUTUMN_BODY" Language="en_US"><Text>The days shorten. Prepare for winter.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_SEASON_WINTER_TITLE" Language="en_US"><Text>Winter</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_SEASON_WINTER_BODY" Language="en_US"><Text>The cold bites. Land units on Tundra or Snow outside your borders lose 10 HP each turn until you know Fire. With Shelter, units in Forest or Jungle heal.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_FIRST_WARRIORS_TITLE" Language="en_US"><Text>First Warriors</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_FIRST_WARRIORS_BODY" Language="en_US"><Text>Raiders are about. Your hunters take up arms, and a free Warrior joins your capital. All your cities now defend themselves better.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_NEOLITHIC_TITLE" Language="en_US"><Text>The Neolithic Revolution</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_NEOLITHIC_BODY" Language="en_US"><Text>Farming and shared work change everything. All your cities get +1 [ICON_Housing] Housing, your capital grows by 1 [ICON_Citizen] Citizen, and a free Builder joins your capital.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_FORAGE_TITLE" Language="en_US"><Text>Nomads gather: {1_Res}</Text></Row>

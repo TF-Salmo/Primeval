@@ -11,8 +11,9 @@ Core idea: **the land teaches you.** In prehistory you don't "research" fire, yo
 - Start with **one Nomads unit** and nothing else. (The game spawns a Settler on the start
   tile; `LUA/PrimevalBands.lua` swaps it for Nomads on turn 1 - a non-founding unit on the
   start tile never spawns.)
-- **Survive:** each Nomads group eats 1 Food a turn. It gathers the best visible resource on or
-  next to its tile (each tile once per 8 turns) and +1 Food on any 2+ Food tile. No food for
+- **Survive:** each Nomads group eats 1 Food a turn. It gathers the best visible resource on
+  its tile, or in water next to it (each tile once per 8 turns; AI groups, which never walk to food,
+  also gather from land next to them) and +1 Food on any 2+ Food tile. No food for
   8 turns and the group dies (never your last one).
 - **Multiply:** with 15 Food stored, a new Nomads group splits off (up to 3).
 - **Settle:** when you know **Shelter**, every Nomads group becomes a Settler.
@@ -180,6 +181,8 @@ Civics Tree and Tech Tree columns are sorted by cost, so do not change one tech'
   **Shelter** (turn 30 at the latest).
 - **Barbarian camps** are removed until a city has stood 10 turns (turn 50 at the latest) **and** half the
   civs know Hunting. Barbarians have no Warriors before that, so earlier camps stood empty.
+- **First Warriors:** each people gets a free Warrior in its capital with Hunting, or once camps are allowed.
+  City strength is the best melee unit less 15, so without a Warrior it is 0 and a Scout takes the city in one blow.
 - **Barbarian ships** are removed until anyone has learned **Sailing** (with Shelter and Canoes; the
   Māori's free Sailing at the start does not count).
 
@@ -211,7 +214,7 @@ Iron Working needs Bronze Working, Masonry (hotter furnaces) and Currency (late 
 
 - Agriculture needs Fire. Mining needs Agriculture. Metallurgy needs Pottery (kilns) and costs 35. Bronze Working needs Metallurgy. The Wheel needs Pottery.
 - AI civs and city-states favour Agriculture, Pottery and Animal Husbandry (`PrimevalFarmingTechs`).
-- AI bands gather +1 Food a turn, so they can multiply once before Shelter.
+- AI bands always gain at least 1 Food a turn, even on a poor start tile, so they can multiply once before Shelter.
 - The Neolithic Revolution adds 1 Citizen to the capital.
 - CIVIC_CODE_OF_HAMMURABI is shown as "Customary Law": it comes before Writing.
 - Barbarian camp guards are Warriors, not Spearmen (no bronze before Bronze Working).
