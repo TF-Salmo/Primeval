@@ -16,7 +16,7 @@ Core idea: **the land teaches you.** In prehistory you don't "research" fire, yo
   8 turns and the group dies (never your last one).
 - **Multiply:** with 15 Food stored, a new Nomads group splits off (up to 3).
 - **Settle:** when you know **Shelter**, every Nomads group becomes a Settler.
-  Safety net: no city by turn 30 and one group settles anyway.
+  Safety net: no city by turn 30 and one group settles anyway. Campfire research goes on until its city stands.
 - The Scout is the base-game Scout again.
 
 ## 2. Campfire Lore (knowledge without cities)
@@ -176,7 +176,8 @@ Civics Tree and Tech Tree columns are sorted by cost, so do not change one tech'
   (`UI/PrimevalDiplomacyActionView.lua`, `UI/PrimevalUI.lua`, `PrimevalMeeting` in `LUA/PrimevalLife.lua`).
 - **Goody huts** are lifted off the map at the start and put back once the first people know
   **Shelter** (turn 30 at the latest).
-- **Barbarian camps** are removed until a city has stood 10 turns (turn 50 at the latest).
+- **Barbarian camps** are removed until a city has stood 10 turns (turn 50 at the latest) **and** half the
+  civs know Hunting. Barbarians have no Warriors before that, so earlier camps stood empty.
 - **Barbarian ships** are removed until anyone has learned **Sailing** (with Shelter and Canoes; the
   Māori's free Sailing at the start does not count).
 

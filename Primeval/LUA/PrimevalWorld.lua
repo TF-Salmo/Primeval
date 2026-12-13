@@ -3,7 +3,8 @@
 --   Goody huts   hidden at the start; they appear once the first people
 --                know Shelter (or after HUTS_TURN turns).
 --   Barbarians   no camps until a city has stood RAIDER_DELAY turns
---                (or after RAIDERS_TURN turns); no barbarian ships until
+--                (or after RAIDERS_TURN turns) and half the civs know
+--                Hunting; no barbarian ships until
 --                someone has learned Sailing (the Maori start with it for
 --                free, which does not count).
 -- Gameplay context. State in Game properties.
@@ -69,6 +70,19 @@ local function AnyMajorLearned(techType)
 	return false;
 end
 
+-- Barbarians know a tech once half the major civs do (BARBARIAN_TECH_PERCENT).
+-- Before Hunting they have no Warriors, so a new camp would stand empty.
+local function HalfKnow(techType)
+	local t = GameInfo.Technologies[techType];
+	if t == nil then return true; end
+	local n, k = 0, 0;
+	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+		n = n + 1;
+		if Players[id]:GetTechs():HasTech(t.Index) then k = k + 1; end
+	end
+	return k * 2 >= n;
+end
+
 local function AnyMajorHasCity()
 	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
 		if Players[id]:GetCities():GetCount() > 0 then return true; end
@@ -123,7 +137,7 @@ local function RaidersAllowed()
 		first = Elapsed();
 		Game:SetProperty("PRIMEVAL_FirstCityTurn", first);
 	end
-	if (first ~= nil and Elapsed() - first >= RAIDER_DELAY) or Elapsed() >= RAIDERS_TURN then
+	if ((first ~= nil and Elapsed() - first >= RAIDER_DELAY) or Elapsed() >= RAIDERS_TURN) and HalfKnow("TECH_HUNTING") then
 		Game:SetProperty("PRIMEVAL_Raiders", 1);
 		NotifyAll("LOC_PRIMEVAL_RAIDERS_TITLE", "LOC_PRIMEVAL_RAIDERS_BODY");
 		Log("barbarian camps allowed from turn " .. Elapsed());

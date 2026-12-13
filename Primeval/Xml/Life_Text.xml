@@ -66,7 +66,7 @@
 		<Row Tag="LOC_PRIMEVAL_HUTS_TITLE" Language="en_US"><Text>Old camps found</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HUTS_BODY" Language="en_US"><Text>Your people now know what to look for: abandoned camps and caches (goody huts) can be found across the land.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_RAIDERS_TITLE" Language="en_US"><Text>Raiders</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_RAIDERS_BODY" Language="en_US"><Text>Settled villages draw raiders. Barbarian camps can now appear.</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_RAIDERS_BODY" Language="en_US"><Text>Settled villages draw raiders, and hunters have learned to fight. Barbarian camps can now appear.</Text></Row>
 		<Row Tag="LOC_ABILITY_PRIMEVAL_SUMMER_ROAMING_NAME" Language="en_US"><Text>Summer Roaming</Text></Row>
 		<Row Tag="LOC_ABILITY_PRIMEVAL_SUMMER_ROAMING_DESCRIPTION" Language="en_US"><Text>+1 [ICON_Movement] Movement in Spring and Summer.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_SACRED_TITLE" Language="en_US"><Text>A sacred place</Text></Row>
@@ -86,10 +86,10 @@
 		<Row Tag="LOC_PRIMEVAL_NOMAD_LABEL_TT" Language="en_US"><Text>Meals eaten: {1_Num}[NEWLINE]Food stored: {2_Num} of the {3_Num} needed for a new Nomads group.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_NOMAD_LABEL_FULL" Language="en_US"><Text>No room for another group. Learn new shelters (Way of the Earth, Hunting) to grow.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_MEET_TITLE" Language="en_US"><Text>Strangers by the fire</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_MEET_NOMADS_BODY" Language="en_US"><Text>Smoke on the horizon. Another wandering people, the ancestors of {1_Civ}, has seen your camp.[NEWLINE][NEWLINE]Nobody shares a word, but there is room at the fire. What do your people offer?</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_MEET_VILLAGE_BODY" Language="en_US"><Text>Huts that do not move, and a people who stay beside them: the ancestors of {1_Civ}.[NEWLINE][NEWLINE]Nobody shares a word, but there is room at the fire. What do your people offer?</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_MEET_STORIES" Language="en_US"><Text>Share stories (both peoples +4 [ICON_Culture] Culture)</Text></Row>
-		<Row Tag="LOC_PRIMEVAL_MEET_TOOLS" Language="en_US"><Text>Show our tools (both peoples +4 [ICON_Science] Science)</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_MEET_NOMADS_BODY" Language="en_US"><Text>Smoke on the horizon. Another wandering people, the ancestors of {1_Civ}, has seen your camp.[NEWLINE][NEWLINE]You share a fire for the night. Both peoples gain:[NEWLINE]Stories: +4 [ICON_Culture] Culture[NEWLINE]Tools: +4 [ICON_Science] Science</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_MEET_VILLAGE_BODY" Language="en_US"><Text>You find huts that never move. The ancestors of {1_Civ} have settled here.[NEWLINE][NEWLINE]You share a fire for the night. Both peoples gain:[NEWLINE]Stories: +4 [ICON_Culture] Culture[NEWLINE]Tools: +4 [ICON_Science] Science</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_MEET_STORIES" Language="en_US"><Text>Share stories</Text></Row>
+		<Row Tag="LOC_PRIMEVAL_MEET_TOOLS" Language="en_US"><Text>Show tools</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_MULTIPLY_TITLE" Language="en_US"><Text>The Nomads multiply</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_MULTIPLY_BODY" Language="en_US"><Text>Well fed, your people have grown. A new Nomads group has split off.</Text></Row>
 		<Row Tag="LOC_PRIMEVAL_HUNGRY_TITLE" Language="en_US"><Text>Nomads are starving</Text></Row>

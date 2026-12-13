@@ -25,6 +25,7 @@ local LABOUR_UNITS   = 5;
 local BAND    = GameInfo.Units["UNIT_PRIMEVAL_BAND"];
 local BUILDER = GameInfo.Units["UNIT_BUILDER"];
 local BAND_INDEX = BAND and BAND.Index or -2;
+local SETTLER_INDEX = GameInfo.Units["UNIT_SETTLER"] and GameInfo.Units["UNIT_SETTLER"].Index or -2;
 
 local function Log(m) print("PRIMEVAL_LIFE: " .. tostring(m)); end
 
@@ -772,6 +773,13 @@ local function EatMeal(playerID, pPlayer, plot, store)
 	if gold > 0 then Try("Gold", function() pPlayer:GetTreasury():ChangeGoldBalance(gold); end); end
 	if fai > 0 then AddFaith(pPlayer, fai); end
 	store = store + meal;
+	if ExposedMembers and pPlayer:IsHuman() then   -- floating "+6 Food" over the tile (UI/PrimevalUI.lua)
+		ExposedMembers.PrimevalMealText = ExposedMembers.PrimevalMealText or {};
+		local shown = ExposedMembers.PrimevalMealText[playerID] or {};
+		ExposedMembers.PrimevalMealText[playerID] = shown;
+		table.insert(shown, { n = meals, x = plot:GetX(), y = plot:GetY(), food = meal, resource = res.ResourceType });
+		if #shown > 6 then table.remove(shown, 1); end
+	end
 	Notify(playerID, Locale.Lookup("LOC_PRIMEVAL_FORAGE_TITLE", Locale.Lookup(res.Name)),
 		Locale.Lookup("LOC_PRIMEVAL_FORAGE_BODY", meal, sci, cul, gold, fai, math.max(store - HUNGER, 0), MultiplyNeed(pPlayer)),
 		plot:GetX(), plot:GetY());
@@ -960,6 +968,8 @@ local function OnPlayerTurnStarted(playerID)
 				end
 				if noCity then CampfireLore(pPlayer, pUnit); end
 				if Forage(playerID, pPlayer, pUnit) then table.insert(starved, pUnit); end
+			elseif noCity and pUnit:GetType() == SETTLER_INDEX and not HasTech(pPlayer, "TECH_SHELTER") then
+				CampfireLore(pPlayer, pUnit);   -- forced to settle at turn 30: research goes on until the city stands
 			end
 		end
 		end

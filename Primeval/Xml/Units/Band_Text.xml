@@ -14,7 +14,7 @@
 			<Text>Your people have learned to build shelters. The Nomads are now Settlers, ready to found cities.</Text>
 		</Row>
 		<Row Tag="LOC_PRIMEVAL_BAND_FORCED_BODY" Language="en_US">
-			<Text>The wandering years are over. One Nomads group has settled and is now a Settler. The rest settle when you learn Shelter.</Text>
+			<Text>Your people have wandered for 30 turns. One Nomads group is now a Settler, even though you do not know Shelter yet. Any others settle when you learn Shelter.</Text>
 		</Row>
 	</LocalizedText>
 </GameData>

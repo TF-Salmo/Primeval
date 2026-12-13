@@ -63,6 +63,16 @@ local function PlayNomadSounds(pid, groups)
 	elseif meals > last.meals then UI.PlaySound(SOUND_MEAL); end
 end
 
+-- Floating text over the eaten tile, for example "[Citrus] +6 [Food]".
+local function ShowMeals(pid, lastMeals)
+	local shown = ExposedMembers.PrimevalMealText and ExposedMembers.PrimevalMealText[pid] or {};
+	for _, m in ipairs(shown) do
+		if m.n > lastMeals then
+			UI.AddWorldViewText(EventSubTypes.PLOT, "[ICON_" .. m.resource .. "] +" .. m.food .. " [ICON_Food]", m.x, m.y, 0);
+		end
+	end
+end
+
 local function RefreshNomadLabels()
 	local ver = ExposedMembers and ExposedMembers.PrimevalNomadsVersion or 0;
 	if ver == m_Version then return; end
@@ -72,7 +82,9 @@ local function RefreshNomadLabels()
 	local all = ExposedMembers and ExposedMembers.PrimevalNomads;
 	local list = (all and pid ~= nil and pid >= 0) and all[pid] or nil;
 	if list == nil then return; end
+	local heard = m_Heard[pid];
 	pcall(PlayNomadSounds, pid, #list);
+	if heard ~= nil then pcall(ShowMeals, pid, heard.meals); end
 	for _, n in ipairs(list) do
 		local inst = m_LabelIM:GetInstance();
 		local wx, wy, wz = UI.GridToWorld(n.x, n.y);
