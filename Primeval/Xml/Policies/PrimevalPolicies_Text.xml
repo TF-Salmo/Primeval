@@ -2,15 +2,19 @@
 <GameData>
 	<LocalizedText>
 		<Row Tag="LOC_POLICY_PRIMEVAL_SONGLINES_NAME" Language="en_US"><Text>Songlines</Text></Row>
-		<Row Tag="LOC_POLICY_PRIMEVAL_SONGLINES_DESCRIPTION" Language="en_US"><Text>Nomads +1 [ICON_Movement] Movement and +1 [ICON_Science] Science from Campfire Lore. +1 [ICON_Science] Science in the [ICON_Capital] Capital.</Text></Row>
+		<Row Tag="LOC_POLICY_PRIMEVAL_SONGLINES_DESCRIPTION" Language="en_US"><Text>Until Shelter: Nomads +1 [ICON_Movement] Movement and +1 [ICON_Science] Science from Campfire Lore. Cities: +1 [ICON_Science] Science in the [ICON_Capital] Capital.</Text></Row>
+		<!-- _SETTLED: shown once your people know Shelter and have no Nomads (UI/PrimevalGovernmentScreen.lua) -->
+		<Row Tag="LOC_POLICY_PRIMEVAL_SONGLINES_SETTLED" Language="en_US"><Text>+1 [ICON_Science] Science in the [ICON_Capital] Capital.</Text></Row>
 		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_PRIMEVAL_SONGLINES_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Songlines are paths across the land remembered in song. Each verse names a waterhole, a ridge or a camp, so the singer can cross country never seen before.</Text></Row>
 
 		<Row Tag="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_NAME" Language="en_US"><Text>Rites of Passage</Text></Row>
-		<Row Tag="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_DESCRIPTION" Language="en_US"><Text>+50% combat experience for all units. Nomads heal 10 HP every turn.</Text></Row>
+		<Row Tag="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_DESCRIPTION" Language="en_US"><Text>+50% combat experience for all units. Until Shelter: Nomads heal 10 HP every turn.</Text></Row>
+		<Row Tag="LOC_POLICY_PRIMEVAL_RITES_OF_PASSAGE_SETTLED" Language="en_US"><Text>+50% combat experience for all units.</Text></Row>
 		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_PRIMEVAL_RITES_OF_PASSAGE_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>The young are tested before they count as adults: a first hunt, a night alone, a mark cut in the skin. The elders decide when they are ready.</Text></Row>
 
 		<Row Tag="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_NAME" Language="en_US"><Text>Spirit Animals</Text></Row>
-		<Row Tag="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_DESCRIPTION" Language="en_US"><Text>Nomads get +2 [ICON_Faith] Faith for each meal from an animal resource. +1 [ICON_Faith] Faith in the [ICON_Capital] Capital.</Text></Row>
+		<Row Tag="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_DESCRIPTION" Language="en_US"><Text>Until Shelter: Nomads get +2 [ICON_Faith] Faith for each meal from an animal resource. Cities: +1 [ICON_Faith] Faith in the [ICON_Capital] Capital.</Text></Row>
+		<Row Tag="LOC_POLICY_PRIMEVAL_SPIRIT_ANIMALS_SETTLED" Language="en_US"><Text>+1 [ICON_Faith] Faith in the [ICON_Capital] Capital.</Text></Row>
 		<Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_POLICY_PRIMEVAL_SPIRIT_ANIMALS_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>The hunter thanks the animal's spirit so that its kin will come again. Each clan has its own animal, painted on the cave wall and worn as a mask.</Text></Row>
 	</LocalizedText>
 </GameData>

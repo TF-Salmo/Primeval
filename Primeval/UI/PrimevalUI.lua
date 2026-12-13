@@ -1,11 +1,13 @@
 -- =====================================================================
--- PrimevalUI.lua  -  UI context, no visible controls.
+-- PrimevalUI.lua  -  UI context: Nomads tags and sounds, campfire meetings,
+-- prehistoric date, and the research/civic choice for the gameplay scripts.
 -- Before the first city the gameplay scripts cannot always see which tech
 -- and civic a human picked, so Campfire Lore and foraging had nothing to
 -- add progress to. This sends the choice over whenever it may change.
 -- =====================================================================
 include("InstanceManager");
 include("PrimevalDates");
+include("PopupDialog");
 local m_lastTech, m_lastCivic = nil, nil;
 
 local function SendTargets(force)
@@ -38,13 +40,28 @@ pcall(function() Events.CivicQueueChanged.Add(OnPlayer); end);
 print("PRIMEVAL_UI: loaded");
 
 -- ---------------------------------------------------------------------
--- Meal tag under each of the local player's Nomads: "[ICON_Food] meals".
+-- Tag under each of the local player's Nomads: meals eaten, then the food
+-- store against what the group needs to split ("9/12"; orange = full, no room).
 -- Reads only plain numbers that PrimevalLife.lua publishes in
 -- ExposedMembers.PrimevalNomads; it never touches live units (reading the
 -- unit list from here every half second crashed the game).
 -- ---------------------------------------------------------------------
 local m_LabelIM = InstanceManager:new("NomadLabel", "Anchor", Controls.NomadLabels);
 local m_Timer, m_Version = 0, -1;
+
+-- Stock sounds: no 2D eating sound exists, so a meal uses the health cue and a
+-- new group the population cue. The first look at a player only takes the counts.
+local SOUND_MEAL      = "Receive_HP_Boost";
+local SOUND_NEW_GROUP = "Receive_Population";
+local m_Heard = {};
+local function PlayNomadSounds(pid, groups)
+	local meals = ExposedMembers.PrimevalMeals and ExposedMembers.PrimevalMeals[pid] or 0;
+	local last = m_Heard[pid];
+	m_Heard[pid] = { meals = meals, groups = groups };
+	if last == nil then return; end
+	if last.groups > 0 and groups > last.groups then UI.PlaySound(SOUND_NEW_GROUP);
+	elseif meals > last.meals then UI.PlaySound(SOUND_MEAL); end
+end
 
 local function RefreshNomadLabels()
 	local ver = ExposedMembers and ExposedMembers.PrimevalNomadsVersion or 0;
@@ -55,14 +72,57 @@ local function RefreshNomadLabels()
 	local all = ExposedMembers and ExposedMembers.PrimevalNomads;
 	local list = (all and pid ~= nil and pid >= 0) and all[pid] or nil;
 	if list == nil then return; end
+	pcall(PlayNomadSounds, pid, #list);
 	for _, n in ipairs(list) do
 		local inst = m_LabelIM:GetInstance();
 		local wx, wy, wz = UI.GridToWorld(n.x, n.y);
 		inst.Anchor:SetWorldPositionVal(wx, wy, wz);
 		inst.Text:SetText("[ICON_Food]" .. tostring(n.meals));
-		inst.Back:SetToolTipString(Locale.Lookup("LOC_PRIMEVAL_NOMAD_LABEL_TT", n.meals, n.food));
+		local need = n.need or 0;
+		local store = math.min(n.food, need);
+		inst.Growth:SetText((n.full and "[COLOR:255,170,60,255]" or "") .. store .. "/" .. need .. (n.full and "[ENDCOLOR]" or ""));
+		local tip = Locale.Lookup("LOC_PRIMEVAL_NOMAD_LABEL_TT", n.meals, store, need);
+		if n.full then tip = tip .. "[NEWLINE]" .. Locale.Lookup("LOC_PRIMEVAL_NOMAD_LABEL_FULL"); end
+		inst.Back:SetToolTipString(tip);
 	end
 end
+
+-- ---------------------------------------------------------------------
+-- Campfire meeting: first contact while either people has no city yet
+-- (sent by PrimevalDiplomacyActionView.lua instead of the leader screen).
+-- ---------------------------------------------------------------------
+local m_Meetings, m_MeetingOpen = {}, false;
+local ShowNextMeeting;
+
+local function ChooseMeeting(other, choice)
+	m_MeetingOpen = false;
+	local ok, err = pcall(function()
+		UI.RequestPlayerOperation(Game.GetLocalPlayer(), PlayerOperations.EXECUTE_SCRIPT,
+			{ OnStart = "PrimevalMeeting", Other = other, Choice = choice });
+	end);
+	if not ok then print("PRIMEVAL_UI: ERROR " .. tostring(err)); end
+	ShowNextMeeting();
+end
+
+ShowNextMeeting = function()
+	if m_MeetingOpen or #m_Meetings == 0 then return; end
+	local other = table.remove(m_Meetings, 1);
+	local people = Locale.Lookup(PlayerConfigurations[other]:GetCivilizationShortDescription());
+	local body = Players[other]:GetCities():GetCount() > 0 and "LOC_PRIMEVAL_MEET_VILLAGE_BODY" or "LOC_PRIMEVAL_MEET_NOMADS_BODY";
+	m_MeetingOpen = true;
+	local popup = PopupDialogInGame:new("PrimevalMeeting");
+	popup:AddTitle(Locale.ToUpper(Locale.Lookup("LOC_PRIMEVAL_MEET_TITLE")));
+	popup:AddText(Locale.Lookup(body, people));
+	popup:AddDefaultButton(Locale.Lookup("LOC_PRIMEVAL_MEET_STORIES"), function() ChooseMeeting(other, 1); end);
+	popup:AddCustomButton(Locale.Lookup("LOC_PRIMEVAL_MEET_TOOLS"), function() ChooseMeeting(other, 2); end);
+	popup:Open();
+end
+
+LuaEvents.Primeval_NomadsMeet.Add(function(other)
+	table.insert(m_Meetings, other);
+	local ok, err = pcall(ShowNextMeeting);
+	if not ok then m_MeetingOpen = false; print("PRIMEVAL_UI: ERROR " .. tostring(err)); end
+end);
 
 -- Date in the top panel (see PrimevalDates.lua). Rewritten from here so it works
 -- whichever mod supplies the top panel.

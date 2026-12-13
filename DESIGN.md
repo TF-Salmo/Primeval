@@ -145,7 +145,7 @@ policy cards at once (the engine skips that step for scripted civics).
 **Policy cards**
 | Card | Civic | Slot | Effect |
 |---|---|---|---|
-| The Hunt | Kinship | Military | Nomads +1 Movement |
+| The Hunt | Kinship | Military | Nomads +1 Movement; +1 Food in the capital |
 | Songlines | Oral Tradition | Economic | Nomads +1 Movement, +1 Science from Campfire Lore; +1 Science in the capital |
 | Rites of Passage | Kinship | Military | +50% combat XP; Nomads heal 10 a turn |
 | Spirit Animals | Cave Painting | Economic | +2 Faith per animal meal; +1 Faith in the capital |
@@ -154,6 +154,9 @@ Shelter turns every Nomads group into a Settler, around turn 20. So anything wit
 must unlock from Kinship, Oral Tradition or Cave Painting: Council of Elders, Ceremonial Burial and
 Animism normally come after settling. With no pick from the player, civics go Kinship, Oral Tradition,
 Cave Painting first while there is no city.
+
+Card text says "Until Shelter: ..." for the Nomads part. Once your people know Shelter the government
+screen shows only the city part (`_SETTLED` texts, `UI/PrimevalGovernmentScreen.lua`).
 
 Two engine rules for cards:
 - A civic finished by script needs `SetCivicCompletedThisTurn(true)`, or the player gets no free card or
@@ -168,6 +171,9 @@ Civics Tree and Tech Tree columns are sorted by cost, so do not change one tech'
   so AI civs settle close to the player.
 - **City-states** start as Nomads too and settle when half the civs know **Shelter**
   (turn 30 at the latest) (`LUA/PrimevalBands.lua`).
+- **Meeting another people** while either side has no city skips the leader screen. A campfire popup offers
+  a choice: both peoples gain 4 Culture (stories) or 4 Science (tools), once per pair
+  (`UI/PrimevalDiplomacyActionView.lua`, `UI/PrimevalUI.lua`, `PrimevalMeeting` in `LUA/PrimevalLife.lua`).
 - **Goody huts** are lifted off the map at the start and put back once the first people know
   **Shelter** (turn 30 at the latest).
 - **Barbarian camps** are removed until a city has stood 10 turns (turn 50 at the latest).

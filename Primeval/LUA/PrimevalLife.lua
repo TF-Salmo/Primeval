@@ -831,6 +831,30 @@ local function OnTargets(playerID, params)
 end
 GameEvents.PrimevalTargets.Add(OnTargets);
 
+-- Campfire meeting (UI/PrimevalUI.lua): both peoples learn a little, once per pair.
+local MEETING_GIFT = 4;
+local function MeetingGift(pPlayer, choice)
+	if pPlayer:GetCities():GetCount() == 0 then
+		if choice == 2 then AddScience(pPlayer, MEETING_GIFT); else AddCulture(pPlayer, MEETING_GIFT); end
+	elseif choice == 2 then   -- settled: the engine keeps the progress, so only add to it
+		Try("MeetingScience", function() pPlayer:GetTechs():ChangeCurrentResearchProgress(MEETING_GIFT); end);
+	else
+		Try("MeetingCulture", function() pPlayer:GetCulture():ChangeCurrentCulturalProgress(MEETING_GIFT); end);
+	end
+end
+local function OnMeeting(playerID, params)
+	local other = params and tonumber(params.Other);
+	local a, b = Players[playerID], other and Players[other];
+	if a == nil or b == nil or a == b or not b:IsMajor() then return; end
+	if a:GetProperty("PL_Campfire_" .. other) == 1 or not a:GetDiplomacy():HasMet(other) then return; end
+	a:SetProperty("PL_Campfire_" .. other, 1);
+	b:SetProperty("PL_Campfire_" .. playerID, 1);
+	MeetingGift(a, params.Choice);
+	MeetingGift(b, params.Choice);
+	Log("p" .. playerID .. " met p" .. other .. " at the campfire, choice " .. tostring(params.Choice));
+end
+GameEvents.PrimevalMeeting.Add(function(playerID, params) Try("Meeting", function() OnMeeting(playerID, params); end); end);
+
 -- ---------------------------------------------------------------------
 -- Seasons (world, once per turn)
 -- ---------------------------------------------------------------------
@@ -893,12 +917,15 @@ local function PublishNomads(playerID)
 	local p = Players[playerID];
 	if p == nil or not p:IsHuman() then return; end
 	local list = {};
+	local need, full = MultiplyNeed(p), CountNomads(p) >= NomadHousing(p);
 	for _, u in p:GetUnits():Members() do
 		if u:GetType() == BAND_INDEX and u:GetX() >= 0 then
-			table.insert(list, { x = u:GetX(), y = u:GetY(),
+			table.insert(list, { x = u:GetX(), y = u:GetY(), need = need, full = full,
 				meals = u:GetProperty("PL_MealsEaten") or 0, food = u:GetProperty("PL_Food") or 0 });
 		end
 	end
+	ExposedMembers.PrimevalMeals = ExposedMembers.PrimevalMeals or {};   -- meal sound
+	ExposedMembers.PrimevalMeals[playerID] = p:GetProperty("PL_Meals") or 0;
 	ExposedMembers.PrimevalNomads = ExposedMembers.PrimevalNomads or {};
 	ExposedMembers.PrimevalNomads[playerID] = list;
 	ExposedMembers.PrimevalNomadsVersion = (ExposedMembers.PrimevalNomadsVersion or 0) + 1;

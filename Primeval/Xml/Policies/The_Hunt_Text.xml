@@ -11,7 +11,10 @@
 
 		<!-- The description of the policy. -->
 		<Row Tag="LOC_POLICY_THE_HUNT_DESCRIPTION" Language="en_US">
-			<Text>Nomads +1 [ICON_Movement] Movement.</Text>
+			<Text>Until Shelter: Nomads +1 [ICON_Movement] Movement. Cities: +1 [ICON_Food] Food in the [ICON_Capital] Capital.</Text>
+		</Row>
+		<Row Tag="LOC_POLICY_THE_HUNT_SETTLED" Language="en_US">
+			<Text>+1 [ICON_Food] Food in the [ICON_Capital] Capital.</Text>
 		</Row>
 
 		<!-- Civilopedia information about the policy. -->

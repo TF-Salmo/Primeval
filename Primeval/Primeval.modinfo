@@ -181,10 +181,14 @@
       <File>UI/PrimevalHistoricMoments.lua</File>
       <File>UI/PrimevalSaveGameMenu.lua</File>
       <File>UI/PrimevalClimateScreen.lua</File>
+      <File>UI/PrimevalGovernmentScreen.lua</File>
+      <File>UI/PrimevalDiplomacyActionView.lua</File>
     </ImportFiles>
     <ReplaceUIScript id="PrimevalHistoricMoments" criteria="PrimevalXP1"><Properties><LoadOrder>1000</LoadOrder><LuaContext>HistoricMoments</LuaContext><LuaReplace>UI/PrimevalHistoricMoments.lua</LuaReplace></Properties></ReplaceUIScript>
     <ReplaceUIScript id="PrimevalSaveGameMenu"><Properties><LoadOrder>1000</LoadOrder><LuaContext>SaveGameMenu</LuaContext><LuaReplace>UI/PrimevalSaveGameMenu.lua</LuaReplace></Properties></ReplaceUIScript>
     <ReplaceUIScript id="PrimevalClimateScreen" criteria="PrimevalXP2"><Properties><LoadOrder>1000</LoadOrder><LuaContext>ClimateScreen</LuaContext><LuaReplace>UI/PrimevalClimateScreen.lua</LuaReplace></Properties></ReplaceUIScript>
+    <ReplaceUIScript id="PrimevalGovernmentScreen"><Properties><LoadOrder>100000</LoadOrder><LuaContext>GovernmentScreen</LuaContext><LuaReplace>UI/PrimevalGovernmentScreen.lua</LuaReplace></Properties></ReplaceUIScript>
+    <ReplaceUIScript id="PrimevalDiplomacyActionView"><Properties><LoadOrder>100000</LoadOrder><LuaContext>DiplomacyActionView</LuaContext><LuaReplace>UI/PrimevalDiplomacyActionView.lua</LuaReplace></Properties></ReplaceUIScript>
     <AddUserInterfaces id="PrimevalUI">
       <Properties><Context>InGame</Context></Properties>
       <File>UI/PrimevalUI.xml</File>
@@ -263,6 +267,8 @@
     <File>UI/PrimevalHistoricMoments.lua</File>
     <File>UI/PrimevalSaveGameMenu.lua</File>
     <File>UI/PrimevalClimateScreen.lua</File>
+    <File>UI/PrimevalGovernmentScreen.lua</File>
+    <File>UI/PrimevalDiplomacyActionView.lua</File>
     <File>Xml/Policies/PrimevalPolicies.xml</File>
     <File>Xml/Policies/PrimevalPolicies_Text.xml</File>
     <File>Xml/Policies/PrimevalPolicies_Icons.xml</File>

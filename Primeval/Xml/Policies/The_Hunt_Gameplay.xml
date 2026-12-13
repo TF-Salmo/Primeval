@@ -32,4 +32,16 @@
 	     each Nomads unit by LUA/PrimevalLife.lua while the card is slotted. A policy modifier of
 	     type MODIFIER_PLAYER_UNIT_ADJUST_MOVEMENT did nothing: its owner is the player, not a unit. -->
 
+	<!-- City bonus, so the card is still worth a slot once the Nomads have settled. -->
+	<PolicyModifiers>
+		<Row PolicyType="POLICY_THE_HUNT" ModifierId="PRIMEVAL_THE_HUNT_FOOD" />
+	</PolicyModifiers>
+	<Modifiers>
+		<Row ModifierId="PRIMEVAL_THE_HUNT_FOOD" ModifierType="MODIFIER_PLAYER_CAPITAL_CITY_ADJUST_CITY_YIELD_CHANGE" />
+	</Modifiers>
+	<ModifierArguments>
+		<Row ModifierId="PRIMEVAL_THE_HUNT_FOOD" Name="YieldType" Value="YIELD_FOOD" />
+		<Row ModifierId="PRIMEVAL_THE_HUNT_FOOD" Name="Amount" Value="1" />
+	</ModifierArguments>
+
 </GameData>

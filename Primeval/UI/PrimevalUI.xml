@@ -2,12 +2,13 @@
 <!-- In-game context: sends the human's research/civic choice to
      the gameplay scripts (LUA/PrimevalLife.lua, GameEvents.PrimevalTargets). -->
 <Context>
-	<!-- Meal counter under each of your Nomads groups (PrimevalUI.lua) -->
+	<!-- Under each of your Nomads groups: meals eaten, then food store / food needed to split (PrimevalUI.lua) -->
 	<Container ID="NomadLabels"/>
 	<Instance Name="NomadLabel">
 		<ZoomAnchor ID="Anchor" ZoomOffsetNear="0,0,0" ZoomOffsetFar="0,0,0">
-			<Box ID="Back" Anchor="C,C" Size="46,20" Offset="0,34" Color="0,0,0,170">
-				<Label ID="Text" Anchor="C,C" Style="FontNormal14" Color="255,255,255,255"/>
+			<Box ID="Back" Anchor="C,C" Size="88,20" Offset="0,34" Color="0,0,0,170">
+				<Label ID="Text" Anchor="L,C" Offset="4,0" Style="FontNormal14" Color="255,255,255,255"/>
+				<Label ID="Growth" Anchor="R,C" Offset="5,0" Style="FontNormal12" Color="190,230,150,255"/>
 			</Box>
 		</ZoomAnchor>
 	</Instance>
