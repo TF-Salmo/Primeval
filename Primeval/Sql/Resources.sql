@@ -6,6 +6,9 @@
 
 -- ============================================================
 -- Hunter-gatherer food resources
+-- Foods stay RESOURCECLASS_BONUS. The map script gives the bonus class about
+-- 18% of the land and the strategic class about 6%, so strategic foods were rare
+-- (3 Bananas on a Small map) and Copper filled the whole bonus share.
 -- ============================================================
 
 -- ------------------------------------------------------------
@@ -16,13 +19,13 @@
 -- RESOURCE_BANANAS
 UPDATE Resources SET PrereqTech = "TECH_WAYOFTHEEARTH" WHERE ResourceType = "RESOURCE_BANANAS"; -- hidden until TECH_WAYOFTHEEARTH
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_BANANAS";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_BANANAS";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_BANANAS";
 UPDATE Resources SET Frequency = "8" WHERE ResourceType = "RESOURCE_BANANAS"; -- legacy value = 4
 
 -- RESOURCE_CITRUS
 UPDATE Resources SET PrereqTech = "TECH_WAYOFTHEEARTH" WHERE ResourceType = "RESOURCE_CITRUS"; -- hidden until TECH_WAYOFTHEEARTH
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_CITRUS";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_CITRUS";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_CITRUS";
 UPDATE Resources SET Frequency = "4" WHERE ResourceType = "RESOURCE_CITRUS"; -- legacy value = 2
 UPDATE Resources SET Happiness = "0" WHERE ResourceType = "RESOURCE_CITRUS"; -- legacy value = 4
 
@@ -55,21 +58,21 @@ UPDATE Resources SET Frequency = "4" WHERE ResourceType = "RESOURCE_TRUFFLES"; -
 -- RESOURCE_CATTLE
 UPDATE Resources SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_CATTLE";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_CATTLE";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_CATTLE";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_CATTLE";
 UPDATE Resources SET Frequency = "8" WHERE ResourceType = "RESOURCE_CATTLE"; -- legacy value = 8
 
 -- RESOURCE_CRABS
 UPDATE Resources SET PrereqTech = "TECH_HUNTING" WHERE ResourceType = "RESOURCE_CRABS";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_CRABS";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_CRABS";
-UPDATE Resources SET Frequency = "25" WHERE ResourceType = "RESOURCE_CRABS"; -- legacy value = 17
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_CRABS";
+UPDATE Resources SET Frequency = "0" WHERE ResourceType = "RESOURCE_CRABS"; -- sea only: SeaFrequency (17) places it; a land Frequency only wastes land tiles
 UPDATE Resource_Harvests SET YieldType = "YIELD_FOOD" WHERE ResourceType = "RESOURCE_CRABS";
 UPDATE Resource_Harvests SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_CRABS";
 
 -- RESOURCE_DEER
 UPDATE Resources SET PrereqTech = "TECH_HUNTING" WHERE ResourceType = "RESOURCE_DEER";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_DEER";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_DEER";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_DEER";
 UPDATE Resources SET Frequency = "8" WHERE ResourceType = "RESOURCE_DEER"; -- legacy value = 4
 UPDATE Resource_Harvests SET YieldType = "YIELD_FOOD" WHERE ResourceType = "RESOURCE_DEER";
 UPDATE Resource_Harvests SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_DEER";
@@ -77,15 +80,15 @@ UPDATE Resource_Harvests SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE Resource
 -- RESOURCE_FISH
 UPDATE Resources SET PrereqTech = "TECH_HUNTING" WHERE ResourceType = "RESOURCE_FISH";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_FISH";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_FISH";
-UPDATE Resources SET Frequency = "40" WHERE ResourceType = "RESOURCE_FISH"; -- legacy value = 23
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_FISH";
+UPDATE Resources SET Frequency = "0" WHERE ResourceType = "RESOURCE_FISH"; -- sea only: SeaFrequency (23) places it; a land Frequency only wastes land tiles
 UPDATE Resource_Harvests SET YieldType = "YIELD_FOOD" WHERE ResourceType = "RESOURCE_FISH";
 UPDATE Resource_Harvests SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_FISH";
 
 -- RESOURCE_SHEEP
 UPDATE Resources SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_SHEEP";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_SHEEP";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_SHEEP";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_SHEEP";
 UPDATE Resources SET Frequency = "6" WHERE ResourceType = "RESOURCE_SHEEP"; -- legacy value = 4
 UPDATE Resource_Harvests SET YieldType = "YIELD_FOOD" WHERE ResourceType = "RESOURCE_SHEEP";
 UPDATE Resource_Harvests SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_SHEEP";
@@ -93,7 +96,7 @@ UPDATE Resource_Harvests SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE Resource
 -- RESOURCE_FURS
 UPDATE Resources SET PrereqTech = "TECH_STONE_TOOLS" WHERE ResourceType = "RESOURCE_FURS";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_FURS";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_FURS";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_FURS";
 UPDATE Resources SET Frequency = "10" WHERE ResourceType = "RESOURCE_FURS"; -- legacy value = 2
 
 -- RESOURCE_IVORY
@@ -106,7 +109,7 @@ UPDATE Resources SET Frequency = "2" WHERE ResourceType = "RESOURCE_IVORY"; -- l
 UPDATE Resources SET PrereqTech = "TECH_HUNTING" WHERE ResourceType = "RESOURCE_WHALES";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_WHALES";
 UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_WHALES";
-UPDATE Resources SET Frequency = "12" WHERE ResourceType = "RESOURCE_WHALES"; -- legacy value = 6
+UPDATE Resources SET Frequency = "0" WHERE ResourceType = "RESOURCE_WHALES"; -- sea only: SeaFrequency (1) places it; a land Frequency only wastes land tiles
 
 -- RESOURCE_HORSES
 UPDATE Resources SET PrereqTech = "TECH_ANIMAL_HUSBANDRY" WHERE ResourceType = "RESOURCE_HORSES";
@@ -122,13 +125,13 @@ UPDATE Resources SET Frequency = "10" WHERE ResourceType = "RESOURCE_HORSES"; --
 -- RESOURCE_RICE
 UPDATE Resources SET PrereqTech = "TECH_AGRICULTURE" WHERE ResourceType = "RESOURCE_RICE";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_RICE";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_RICE";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_RICE";
 UPDATE Resources SET Frequency = "8" WHERE ResourceType = "RESOURCE_RICE"; -- legacy value = 6
 
 -- RESOURCE_WHEAT
 UPDATE Resources SET PrereqTech = "TECH_POTTERY" WHERE ResourceType = "RESOURCE_WHEAT";
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_WHEAT";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_WHEAT";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_WHEAT";
 UPDATE Resources SET Frequency = "10" WHERE ResourceType = "RESOURCE_WHEAT"; -- legacy value = 10
 UPDATE Resource_Harvests SET YieldType = "YIELD_FOOD" WHERE ResourceType = "RESOURCE_WHEAT";
 UPDATE Resource_Harvests SET PrereqTech = "TECH_POTTERY" WHERE ResourceType = "RESOURCE_WHEAT";
@@ -148,7 +151,7 @@ UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE Resourc
 -- RESOURCE_STONE
 UPDATE Resources SET PrereqTech = "TECH_STONE_TOOLS" WHERE ResourceType = "RESOURCE_STONE"; -- hidden until TECH_STONE_TOOLS
 UPDATE Resources SET PrereqCivic = NULL WHERE ResourceType = "RESOURCE_STONE";
-UPDATE Resources SET ResourceClassType = "RESOURCECLASS_STRATEGIC" WHERE ResourceType = "RESOURCE_STONE";
+UPDATE Resources SET ResourceClassType = "RESOURCECLASS_BONUS" WHERE ResourceType = "RESOURCE_STONE";
 UPDATE Resources SET Frequency = "10" WHERE ResourceType = "RESOURCE_STONE"; -- legacy value = 10
 
 -- RESOURCE_COPPER

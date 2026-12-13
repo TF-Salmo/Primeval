@@ -174,6 +174,8 @@ Civics Tree and Tech Tree columns are sorted by cost, so do not change one tech'
 - **Meeting another people** while either side has no city skips the leader screen. A campfire popup offers
   a choice: both peoples gain 4 Culture (stories) or 4 Science (tools), once per pair
   (`UI/PrimevalDiplomacyActionView.lua`, `UI/PrimevalUI.lua`, `PrimevalMeeting` in `LUA/PrimevalLife.lua`).
+- **Stock foods, Furs and Stone** are bonus resources (`Sql/Resources.sql`), not strategic. The map script gives
+  bonus resources about three times the land, so a Small map has about 26 tiles of starting fruit, not 6.
 - **Goody huts** are lifted off the map at the start and put back once the first people know
   **Shelter** (turn 30 at the latest).
 - **Barbarian camps** are removed until a city has stood 10 turns (turn 50 at the latest) **and** half the
