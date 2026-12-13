@@ -171,7 +171,8 @@ Civics Tree and Tech Tree columns are sorted by cost, so do not change one tech'
 - **Goody huts** are lifted off the map at the start and put back once the first people know
   **Shelter** (turn 30 at the latest).
 - **Barbarian camps** are removed until a city has stood 10 turns (turn 50 at the latest).
-- **Barbarian ships** are removed until anyone knows **Sailing**.
+- **Barbarian ships** are removed until anyone has learned **Sailing** (with Shelter and Canoes; the
+  Māori's free Sailing at the start does not count).
 
 ---
 

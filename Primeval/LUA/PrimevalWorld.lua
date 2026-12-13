@@ -4,7 +4,8 @@
 --                know Shelter (or after HUTS_TURN turns).
 --   Barbarians   no camps until a city has stood RAIDER_DELAY turns
 --                (or after RAIDERS_TURN turns); no barbarian ships until
---                someone knows Sailing.
+--                someone has learned Sailing (the Maori start with it for
+--                free, which does not count).
 -- Gameplay context. State in Game properties.
 -- =====================================================================
 
@@ -42,6 +43,28 @@ local function AnyMajorHasTech(techType)
 	if t == nil then return false; end
 	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
 		if Players[id]:GetTechs():HasTech(t.Index) then return true; end
+	end
+	return false;
+end
+
+-- True once a major has the tech AND every tech leading to it. A tech granted at
+-- the start (Kupe's Sailing) does not count until its civ catches up.
+local function AnyMajorLearned(techType)
+	local t = GameInfo.Technologies[techType];
+	if t == nil then return false; end
+	local need = { t.Index };
+	for row in GameInfo.TechnologyPrereqs() do
+		if row.Technology == techType then
+			local pre = GameInfo.Technologies[row.PrereqTech];
+			if pre ~= nil then table.insert(need, pre.Index); end
+		end
+	end
+	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+		local techs, all = Players[id]:GetTechs(), true;
+		for _, index in ipairs(need) do
+			if not techs:HasTech(index) then all = false; break; end
+		end
+		if all then return true; end
 	end
 	return false;
 end
@@ -109,9 +132,17 @@ local function RaidersAllowed()
 	return false;
 end
 
+local function ShipsAllowed()
+	if Game:GetProperty("PRIMEVAL_BarbShips") == 1 then return true; end
+	if not AnyMajorLearned("TECH_SAILING") then return false; end
+	Game:SetProperty("PRIMEVAL_BarbShips", 1);
+	Log("barbarian ships allowed from turn " .. Elapsed());
+	return true;
+end
+
 local function HoldBackBarbarians()
 	local campsOK = RaidersAllowed();
-	local shipsOK = AnyMajorHasTech("TECH_SAILING");
+	local shipsOK = ShipsAllowed();
 	if campsOK and shipsOK then return; end
 
 	if not campsOK and CAMP ~= nil then
@@ -144,6 +175,12 @@ local function OnTurn()
 	Try("HoldBackBarbarians", HoldBackBarbarians);
 end
 GameEvents.OnGameTurnStarted.Add(OnTurn);
+-- The game adds its camp and ship for the turn after OnGameTurnStarted, so clear
+-- them again before a human sees them.
+GameEvents.PlayerTurnStarted.Add(function(playerID)
+	local p = Players[playerID];
+	if p and p:IsHuman() then Try("HoldBackBarbarians", HoldBackBarbarians); end
+end);
 OnTurn();   -- also at load (turn 1 of a new game)
 
 Log("loaded");
